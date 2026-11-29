@@ -30,6 +30,7 @@ An independently developed robot joint design project for single-stage NGW plane
 |Precision and thermal|Loaded angle, backlash/encoder budgets, segmented temperature response and periodic thermal equilibrium|
 |Bench data|Bidirectional torque–angle calibration, fixture correction, four loading/unloading branches, held-out runs and model comparison|
 |Life and selection|Rainflow cycles, cumulative damage with supplied S-N curves, constraint screening and finite-candidate Pareto comparison|
+|Structural feedback|Calculate path compliance from carrier, output shaft and housing dimensions. Update both mesh misalignments and bearing reactions by duty segment|
 |Engineering outputs|Reports, JSON/CSV/NPZ, parameter-level CAD dimensions and BOM, bilingual publication-style PNG/SVG/PDF figures|
 
 Modules share SI units and callable interfaces. See the [model](docs/model.en.md) and [API](docs/api.en.md) for equations and input/output definitions.
@@ -65,6 +66,8 @@ Length, angle, force, torque and pressure use m, rad, N, N·m and Pa. For calcul
 ### Independent MN8014 single-stage sizing
 
 Starting from a 7.2:1 ratio, an 18 N·m peak duty and an installation envelope, the solver generates 288 combinations and selects three planets, 25/65/155 teeth, 0.5 mm module and 16 mm face width. The nominal envelope is Ø96.75 × 63.5 mm. Reanalysis with a single-path gap and structural compliance establishes a provisional torsional stiffness target of 420 N·m/rad. [Assumptions, engineering exports and figures](docs/requirements_design.en.md)
+
+With the detailed carrier and output bearing layouts, coupling the pin-seat misalignment gives peaks of 61.64 MPa for 16 mm and 56.29 MPa for 20 mm. The 20 mm layout passes the configured numerical limits and has a 1.25 mm axial margin. [Structural layouts and per-planet results](docs/mn8014_structure.en.md)
 
 ### 6:1 joint redesign for the public pendulum testbed
 
@@ -152,7 +155,7 @@ Outputs support design calculation and candidate selection. Manufacturing requir
 
 ## Version history
 
-- **0.8.0** adds requirements-driven generation and screening of single-stage planetary designs. The MN8014 case provides engineering parameters, refined checks and a structural stiffness target verified by reanalysis.
+- **0.8.0** adds requirements-driven generation and screening of single-stage planetary designs. The MN8014 case includes structural layouts for two face widths, per-planet misalignment feedback and refined contact checks.
 - **0.7.1** adds raw trial mapping, bench boundary metadata, four loading/unloading branches and independent trial verification, with a replay of the public hardware trace.
 - **0.7.0** adds the 7.2:1 hardware benchmark, pinned data replay and bilingual figures. Bench residuals and complete held-out conditions guide structural compliance and efficiency development.
 - **0.6.0** adds bidirectional torsion calibration, held-out runs and same-load model comparison with editable CSV inputs and bilingual blue–red plots.
@@ -173,7 +176,7 @@ The following are planned directions rather than fully implemented capabilities.
 |Direction|Planned work|
 |---|---|
 |Contact and modification|Parameterized modification search and multi-objective selection using pressure, TE and stiffness|
-|Structure and assembly|Detail the motor attachment, carrier, bearing seats, rim and housing. Feed back compliance at the same port, fits and the resulting tolerance stack|
+|Structure and assembly|Resolve local three-dimensional compliance at bearing seats, pin bores and tie joints. Verify output stiffness and misalignment with fits, preload and the tolerance stack|
 |Engineering calibration|Collect repeated complete sweeps with synchronized reaction torque and fixture calibration, then evaluate condensed flexibility and loading history|
 |Efficiency and temperature|Add a bounded torque–speed efficiency table, then identify thermal parameters from separated losses|
 |Drive and service|Finite-source, absorption and protection boundaries; actual oscillating-bearing duty assessment|
@@ -185,6 +188,7 @@ The following are planned directions rather than fully implemented capabilities.
 
 - [Model and equations](docs/model.en.md) · [API and units](docs/api.en.md) · [Worked example](docs/examples.en.md)
 - [Requirements-driven independent sizing](docs/requirements_design.en.md)
+- [Structural design and misalignment feedback](docs/mn8014_structure.en.md)
 - [Contact analysis](docs/contact_patterns.en.md) · [Planet support](docs/planet_support.en.md) · [Regenerative bus](docs/dc_bus.en.md)
 - [Design criteria](docs/design_review.en.md) · [Result benchmarks](docs/validation.en.md) · [Figures](docs/figures.en.md)
 - `robot_joint/`: joint system and performance modules; `gear_contact/`: gear geometry and contact modules.

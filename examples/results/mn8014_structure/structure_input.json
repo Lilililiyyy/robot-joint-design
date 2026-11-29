@@ -1,0 +1,54 @@
+{
+  "carrier_structure": {
+    "plate_thickness_m": 0.003,
+    "gear_end_clearance_m": 0.001,
+    "rim_width_m": 0.012,
+    "spoke_width_m": 0.018,
+    "tie_radius_m": 0.029,
+    "tie_diameter_m": 0.014,
+    "shaft_od_m": 0.02,
+    "shaft_bore_m": 0.008,
+    "motor_length_m": 0.0315,
+    "motor_od_m": 0.0878,
+    "motor_end_clearance_m": 0.0005,
+    "bearing_width_m": 0.004,
+    "bearing_od_m": 0.027,
+    "bearing_spacer_m": 0.001,
+    "bearing_shoulder_m": 0.00075,
+    "output_flange_m": 0.002,
+    "ring_rim_m": 0.005,
+    "housing_wall_m": 0.004,
+    "radial_bearing_stiffness_n_per_m": 20000000,
+    "locating_bearing_stiffness_n_per_m": 12000000,
+    "plate_material": {
+      "youngs_modulus_pa": 70000000000,
+      "poisson_ratio": 0.33
+    },
+    "housing_material": {
+      "youngs_modulus_pa": 70000000000,
+      "poisson_ratio": 0.33
+    },
+    "shaft_material": {
+      "youngs_modulus_pa": 205000000000,
+      "poisson_ratio": 0.29
+    },
+    "tie_material": {
+      "youngs_modulus_pa": 205000000000,
+      "poisson_ratio": 0.29
+    }
+  },
+  "output_bearing": {
+    "designation": "NSK 6704",
+    "catalog": "https://www.nsk.com/content/dam/nsk/jp/ja/catalogs/pdf/bearings/3701.pdf",
+    "rating": {
+      "dynamic_capacity_n": 1140,
+      "static_capacity_n": 780,
+      "exponent": 3,
+      "radial_factor": 1,
+      "axial_factor": 0,
+      "static_radial_factor": 1,
+      "static_axial_factor": 0
+    },
+    "scope": "本例四工况Fz=0，目录容量只用于径向等效载荷。轴承与座体等效弹簧刚度为未标定初始值。"
+  }
+}

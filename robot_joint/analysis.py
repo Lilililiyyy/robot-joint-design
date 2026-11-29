@@ -15,6 +15,7 @@ from .fatigue import rainflow_cycles, sn_damage
 from .precision import precision_budget
 from .planet_support import assess_planet_support, resolve_pin_stiffness
 from .dc_bus import dc_bus_screen
+from .carrier_structure import CarrierStructure
 
 
 def _keys(value, allowed, required, name):
@@ -62,10 +63,25 @@ def _prepare_transmission(values):
 
 def _output_torsion(sharing, support):
     """合并齿轮路径与输出端串联结构的有符号转角及局部切线刚度。"""
+    if support is None:
+        # 梁系扭转已通过功共轭矩阵进入路径，输出端Rz仅为位移零点。
+        return sharing['output_elastic_twist_rad'], sharing['output_torsional_stiffness_n_m_per_rad']
     twist = sharing['output_elastic_twist_rad'] + support['generalized_displacement'][5]
     compliance = support['load_point_compliance'][5][5]
     stiffness = 1 / (1/sharing['output_torsional_stiffness_n_m_per_rad'] + compliance)
     return float(twist), float(stiffness)
+
+
+def _prepare_structure(values, stage, pin_stiffness):
+    """与显式支承互斥，避免在原路径或精度预算中重复计入同一结构柔度。"""
+    if 'carrier_structure' not in values:
+        return None
+    if ('support' in values or values['load_sharing'].get('extra_compliance_m_per_n') is not None
+            or values['mesh'].get('alignment_maps')):
+        raise ValueError('结构梁系已提供路径柔度和错位，不能与显式支承、附加路径柔度或失准传递矩阵叠加')
+    if pin_stiffness['source'] != 'pin_geometry':
+        raise ValueError('梁系结构反馈要求由销几何计算销身刚度')
+    return CarrierStructure(stage, values['carrier_structure'], values['planet_support']['pins'])
 
 
 @dataclass
@@ -97,7 +113,9 @@ def analyze_joint(config: dict) -> JointResult:
     required = {'schema_version', 'case_id', 'stage', 'duty_segments', 'load_sharing',
                 'mesh', 'support', 'bearings', 'motor', 'drive', 'thermal', 'precision'}
     allowed = required | {'label', 'rating', 'fatigue', 'design_limits', 'notes', 'thermal_mode',
-                          'planet_support', 'dc_bus'}
+                          'planet_support', 'dc_bus', 'carrier_structure'}
+    if 'carrier_structure' in values:
+        required = (required-{'support'}) | {'planet_support'}
     if required-set(values) or set(values)-allowed:
         raise ValueError('关节输入缺少必要字段或含未知字段：' + str(sorted((required-set(values)) | (set(values)-allowed))))
     if isinstance(values['schema_version'], bool) or values['schema_version'] != 1:
@@ -125,24 +143,38 @@ def analyze_joint(config: dict) -> JointResult:
                                if key in {'duration_s', 'output_torque_n_m', 'output_speed_rad_s',
                                           'output_acceleration_rad_s2'}})
     motor = motor_duty(motor_segments, geometry['ratio'], motor=values['motor'], **values['drive'])
-    support_options = values['support']
-    if 'stiffness_matrix' not in support_options or set(support_options)-{'stiffness_matrix', 'reference_offset_m'}:
-        raise ValueError('support须给定stiffness_matrix，可附reference_offset_m；结构边界必须显式给出')
+    support_options = values.get('support')
+    if 'carrier_structure' not in values:
+        _keys(support_options, {'stiffness_matrix','reference_offset_m'}, {'stiffness_matrix'}, 'support')
     bearing_options = values['bearings']
     if set(bearing_options)-{'spacing_m', 'load_offset_m', 'axial_share', 'ratings'}:
         raise ValueError('bearings含未知字段')
     if len(bearing_options['ratings']) != 2:
         raise ValueError('首版双支承接口必须给定两组轴承评级参数')
+    structure = _prepare_structure(values, stage, pin_stiffness)
+    if structure is not None:
+        for name, key in (('spacing_m','bearing_spacing_m'),('load_offset_m','bearing_load_offset_m')):
+            if not math.isclose(bearing_options.get(name,0), structure.layout[key], abs_tol=1e-10):
+                raise ValueError('输出轴承参考坐标与梁系结构布局不一致：'+name)
+        if 'axial_share' in bearing_options:
+            raise ValueError('梁系由实际定位轴承边界决定轴向反力，不接受axial_share')
     cases = []
     for index, segment in enumerate(segments):
-        support = support_response(segment['output_wrench'], support_options['stiffness_matrix'],
-                                   reference_offset_m=support_options.get('reference_offset_m', 0.0))
-        displacement = np.asarray(support['generalized_displacement'])
-        bearing = two_bearing_reactions(segment['output_wrench'],
-                    bearing_options['spacing_m'], bearing_options.get('load_offset_m', 0),
-                    bearing_options.get('axial_share', 0.5))
+        feedback = structure.for_wrench(segment['output_wrench']) if structure is not None else None
+        if feedback is None:
+            support = support_response(segment['output_wrench'], support_options['stiffness_matrix'],
+                                       reference_offset_m=support_options.get('reference_offset_m', 0.0))
+            displacement = np.asarray(support['generalized_displacement'])
+            bearing = two_bearing_reactions(segment['output_wrench'],
+                        bearing_options['spacing_m'], bearing_options.get('load_offset_m', 0),
+                        bearing_options.get('axial_share', 0.5))
+        else:
+            displacement = None
         sharing, contacts = coupled_planet_contacts(stage, segment['output_torque_n_m'],
-                    effective_sharing, values['mesh'], support_displacement=displacement)
+                    effective_sharing, values['mesh'], support_displacement=displacement, structural_load=feedback)
+        if feedback is not None:
+            support = feedback.response(sharing['tangential_forces_n'])
+            bearing = support.pop('bearing_reactions')
         sharing['pin_stiffness_n_per_m'] = list(pin_stiffness['adopted_pin_stiffness_n_per_m'])
         sharing['pin_stiffness_source'] = pin_stiffness['source']
         ratings = {}
@@ -152,7 +184,7 @@ def analyze_joint(config: dict) -> JointResult:
             for name, pair in pairs.items():
                 ratings[name] = [rate_mesh(pair, force, values['mesh']['material'], values['rating'][name])
                                  for force in sharing['tangential_forces_n']]
-        twist, total_k = _output_torsion(sharing, support)
+        twist, total_k = _output_torsion(sharing, support if feedback is None else None)
         precision = precision_budget(
             output_elastic_twist_rad=twist,
             output_torsional_stiffness_n_m_per_rad=total_k, ratio=geometry['ratio'],
@@ -356,6 +388,13 @@ def analyze_joint(config: dict) -> JointResult:
         'physical_validation': '未完成样机标定与试验'}
     summary['configured_checks_pass'] = all(checks.values())
     summary['check_scope'] = '仅对已配置约束的数值初筛；未配置强度/寿命/温升限值不自动视为已校核'
+    if structure is not None:
+        summary['carrier_structure'] = {
+            'layout':structure.layout,
+            'equal_share_torsional_stiffness_n_m_per_rad':structure.equal_share_torsional_stiffness_n_m_per_rad,
+            'maximum_mesh_misalignment_m':max(float(np.max(np.abs(gaps)))
+                for case in cases for gaps in case['sharing']['coupling']['misalignment_m'].values()),
+            'physical_validation':False}
     return JointResult(values, geometry, cases, motor, thermal, bearings, fatigue, summary,
                        planet_support=planet_support, dc_bus=dc_bus, pin_stiffness=pin_stiffness)
 

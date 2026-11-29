@@ -1,0 +1,1268 @@
+{
+  "cases": [
+    {
+      "face_width_mm": 16,
+      "layout": {
+        "pin_span_m": 0.021,
+        "carrier_max_od_m": 0.07200000000000001,
+        "outer_diameter_m": 0.09675,
+        "axial_length_m": 0.06775,
+        "bearing_spacing_m": 0.005,
+        "bearing_load_offset_m": 0.006499999999999999,
+        "housing_root_z_m": -0.044,
+        "motor_end_z_m": -0.0125,
+        "plates_centre_z_m": [
+          -0.0105,
+          0.0105
+        ],
+        "output_z_m": 0.02375,
+        "bearing_centres_z_m": [
+          0.014750000000000001,
+          0.01975
+        ],
+        "ring_tip_to_carrier_radius_clearance_m": 0.002249999999999995,
+        "tie_to_planet_tip_clearance_m": 0.002608110706194395,
+        "motor_to_housing_radial_clearance_m": 0.00047499999999999626,
+        "planet_centres_xy_m": [
+          [
+            0.0225,
+            0.0
+          ],
+          [
+            -0.011249999999999994,
+            0.01948557158514987
+          ],
+          [
+            -0.01125000000000001,
+            -0.019485571585149866
+          ]
+        ],
+        "tie_centres_xy_m": [
+          [
+            0.014500000000000004,
+            0.02511473670974872
+          ],
+          [
+            -0.029,
+            3.551475717527324e-18
+          ],
+          [
+            0.014499999999999982,
+            -0.025114736709748734
+          ]
+        ]
+      },
+      "gear_tip_radii_m": {
+        "sun": 0.006750000000000001,
+        "planet": 0.01675,
+        "ring": 0.03825
+      },
+      "structure_equal_share_stiffness_n_m_per_rad": 19752.405283977507,
+      "port_compliance_non_torsional": [
+        [
+          1.9848751294991788e-07,
+          -6.193966888371764e-20,
+          2.3766413413399107e-20,
+          9.563461670185292e-18,
+          2.614909714908859e-05
+        ],
+        [
+          -6.192071673287155e-20,
+          1.9848751294971023e-07,
+          1.0663666757583307e-20,
+          -2.6149097149056652e-05,
+          -9.647309224210834e-18
+        ],
+        [
+          2.374326076857566e-20,
+          1.0690907165242931e-20,
+          8.418864585177395e-08,
+          -1.6462852340750486e-18,
+          3.648654784096139e-18
+        ],
+        [
+          9.567986355773143e-18,
+          -2.6149097149056642e-05,
+          -1.6396823611218944e-18,
+          0.004023192112422127,
+          1.4907797341222116e-15
+        ],
+        [
+          2.614909714908858e-05,
+          -9.651854418737232e-18,
+          3.654514106126516e-18,
+          1.4904508190617947e-15,
+          0.004023192112427048
+        ]
+      ],
+      "additional_path_compliance_m_per_n": {
+        "positive": [
+          [
+            5.549455611502707e-06,
+            -2.6209490655742055e-06,
+            -2.6209490655780705e-06
+          ],
+          [
+            -2.6209490655742055e-06,
+            5.549455611505878e-06,
+            -2.6209490655813117e-06
+          ],
+          [
+            -2.6209490655780705e-06,
+            -2.6209490655813117e-06,
+            5.549455611509782e-06
+          ]
+        ],
+        "negative": [
+          [
+            5.549455611502709e-06,
+            -2.6209490655742055e-06,
+            -2.6209490655780705e-06
+          ],
+          [
+            -2.6209490655742055e-06,
+            5.549455611505879e-06,
+            -2.6209490655813117e-06
+          ],
+          [
+            -2.6209490655780705e-06,
+            -2.6209490655813117e-06,
+            5.549455611509782e-06
+          ]
+        ]
+      },
+      "diameter_margin_m": 0.01525,
+      "axial_margin_m": 0.005249999999999991,
+      "checks": {
+        "motor_speed": {
+          "status": "passed",
+          "actual": 22.619467105846507,
+          "threshold": 430.0,
+          "relation": "<=",
+          "scope": "电机代表工况最大转速，rad/s",
+          "margin": 407.3805328941535,
+          "relative_margin": 0.9473965881259383,
+          "governing_location": {
+            "case_index": 0,
+            "label": "forward"
+          }
+        },
+        "motor_peak_torque": {
+          "status": "passed",
+          "actual": 0.7969147936507937,
+          "threshold": 1.0,
+          "relation": "<=",
+          "scope": "逐工况恒转矩—恒功率峰值包络利用率",
+          "margin": 0.20308520634920635,
+          "relative_margin": 0.20308520634920635,
+          "governing_location": {
+            "case_index": 0,
+            "label": "forward"
+          }
+        },
+        "motor_continuous_screen": {
+          "status": "passed",
+          "actual": 0.7514900571356433,
+          "threshold": 1.0,
+          "relation": "<=",
+          "scope": "按转速包络归一化的连续转矩RMS初筛，不替代温升校核",
+          "margin": 0.24850994286435668,
+          "relative_margin": 0.24850994286435668,
+          "governing_location": null
+        },
+        "brake_static_screen": {
+          "status": "passed",
+          "actual": 4.0,
+          "threshold": 3.25,
+          "relation": ">=",
+          "scope": "输入侧静态保持力矩，N·m；不含动态制动认证",
+          "margin": 0.75,
+          "relative_margin": 0.23076923076923078,
+          "governing_location": null
+        },
+        "contact_pressure_pa": {
+          "status": "failed",
+          "actual": 61640008.055800214,
+          "threshold": 60000000.0,
+          "relation": "<=",
+          "scope": "当前离散局部Hertz峰压，Pa；须另查网格/相位收敛",
+          "margin": -1640008.0558002144,
+          "relative_margin": -0.02733346759667024,
+          "governing_location": {
+            "mesh": "sun_planet",
+            "planet_index": 2,
+            "case_index": 0,
+            "label": "forward"
+          }
+        },
+        "angle_budget_rad": {
+          "status": "passed",
+          "actual": 0.010001795744075911,
+          "threshold": 0.053,
+          "relation": "<=",
+          "scope": "指定受载状态的未补偿确定性角度预算，rad",
+          "margin": 0.042998204255924086,
+          "relative_margin": 0.8112868727532847,
+          "governing_location": {
+            "case_index": 0,
+            "label": "forward"
+          }
+        },
+        "motor_temperature_k": {
+          "status": "passed",
+          "actual": 310.5927549497361,
+          "threshold": 338.15,
+          "relation": "<=",
+          "scope": "给定热参数的电机节点最高温度，K",
+          "margin": 27.557245050263873,
+          "relative_margin": 0.08149414475902374,
+          "governing_location": null
+        },
+        "gear_temperature_k": {
+          "status": "passed",
+          "actual": 305.7793045025239,
+          "threshold": 318.15,
+          "relation": "<=",
+          "scope": "给定热参数的传动节点最高温度，K",
+          "margin": 12.37069549747605,
+          "relative_margin": 0.038883217028056104,
+          "governing_location": null
+        },
+        "maximum_load_share_factor": {
+          "status": "passed",
+          "actual": 1.0479457425070584,
+          "threshold": 1.5,
+          "relation": "<=",
+          "scope": "有载工况最大均载系数；全零载时未定义",
+          "margin": 0.4520542574929416,
+          "relative_margin": 0.3013695049952944,
+          "governing_location": {
+            "case_index": 3,
+            "label": "backdrive"
+          }
+        },
+        "fatigue_damage_per_input_history": {
+          "status": "not_evaluated",
+          "actual": null,
+          "threshold": null,
+          "relation": "<=",
+          "scope": "给定热点标量应力谱的Miner损伤；不代表整关节服役寿命",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": null
+        },
+        "maximum_pin_stiffness_relative_difference": {
+          "status": "not_configured",
+          "actual": 0.0,
+          "threshold": null,
+          "relation": "<=",
+          "scope": "简支圆销平均弯剪刚度与系统最终采用kpin之最大相对差",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": {
+            "planet_index": 0
+          }
+        },
+        "minimum_contact_safety_factor": {
+          "status": "not_evaluated",
+          "actual": null,
+          "threshold": null,
+          "relation": ">=",
+          "scope": "给定评级因子与材料限值的最小接触安全系数",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": null
+        },
+        "minimum_bending_safety_factor": {
+          "status": "not_evaluated",
+          "actual": null,
+          "threshold": null,
+          "relation": ">=",
+          "scope": "给定评级因子与材料限值的最小齿根安全系数",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": null
+        },
+        "minimum_bearing_static_safety_factor": {
+          "status": "passed",
+          "actual": 21.111806783054927,
+          "threshold": 2.0,
+          "relation": ">=",
+          "scope": "输出双支承基本静安全；不含行星轴承",
+          "margin": 19.111806783054927,
+          "relative_margin": 9.555903391527464,
+          "governing_location": {
+            "case_index": 1,
+            "label": "reverse",
+            "bearing_index": 1
+          }
+        },
+        "minimum_bearing_life_hours": {
+          "status": "not_configured",
+          "actual": 48163877.14520413,
+          "threshold": null,
+          "relation": ">=",
+          "scope": "输出双支承基本L10小时数；无摆动/润滑/微动修正",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": null
+        },
+        "minimum_output_torsional_stiffness_n_m_per_rad": {
+          "status": "passed",
+          "actual": 4681.054384916354,
+          "threshold": 350.0,
+          "relation": ">=",
+          "scope": "最终承载分支局部输出扭转刚度，N·m/rad",
+          "margin": 4331.054384916354,
+          "relative_margin": 12.374441099761011,
+          "governing_location": {
+            "case_index": 3,
+            "label": "backdrive"
+          }
+        },
+        "minimum_planet_bearing_static_safety_factor": {
+          "status": "passed",
+          "actual": 6.296930746626921,
+          "threshold": 3.0,
+          "relation": ">=",
+          "scope": "显式容量/系数下的行星轴承基本静安全",
+          "margin": 3.296930746626921,
+          "relative_margin": 1.098976915542307,
+          "governing_location": {
+            "case_index": 0,
+            "label": "forward",
+            "planet_index": 2
+          }
+        },
+        "minimum_planet_bearing_basic_l10_hours": {
+          "status": "not_configured",
+          "actual": 524444.2132783154,
+          "threshold": null,
+          "relation": ">=",
+          "scope": "行星相对行星架转速的基本L10小时数；无摆动/润滑修正",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": null
+        },
+        "planet_pin_static": {
+          "status": "passed",
+          "actual": 0.4129654645938226,
+          "threshold": 1.0,
+          "relation": "<=",
+          "scope": "销弯曲/横剪/平均面压各自实际值×要求安全系数/许用值的最大值；不含局部/疲劳",
+          "margin": 0.5870345354061774,
+          "relative_margin": 0.5870345354061774,
+          "governing_location": {
+            "case_index": 0,
+            "label": "forward",
+            "planet_index": 2,
+            "stress_kind": "bending"
+          }
+        },
+        "dc_bus_maximum_voltage": {
+          "status": "not_evaluated",
+          "actual": null,
+          "threshold": null,
+          "relation": "<=",
+          "scope": "未配置电容、逆变效率、源电压与回馈吸收模型",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": null
+        },
+        "dc_bus_minimum_voltage": {
+          "status": "not_evaluated",
+          "actual": null,
+          "threshold": null,
+          "relation": ">=",
+          "scope": "理想无限供能电源维持源电压下限；未评价真实电源欠压能力，不计为已通过的物理校核",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": null
+        }
+      },
+      "task": [
+        {
+          "label": "forward",
+          "output_torque_n_m": 18,
+          "output_speed_rad_s": 3.1415926535897927,
+          "load_share_factor": 1.030263831863668,
+          "output_stiffness_n_m_per_rad": 5512.413651826905,
+          "angle_budget_rad": 0.010001795744075911,
+          "load_port_bearing_reactions": [
+            [
+              -9.845988747319671,
+              -7.760544745706228,
+              -0.0
+            ],
+            [
+              -31.127679289976328,
+              6.4287612657797455,
+              -1.360771475396811e-12
+            ]
+          ],
+          "numerical_checks": {
+            "torque_residual_n_m": 0.0,
+            "path_residual_m": 1.681102401843203e-09,
+            "gauge_torque_residual_n_m": -3.197442310920451e-14,
+            "free_dof_residual_rel": 8.378622570102652e-13
+          },
+          "planets": [
+            {
+              "planet_index": 1,
+              "tangential_force_n": 130.44392782664087,
+              "axis_dx_dz_rad": 9.938582604142836e-05,
+              "axis_dy_dz_rad": -0.0007738683569891142,
+              "sun_planet_gap_lead_m": -1.10913028808825e-05,
+              "planet_ring_gap_lead_m": -1.2175433266889178e-05,
+              "sun_planet_peak_pa": 60593198.20757175,
+              "planet_ring_peak_pa": 23521473.11697454
+            },
+            {
+              "planet_index": 2,
+              "tangential_force_n": 132.1875612582034,
+              "axis_dx_dz_rad": 0.0007427461707777245,
+              "axis_dy_dz_rad": 0.0003399545369679465,
+              "sun_planet_gap_lead_m": -1.2647914773377945e-05,
+              "planet_ring_gap_lead_m": -1.1797238637949637e-05,
+              "sun_planet_peak_pa": 61445206.936206475,
+              "planet_ring_peak_pa": 23641644.231877256
+            },
+            {
+              "planet_index": 3,
+              "tangential_force_n": 137.36851091515575,
+              "axis_dx_dz_rad": -0.0005452866549727392,
+              "axis_dy_dz_rad": 0.00034071209920119686,
+              "sun_planet_gap_lead_m": -9.784065853445992e-06,
+              "planet_ring_gap_lead_m": -9.550611602867562e-06,
+              "sun_planet_peak_pa": 61640008.055800214,
+              "planet_ring_peak_pa": 23912187.10869803
+            }
+          ]
+        },
+        {
+          "label": "reverse",
+          "output_torque_n_m": -16,
+          "output_speed_rad_s": -2.6179938779914944,
+          "load_share_factor": 1.0355281342646836,
+          "output_stiffness_n_m_per_rad": 5404.544253926552,
+          "angle_budget_rad": 0.009696724017067523,
+          "load_port_bearing_reactions": [
+            [
+              7.351029530818449,
+              -1.006849438361183,
+              0.0
+            ],
+            [
+              23.37075009723646,
+              -28.615137761222858,
+              2.461893030901977e-13
+            ]
+          ],
+          "numerical_checks": {
+            "torque_residual_n_m": 3.552713678800501e-15,
+            "path_residual_m": 1.5559648071936452e-09,
+            "gauge_torque_residual_n_m": 4.973799150320701e-14,
+            "free_dof_residual_rel": 5.269590643444684e-13
+          },
+          "planets": [
+            {
+              "planet_index": 1,
+              "tangential_force_n": 113.97785611865602,
+              "axis_dx_dz_rad": -7.527545052248664e-05,
+              "axis_dy_dz_rad": 0.0007625498281233128,
+              "sun_planet_gap_lead_m": -1.1876930669530319e-05,
+              "planet_ring_gap_lead_m": -1.1048487539274724e-05,
+              "sun_planet_peak_pa": 57235421.01705041,
+              "planet_ring_peak_pa": 21990244.412188455
+            },
+            {
+              "planet_index": 2,
+              "tangential_force_n": 118.84843907960368,
+              "axis_dx_dz_rad": -0.0006474928067351101,
+              "axis_dy_dz_rad": -0.00022713534543199721,
+              "sun_planet_gap_lead_m": -9.443137963753294e-06,
+              "planet_ring_gap_lead_m": -1.0825354189935724e-05,
+              "sun_planet_peak_pa": 57548884.79650859,
+              "planet_ring_peak_pa": 22412035.58073915
+            },
+            {
+              "planet_index": 3,
+              "tangential_force_n": 122.72926035729581,
+              "axis_dx_dz_rad": 0.0004979247692042356,
+              "axis_dy_dz_rad": -0.0002277028019464572,
+              "sun_planet_gap_lead_m": -8.478405595788833e-06,
+              "planet_ring_gap_lead_m": -7.924632499862163e-06,
+              "sun_planet_peak_pa": 58098772.478116125,
+              "planet_ring_peak_pa": 22538138.05963978
+            }
+          ]
+        },
+        {
+          "label": "hold",
+          "output_torque_n_m": 10,
+          "output_speed_rad_s": 0.0,
+          "load_share_factor": 1.033864422542231,
+          "output_stiffness_n_m_per_rad": 4986.36142933671,
+          "angle_budget_rad": 0.008741971323483989,
+          "load_port_bearing_reactions": [
+            [
+              -5.942438353307889,
+              -4.554542940198321,
+              -0.0
+            ],
+            [
+              -19.612609331074037,
+              4.983772575590682,
+              -8.507936730529981e-13
+            ]
+          ],
+          "numerical_checks": {
+            "torque_residual_n_m": 1.7763568394002505e-15,
+            "path_residual_m": 1.1152817324587517e-09,
+            "gauge_torque_residual_n_m": -1.7763568394002505e-14,
+            "free_dof_residual_rel": 7.741667288403024e-13
+          },
+          "planets": [
+            {
+              "planet_index": 1,
+              "tangential_force_n": 72.2643308622759,
+              "axis_dx_dz_rad": 6.650960984825785e-05,
+              "axis_dy_dz_rad": -0.0004386544767539958,
+              "sun_planet_gap_lead_m": -6.231243977401571e-06,
+              "planet_ring_gap_lead_m": -6.956529431936203e-06,
+              "sun_planet_peak_pa": 44776043.87094773,
+              "planet_ring_peak_pa": 17433844.812056977
+            },
+            {
+              "planet_index": 2,
+              "tangential_force_n": 73.3753415420033,
+              "axis_dx_dz_rad": 0.0004239162726128924,
+              "axis_dy_dz_rad": 0.00018006711653604572,
+              "sun_planet_gap_lead_m": -7.179909736662983e-06,
+              "planet_ring_gap_lead_m": -6.561946888599115e-06,
+              "sun_planet_peak_pa": 45436383.8114443,
+              "planet_ring_peak_pa": 17527015.030906152
+            },
+            {
+              "planet_index": 3,
+              "tangential_force_n": 76.58254981794306,
+              "axis_dx_dz_rad": -0.0002917093160357291,
+              "axis_dy_dz_rad": 0.00018053607686665976,
+              "sun_planet_gap_lead_m": -5.212892679105711e-06,
+              "planet_ring_gap_lead_m": -5.105570072634918e-06,
+              "sun_planet_peak_pa": 45626435.606475316,
+              "planet_ring_peak_pa": 17764815.877086014
+            }
+          ]
+        },
+        {
+          "label": "backdrive",
+          "output_torque_n_m": 7,
+          "output_speed_rad_s": -2.0943951023931953,
+          "load_share_factor": 1.0479457425070584,
+          "output_stiffness_n_m_per_rad": 4681.054384916354,
+          "angle_budget_rad": 0.008231712635201543,
+          "load_port_bearing_reactions": [
+            [
+              -4.6296824984881955,
+              0.7308945892621466,
+              -0.0
+            ],
+            [
+              -15.782895349230856,
+              16.54274961055049,
+              -4.062856889232466e-13
+            ]
+          ],
+          "numerical_checks": {
+            "torque_residual_n_m": 8.881784197001252e-16,
+            "path_residual_m": 8.794553762808081e-10,
+            "gauge_torque_residual_n_m": -1.509903313490213e-14,
+            "free_dof_residual_rel": 7.937867174114549e-13
+          },
+          "planets": [
+            {
+              "planet_index": 1,
+              "tangential_force_n": 49.427303785247084,
+              "axis_dx_dz_rad": 5.578562630570554e-05,
+              "axis_dy_dz_rad": -0.00035423328767546236,
+              "sun_planet_gap_lead_m": -5.020649576972389e-06,
+              "planet_ring_gap_lead_m": -5.624213815093002e-06,
+              "sun_planet_peak_pa": 37164859.51841223,
+              "planet_ring_peak_pa": 14455012.69989084
+            },
+            {
+              "planet_index": 2,
+              "tangential_force_n": 51.790324381053615,
+              "axis_dx_dz_rad": 0.00030607858123455625,
+              "axis_dy_dz_rad": 7.8595781851838e-05,
+              "sun_planet_gap_lead_m": -5.041225185946355e-06,
+              "planet_ring_gap_lead_m": -4.1113734269841685e-06,
+              "sun_planet_peak_pa": 37980276.80489738,
+              "planet_ring_peak_pa": 14637394.60127548
+            },
+            {
+              "planet_index": 3,
+              "tangential_force_n": 54.33792738925488,
+              "axis_dx_dz_rad": -0.00019515253897067078,
+              "axis_dy_dz_rad": 7.896829421966841e-05,
+              "sun_planet_gap_lead_m": -2.9749577123004504e-06,
+              "planet_ring_gap_lead_m": -3.3012452331420016e-06,
+              "sun_planet_peak_pa": 38013204.8725911,
+              "planet_ring_peak_pa": 14904168.124333585
+            }
+          ]
+        }
+      ],
+      "checks_failed": [
+        "contact_pressure_pa"
+      ],
+      "checks_missing": [],
+      "passes_documented_checks": false,
+      "incremental_stiffness_check": {
+        "label": "forward",
+        "center_torque_n_m": 18,
+        "torque_step_n_m": 0.1,
+        "elastic_angles_rad": [
+          0.0032499386192814724,
+          0.0032801756822592263
+        ],
+        "output_incremental_stiffness_n_m_per_rad": 6614.399029004394
+      }
+    },
+    {
+      "face_width_mm": 20,
+      "layout": {
+        "pin_span_m": 0.024999999999999998,
+        "carrier_max_od_m": 0.07200000000000001,
+        "outer_diameter_m": 0.09675,
+        "axial_length_m": 0.07175000000000001,
+        "bearing_spacing_m": 0.005,
+        "bearing_load_offset_m": 0.006499999999999999,
+        "housing_root_z_m": -0.046,
+        "motor_end_z_m": -0.014499999999999999,
+        "plates_centre_z_m": [
+          -0.012499999999999999,
+          0.012499999999999999
+        ],
+        "output_z_m": 0.025750000000000002,
+        "bearing_centres_z_m": [
+          0.01675,
+          0.021750000000000002
+        ],
+        "ring_tip_to_carrier_radius_clearance_m": 0.002249999999999995,
+        "tie_to_planet_tip_clearance_m": 0.002608110706194395,
+        "motor_to_housing_radial_clearance_m": 0.00047499999999999626,
+        "planet_centres_xy_m": [
+          [
+            0.0225,
+            0.0
+          ],
+          [
+            -0.011249999999999994,
+            0.01948557158514987
+          ],
+          [
+            -0.01125000000000001,
+            -0.019485571585149866
+          ]
+        ],
+        "tie_centres_xy_m": [
+          [
+            0.014500000000000004,
+            0.02511473670974872
+          ],
+          [
+            -0.029,
+            3.551475717527324e-18
+          ],
+          [
+            0.014499999999999982,
+            -0.025114736709748734
+          ]
+        ]
+      },
+      "gear_tip_radii_m": {
+        "sun": 0.006750000000000001,
+        "planet": 0.01675,
+        "ring": 0.03825
+      },
+      "structure_equal_share_stiffness_n_m_per_rad": 18825.39721074026,
+      "port_compliance_non_torsional": [
+        [
+          1.9886240240938826e-07,
+          1.1434201771229944e-19,
+          -1.5220367571294584e-20,
+          -1.7445868345193635e-17,
+          2.615227137274761e-05
+        ],
+        [
+          1.1438854080357644e-19,
+          1.9886240240958482e-07,
+          -3.074511324344177e-20,
+          -2.6152271372776274e-05,
+          1.7442174661673405e-17
+        ],
+        [
+          -1.520617618235624e-20,
+          -3.0712302964801004e-20,
+          8.423767317338474e-08,
+          4.7244233859191854e-18,
+          -2.336046268905141e-18
+        ],
+        [
+          -1.74490687058077e-17,
+          -2.6152271372776284e-05,
+          4.726989551162303e-18,
+          0.004023237621005809,
+          -2.660415324408675e-15
+        ],
+        [
+          2.6152271372747597e-05,
+          1.7435855771871094e-17,
+          -2.340302352684785e-18,
+          -2.660431248739165e-15,
+          0.004023237621001651
+        ]
+      ],
+      "additional_path_compliance_m_per_n": {
+        "positive": [
+          [
+            6.9534869550975145e-06,
+            -3.3153923004172824e-06,
+            -3.315392300408783e-06
+          ],
+          [
+            -3.3153923004172824e-06,
+            6.95348695509622e-06,
+            -3.3153923004076673e-06
+          ],
+          [
+            -3.315392300408783e-06,
+            -3.3153923004076673e-06,
+            6.953486955087909e-06
+          ]
+        ],
+        "negative": [
+          [
+            6.953486955097518e-06,
+            -3.31539230041728e-06,
+            -3.3153923004087875e-06
+          ],
+          [
+            -3.31539230041728e-06,
+            6.953486955096217e-06,
+            -3.3153923004076664e-06
+          ],
+          [
+            -3.3153923004087875e-06,
+            -3.3153923004076664e-06,
+            6.953486955087914e-06
+          ]
+        ]
+      },
+      "diameter_margin_m": 0.01525,
+      "axial_margin_m": 0.0012499999999999872,
+      "checks": {
+        "motor_speed": {
+          "status": "passed",
+          "actual": 22.619467105846507,
+          "threshold": 430.0,
+          "relation": "<=",
+          "scope": "电机代表工况最大转速，rad/s",
+          "margin": 407.3805328941535,
+          "relative_margin": 0.9473965881259383,
+          "governing_location": {
+            "case_index": 0,
+            "label": "forward"
+          }
+        },
+        "motor_peak_torque": {
+          "status": "passed",
+          "actual": 0.7969147936507937,
+          "threshold": 1.0,
+          "relation": "<=",
+          "scope": "逐工况恒转矩—恒功率峰值包络利用率",
+          "margin": 0.20308520634920635,
+          "relative_margin": 0.20308520634920635,
+          "governing_location": {
+            "case_index": 0,
+            "label": "forward"
+          }
+        },
+        "motor_continuous_screen": {
+          "status": "passed",
+          "actual": 0.7514900571356433,
+          "threshold": 1.0,
+          "relation": "<=",
+          "scope": "按转速包络归一化的连续转矩RMS初筛，不替代温升校核",
+          "margin": 0.24850994286435668,
+          "relative_margin": 0.24850994286435668,
+          "governing_location": null
+        },
+        "brake_static_screen": {
+          "status": "passed",
+          "actual": 4.0,
+          "threshold": 3.25,
+          "relation": ">=",
+          "scope": "输入侧静态保持力矩，N·m；不含动态制动认证",
+          "margin": 0.75,
+          "relative_margin": 0.23076923076923078,
+          "governing_location": null
+        },
+        "contact_pressure_pa": {
+          "status": "passed",
+          "actual": 56288508.81248239,
+          "threshold": 60000000.0,
+          "relation": "<=",
+          "scope": "当前离散局部Hertz峰压，Pa；须另查网格/相位收敛",
+          "margin": 3711491.187517613,
+          "relative_margin": 0.06185818645862689,
+          "governing_location": {
+            "mesh": "sun_planet",
+            "planet_index": 2,
+            "case_index": 0,
+            "label": "forward"
+          }
+        },
+        "angle_budget_rad": {
+          "status": "passed",
+          "actual": 0.009833250253584322,
+          "threshold": 0.053,
+          "relation": "<=",
+          "scope": "指定受载状态的未补偿确定性角度预算，rad",
+          "margin": 0.04316674974641568,
+          "relative_margin": 0.8144669763474656,
+          "governing_location": {
+            "case_index": 0,
+            "label": "forward"
+          }
+        },
+        "motor_temperature_k": {
+          "status": "passed",
+          "actual": 310.5927549497361,
+          "threshold": 338.15,
+          "relation": "<=",
+          "scope": "给定热参数的电机节点最高温度，K",
+          "margin": 27.557245050263873,
+          "relative_margin": 0.08149414475902374,
+          "governing_location": null
+        },
+        "gear_temperature_k": {
+          "status": "passed",
+          "actual": 305.7793045025239,
+          "threshold": 318.15,
+          "relation": "<=",
+          "scope": "给定热参数的传动节点最高温度，K",
+          "margin": 12.37069549747605,
+          "relative_margin": 0.038883217028056104,
+          "governing_location": null
+        },
+        "maximum_load_share_factor": {
+          "status": "passed",
+          "actual": 1.0440248870881454,
+          "threshold": 1.5,
+          "relation": "<=",
+          "scope": "有载工况最大均载系数；全零载时未定义",
+          "margin": 0.45597511291185455,
+          "relative_margin": 0.303983408607903,
+          "governing_location": {
+            "case_index": 3,
+            "label": "backdrive"
+          }
+        },
+        "fatigue_damage_per_input_history": {
+          "status": "not_evaluated",
+          "actual": null,
+          "threshold": null,
+          "relation": "<=",
+          "scope": "给定热点标量应力谱的Miner损伤；不代表整关节服役寿命",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": null
+        },
+        "maximum_pin_stiffness_relative_difference": {
+          "status": "not_configured",
+          "actual": 0.0,
+          "threshold": null,
+          "relation": "<=",
+          "scope": "简支圆销平均弯剪刚度与系统最终采用kpin之最大相对差",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": {
+            "planet_index": 0
+          }
+        },
+        "minimum_contact_safety_factor": {
+          "status": "not_evaluated",
+          "actual": null,
+          "threshold": null,
+          "relation": ">=",
+          "scope": "给定评级因子与材料限值的最小接触安全系数",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": null
+        },
+        "minimum_bending_safety_factor": {
+          "status": "not_evaluated",
+          "actual": null,
+          "threshold": null,
+          "relation": ">=",
+          "scope": "给定评级因子与材料限值的最小齿根安全系数",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": null
+        },
+        "minimum_bearing_static_safety_factor": {
+          "status": "passed",
+          "actual": 22.078823753099144,
+          "threshold": 2.0,
+          "relation": ">=",
+          "scope": "输出双支承基本静安全；不含行星轴承",
+          "margin": 20.078823753099144,
+          "relative_margin": 10.039411876549572,
+          "governing_location": {
+            "case_index": 1,
+            "label": "reverse",
+            "bearing_index": 1
+          }
+        },
+        "minimum_bearing_life_hours": {
+          "status": "not_configured",
+          "actual": 54642958.33460638,
+          "threshold": null,
+          "relation": ">=",
+          "scope": "输出双支承基本L10小时数；无摆动/润滑/微动修正",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": null
+        },
+        "minimum_output_torsional_stiffness_n_m_per_rad": {
+          "status": "passed",
+          "actual": 5017.791996064544,
+          "threshold": 350.0,
+          "relation": ">=",
+          "scope": "最终承载分支局部输出扭转刚度，N·m/rad",
+          "margin": 4667.791996064544,
+          "relative_margin": 13.336548560184411,
+          "governing_location": {
+            "case_index": 3,
+            "label": "backdrive"
+          }
+        },
+        "minimum_planet_bearing_static_safety_factor": {
+          "status": "passed",
+          "actual": 6.313118478322604,
+          "threshold": 3.0,
+          "relation": ">=",
+          "scope": "显式容量/系数下的行星轴承基本静安全",
+          "margin": 3.313118478322604,
+          "relative_margin": 1.1043728261075347,
+          "governing_location": {
+            "case_index": 0,
+            "label": "forward",
+            "planet_index": 2
+          }
+        },
+        "minimum_planet_bearing_basic_l10_hours": {
+          "status": "not_configured",
+          "actual": 529226.1387724768,
+          "threshold": null,
+          "relation": ">=",
+          "scope": "行星相对行星架转速的基本L10小时数；无摆动/润滑修正",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": null
+        },
+        "planet_pin_static": {
+          "status": "passed",
+          "actual": 0.5088257537224176,
+          "threshold": 1.0,
+          "relation": "<=",
+          "scope": "销弯曲/横剪/平均面压各自实际值×要求安全系数/许用值的最大值；不含局部/疲劳",
+          "margin": 0.49117424627758244,
+          "relative_margin": 0.49117424627758244,
+          "governing_location": {
+            "case_index": 0,
+            "label": "forward",
+            "planet_index": 2,
+            "stress_kind": "bending"
+          }
+        },
+        "dc_bus_maximum_voltage": {
+          "status": "not_evaluated",
+          "actual": null,
+          "threshold": null,
+          "relation": "<=",
+          "scope": "未配置电容、逆变效率、源电压与回馈吸收模型",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": null
+        },
+        "dc_bus_minimum_voltage": {
+          "status": "not_evaluated",
+          "actual": null,
+          "threshold": null,
+          "relation": ">=",
+          "scope": "理想无限供能电源维持源电压下限；未评价真实电源欠压能力，不计为已通过的物理校核",
+          "margin": null,
+          "relative_margin": null,
+          "governing_location": null
+        }
+      },
+      "task": [
+        {
+          "label": "forward",
+          "output_torque_n_m": 18,
+          "output_speed_rad_s": 3.1415926535897927,
+          "load_share_factor": 1.0276220891903376,
+          "output_stiffness_n_m_per_rad": 5812.583052204281,
+          "angle_budget_rad": 0.009833250253584322,
+          "load_port_bearing_reactions": [
+            [
+              -10.132093449973626,
+              -7.764930933714791,
+              0.0
+            ],
+            [
+              -30.082180906335108,
+              5.635061753548775,
+              2.848808478140291e-13
+            ]
+          ],
+          "numerical_checks": {
+            "torque_residual_n_m": 0.0,
+            "path_residual_m": 1.3664163736311439e-09,
+            "gauge_torque_residual_n_m": -3.552713678800501e-14,
+            "free_dof_residual_rel": 4.866994213515275e-13
+          },
+          "planets": [
+            {
+              "planet_index": 1,
+              "tangential_force_n": 130.7099563933882,
+              "axis_dx_dz_rad": 7.566022058792552e-05,
+              "axis_dy_dz_rad": -0.000716468536506262,
+              "sun_planet_gap_lead_m": -1.2947657545813593e-05,
+              "planet_ring_gap_lead_m": -1.3978053026890964e-05,
+              "sun_planet_peak_pa": 55411278.91050398,
+              "planet_ring_peak_pa": 21341195.544484112
+            },
+            {
+              "planet_index": 2,
+              "tangential_force_n": 132.2737650479001,
+              "axis_dx_dz_rad": 0.0006839779042647684,
+              "axis_dy_dz_rad": 0.00033678133044381996,
+              "sun_planet_gap_lead_m": -1.4641364146255988e-05,
+              "planet_ring_gap_lead_m": -1.3941027170824233e-05,
+              "sun_planet_peak_pa": 56247841.5634471,
+              "planet_ring_peak_pa": 21456124.234957803
+            },
+            {
+              "planet_index": 3,
+              "tangential_force_n": 137.0162785587117,
+              "axis_dx_dz_rad": -0.0005336745722560988,
+              "axis_dy_dz_rad": 0.00033736855869531435,
+              "sun_planet_gap_lead_m": -1.2029574246451768e-05,
+              "planet_ring_gap_lead_m": -1.1699515740805837e-05,
+              "sun_planet_peak_pa": 56288508.81248239,
+              "planet_ring_peak_pa": 21639087.898479663
+            }
+          ]
+        },
+        {
+          "label": "reverse",
+          "output_torque_n_m": -16,
+          "output_speed_rad_s": -2.6179938779914944,
+          "load_share_factor": 1.0324685370362963,
+          "output_stiffness_n_m_per_rad": 5710.950195643264,
+          "angle_budget_rad": 0.009538023628759293,
+          "load_port_bearing_reactions": [
+            [
+              7.578660059217438,
+              -1.254008117822266,
+              0.0
+            ],
+            [
+              22.57735374749123,
+              -27.17220064489401,
+              8.256753900066411e-13
+            ]
+          ],
+          "numerical_checks": {
+            "torque_residual_n_m": 1.7763568394002505e-15,
+            "path_residual_m": 1.2647353651829788e-09,
+            "gauge_torque_residual_n_m": 5.684341886080802e-14,
+            "free_dof_residual_rel": 7.488552341785104e-13
+          },
+          "planets": [
+            {
+              "planet_index": 1,
+              "tangential_force_n": 114.37644893094627,
+              "axis_dx_dz_rad": -5.721989770655867e-05,
+              "axis_dy_dz_rad": 0.0006946945039144254,
+              "sun_planet_gap_lead_m": -1.3447393132871806e-05,
+              "planet_ring_gap_lead_m": -1.2658415837897963e-05,
+              "sun_planet_peak_pa": 52409647.63619886,
+              "planet_ring_peak_pa": 19964264.291826855
+            },
+            {
+              "planet_index": 2,
+              "tangential_force_n": 118.81246519808529,
+              "axis_dx_dz_rad": -0.000598211761870202,
+              "axis_dy_dz_rad": -0.000241232337094965,
+              "sun_planet_gap_lead_m": -1.1386355996622452e-05,
+              "planet_ring_gap_lead_m": -1.2608930665667709e-05,
+              "sun_planet_peak_pa": 52608081.756581776,
+              "planet_ring_peak_pa": 20315187.137974564
+            },
+            {
+              "planet_index": 3,
+              "tangential_force_n": 122.366641426524,
+              "axis_dx_dz_rad": 0.00048453421736381575,
+              "axis_dy_dz_rad": -0.00024167242286115957,
+              "sun_planet_gap_lead_m": -1.0382780593635611e-05,
+              "planet_ring_gap_lead_m": -9.949183219564228e-06,
+              "sun_planet_peak_pa": 52972425.10359607,
+              "planet_ring_peak_pa": 20386865.898861613
+            }
+          ]
+        },
+        {
+          "label": "hold",
+          "output_torque_n_m": 10,
+          "output_speed_rad_s": 0.0,
+          "load_share_factor": 1.0310037856521237,
+          "output_stiffness_n_m_per_rad": 5312.674315178605,
+          "angle_budget_rad": 0.008618855938660012,
+          "load_port_bearing_reactions": [
+            [
+              -6.184833256212911,
+              -4.484606096393124,
+              0.0
+            ],
+            [
+              -18.915128411877614,
+              4.430673660439559,
+              1.0705965371087335e-13
+            ]
+          ],
+          "numerical_checks": {
+            "torque_residual_n_m": 0.0,
+            "path_residual_m": 9.101225275536581e-10,
+            "gauge_torque_residual_n_m": -1.9539925233402755e-14,
+            "free_dof_residual_rel": 5.100753258899919e-13
+          },
+          "planets": [
+            {
+              "planet_index": 1,
+              "tangential_force_n": 72.42538488605835,
+              "axis_dx_dz_rad": 5.043302619623096e-05,
+              "axis_dy_dz_rad": -0.0004040267980123611,
+              "sun_planet_gap_lead_m": -7.248237796879847e-06,
+              "planet_ring_gap_lead_m": -7.93472865091145e-06,
+              "sun_planet_peak_pa": 40845037.44106463,
+              "planet_ring_peak_pa": 15793328.329772908
+            },
+            {
+              "planet_index": 2,
+              "tangential_force_n": 73.42618654711768,
+              "axis_dx_dz_rad": 0.0003883745902500517,
+              "axis_dy_dz_rad": 0.00018105731807776065,
+              "sun_planet_gap_lead_m": -8.278291617773106e-06,
+              "planet_ring_gap_lead_m": -7.759866918914825e-06,
+              "sun_planet_peak_pa": 41484751.38340237,
+              "planet_ring_peak_pa": 15879265.339454943
+            },
+            {
+              "planet_index": 3,
+              "tangential_force_n": 76.3706507890462,
+              "axis_dx_dz_rad": -0.00028814002611082627,
+              "axis_dy_dz_rad": 0.00018142190799077395,
+              "sun_planet_gap_lead_m": -6.483801662303399e-06,
+              "planet_ring_gap_lead_m": -6.3157355071298795e-06,
+              "sun_planet_peak_pa": 41545730.719070606,
+              "planet_ring_peak_pa": 16046398.180551674
+            }
+          ]
+        },
+        {
+          "label": "backdrive",
+          "output_torque_n_m": 7,
+          "output_speed_rad_s": -2.0943951023931953,
+          "load_share_factor": 1.0440248870881454,
+          "output_stiffness_n_m_per_rad": 5017.791996064544,
+          "angle_budget_rad": 0.008131472678159649,
+          "load_port_bearing_reactions": [
+            [
+              -4.856610162370031,
+              0.9982013019970906,
+              -0.0
+            ],
+            [
+              -15.202380679550057,
+              15.66805187087404,
+              -6.233916553457907e-13
+            ]
+          ],
+          "numerical_checks": {
+            "torque_residual_n_m": 1.7763568394002505e-15,
+            "path_residual_m": 7.170714574151939e-10,
+            "gauge_torque_residual_n_m": -1.509903313490213e-14,
+            "free_dof_residual_rel": 4.553198645650126e-13
+          },
+          "planets": [
+            {
+              "planet_index": 1,
+              "tangential_force_n": 49.62976746089452,
+              "axis_dx_dz_rad": 4.228356998532657e-05,
+              "axis_dy_dz_rad": -0.00031859704636111406,
+              "sun_planet_gap_lead_m": -5.69842921606045e-06,
+              "planet_ring_gap_lead_m": -6.267343345034776e-06,
+              "sun_planet_peak_pa": 33910902.71325301,
+              "planet_ring_peak_pa": 13102181.611121343
+            },
+            {
+              "planet_index": 2,
+              "tangential_force_n": 51.79116431972017,
+              "axis_dx_dz_rad": 0.0002789269144079317,
+              "axis_dy_dz_rad": 9.07459918104052e-05,
+              "sun_planet_gap_lead_m": -5.808945278823175e-06,
+              "planet_ring_gap_lead_m": -4.976211937257698e-06,
+              "sun_planet_peak_pa": 34610833.57678959,
+              "planet_ring_peak_pa": 13239300.350376759
+            },
+            {
+              "planet_index": 3,
+              "tangential_force_n": 54.1346237749409,
+              "axis_dx_dz_rad": -0.00019486236743767685,
+              "axis_dy_dz_rad": 9.10361640144885e-05,
+              "sun_planet_gap_lead_m": -3.899857258985823e-06,
+              "planet_ring_gap_lead_m": -4.163676471576852e-06,
+              "sun_planet_peak_pa": 34519962.06217342,
+              "planet_ring_peak_pa": 13440505.907783804
+            }
+          ]
+        }
+      ],
+      "checks_failed": [],
+      "checks_missing": [],
+      "passes_documented_checks": true,
+      "incremental_stiffness_check": {
+        "label": "forward",
+        "center_torque_n_m": 18,
+        "torque_step_n_m": 0.1,
+        "elastic_angles_rad": [
+          0.003081865132938732,
+          0.0031111601303554118
+        ],
+        "output_incremental_stiffness_n_m_per_rad": 6827.104203331532
+      }
+    }
+  ],
+  "mesh_grid": {
+    "phases": 80,
+    "strips": 25
+  },
+  "first_path_gap_m": 0.0,
+  "physical_validation": false
+}

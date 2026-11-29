@@ -5,7 +5,7 @@ from numbers import Real
 
 import numpy as np
 
-from .analysis import _output_torsion, _prepare_transmission
+from .analysis import _output_torsion, _prepare_structure, _prepare_transmission
 from .gears import coupled_planet_contacts, CouplingConvergenceError
 from .support import support_response
 
@@ -120,17 +120,21 @@ def compare_torsion_model(config, calibration):
     结构转角和有符号半侧隙。对齐只移动角度零点，不缩放刚度或改变侧隙。
     """
     stage, _, _, sharing_options, pin = _prepare_transmission(config)
-    support_options = config['support']
+    support_options = config.get('support')
+    structure = _prepare_structure(config, stage, pin)
     backlash = _finite(config['precision']['output_backlash_rad'], '模型总自由侧隙rad')
     if backlash < 0:
         raise ValueError('模型总自由侧隙不能为负')
     rows = deepcopy(calibration['samples'])
     predictions = {}
     for torque in dict.fromkeys(row['torque_n_m'] for row in rows):
-        support = support_response([0, 0, 0, 0, 0, torque], **support_options)
+        wrench = [0, 0, 0, 0, 0, torque]
+        feedback = structure.for_wrench(wrench) if structure is not None else None
+        support = support_response(wrench, **support_options) if feedback is None else None
         try:
             sharing, _ = coupled_planet_contacts(stage, torque, sharing_options, config['mesh'],
-                support_displacement=support['generalized_displacement'])
+                support_displacement=support['generalized_displacement'] if support is not None else None,
+                structural_load=feedback)
         except CouplingConvergenceError as error:
             raise CouplingConvergenceError(f'静态扭矩{torque:g} N·m的模型未收敛：{error}') from error
         twist, stiffness = _output_torsion(sharing, support)

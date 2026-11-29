@@ -53,7 +53,7 @@ def _mesh_analysis(pair, force_t, options, member_mods, misalignment):
     return analyze_pair(pair, **kwargs)
 
 
-def coupled_planet_contacts(stage, torque, sharing, mesh, *, support_displacement=None):
+def coupled_planet_contacts(stage, torque, sharing, mesh, *, support_displacement=None, structural_load=None):
     """求周期平均LTCA与凝聚系统的载荷—位移协调。
 
     每副Fn=Ft/cosα，路径变形=δn/cosα。使用局部切线与截距
@@ -70,6 +70,9 @@ def coupled_planet_contacts(stage, torque, sharing, mesh, *, support_displacemen
     base = dict(pin_stiffness_n_per_m=sharing['pin_stiffness_n_per_m'],
                 sun_radial_stiffness_n_per_m=sharing['sun_radial_stiffness_n_per_m'],
                 extra_compliance_m_per_n=sharing.get('extra_compliance_m_per_n'))
+    if structural_load is not None:
+        gaps = gaps + structural_load.path_gap_m
+        base['extra_compliance_m_per_n'] = structural_load.path_compliance_m_per_n
     stiffness_s = _planet_vector(sharing['initial_mesh_stiffness_n_per_m'], n, '初始啮合刚度')
     stiffness_r = stiffness_s.copy()
     if np.any(stiffness_s <= 0):
@@ -85,18 +88,18 @@ def coupled_planet_contacts(stage, torque, sharing, mesh, *, support_displacemen
             or not np.isfinite(tolerance) or tolerance <= 0 or not np.isfinite(gap_tolerance)
             or gap_tolerance <= 0 or not np.isfinite(relaxation) or not 0 < relaxation <= 1):
         raise ValueError('耦合迭代上限、容差和松弛参数无效')
-    misalignments = {}
+    fixed_misalignment = {}
     displacement = np.zeros(6) if support_displacement is None else np.asarray(support_displacement, dtype=float)
     if displacement.shape != (6,) or not np.all(np.isfinite(displacement)):
         raise ValueError('输出端结构位移必须为6分量有限数组')
     for key in pairs:
-        misalignments[key] = _planet_vector(mesh.get(key + '_misalignment_m', 0), n, '齿宽失准')
+        fixed_misalignment[key] = _planet_vector(mesh.get(key + '_misalignment_m', 0), n, '齿宽失准')
         alignment = mesh.get('alignment_maps', {}).get(key)
         if alignment is not None:
             matrix = np.asarray(alignment, dtype=float)
             if matrix.shape != (n, 6) or not np.all(np.isfinite(matrix)):
                 raise ValueError('失准传递矩阵必须为行星数×6的有限数组')
-            misalignments[key] = misalignments[key] + matrix @ displacement
+            fixed_misalignment[key] = fixed_misalignment[key] + matrix @ displacement
     previous = None
     history = []
     for iteration in range(1, max_iterations + 1):
@@ -104,6 +107,10 @@ def coupled_planet_contacts(stage, torque, sharing, mesh, *, support_displacemen
                                     ring_mesh_stiffness_n_per_m=stiffness_r,
                                     path_gaps_m=gaps + offsets, **base)
         forces = np.asarray(result['tangential_forces_n'])
+        misalignments = fixed_misalignment
+        if structural_load is not None:
+            offsets_by_mesh = structural_load.mesh_misalignment(forces)
+            misalignments = {key:fixed_misalignment[key]+offsets_by_mesh[key] for key in pairs}
         contacts = {key: [] for key in pairs}
         new_stiffness = {key: np.zeros(n) for key in pairs}
         mesh_path = np.zeros(n)
