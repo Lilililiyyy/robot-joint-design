@@ -1,0 +1,54 @@
+{
+  "status": "selected",
+  "candidate_count": 288,
+  "evaluated_count": 7,
+  "rank_by": [
+    "ratio_error",
+    "gear_blank_mass_kg",
+    "axial_stack_m",
+    "outer_diameter_m"
+  ],
+  "ranking_confirmed": true,
+  "selected": {
+    "candidate_id": "g0146",
+    "stage": {
+      "sun_teeth": 25,
+      "planet_teeth": 65,
+      "ring_teeth": 155,
+      "planet_count": 3,
+      "module_m": 0.0005,
+      "face_width_m": 0.016,
+      "pressure_angle_rad": 0.3490658503988659
+    },
+    "ratio": 7.2,
+    "ratio_error": 0.0,
+    "package": {
+      "outer_diameter_m": 0.09675,
+      "motor_section_od_m": 0.0958,
+      "ring_section_od_m": 0.09675,
+      "output_support_section_od_m": 0.08299999999999999,
+      "ring_blank_od_m": 0.08875,
+      "axial_stack_m": 0.0635,
+      "gear_blank_mass_kg": 0.07986415472286562,
+      "sun_root_to_bore_wall_m": 0.0036250000000000006,
+      "planet_root_to_bore_wall_m": 0.009625,
+      "adjacent_planet_tip_gap_m": 0.00547114317029973,
+      "minimum_transverse_contact_ratio": 1.704276026712238,
+      "carrier_pitch_circle_diameter_m": 0.045,
+      "pin_support_span_m": 0.021
+    },
+    "status": "selected",
+    "reasons": [],
+    "calculation": {
+      "maximum_contact_pressure_pa": 57882878.58576315,
+      "minimum_output_torsional_stiffness_n_m_per_rad": 428.40059291507293,
+      "maximum_angle_budget_rad": 0.04818387491445259,
+      "maximum_load_share_factor": 1.0000000000000002,
+      "maximum_motor_temperature_k": 310.5927549497361,
+      "maximum_gear_temperature_k": 305.7793045025239
+    },
+    "evaluation_rank": 7
+  },
+  "physical_validation": false,
+  "scope": "有限参数网格的方案筛选。齿坯质量为排序代理，包络按给定径向分区和轴向预留量计算。结构、配合、制造及实际验收需单独完成。"
+}

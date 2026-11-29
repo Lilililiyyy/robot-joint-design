@@ -2,6 +2,10 @@
 
 [中文](api.md) · [English](api.en.md)
 
+## Generate a design from requirements
+
+`design_joint_from_requirements(requirements, *, rating_for_stage=None)` searches the supplied ratio, packaging and component constraints. It returns `candidates`, `selected` and `selected_result`. When a design is selected, `selected_result` is a `JointResult` accepted by the existing exporters. Otherwise its value is `None`. See [independent sizing](requirements_design.en.md) for fields, units, analysis budgets and selection states.
+
 ## Optional pin, planet-bearing and bus checks
 
 `planet_support={pins,bearing_ratings}` runs only when explicitly configured. See [pins and planet bearings](planet_support.en.md) for parameters and formulas. Pin utilization is the maximum `actual stress×required safety factor/allowable`; `planet_pin_static` requires a value ≤1 and enters overall screening. Explicit stiffness remains the default. Selecting `load_sharing.pin_stiffness_source="pin_geometry"` calculates stiffness first, coordinates sharing/LTCA, then checks final reactions. Configured planet-bearing static safety defaults to ≥1. Basic L10 enters acceptance only with an explicit life requirement.

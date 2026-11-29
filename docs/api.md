@@ -2,6 +2,10 @@
 
 [中文](api.md) · [English](api.en.md)
 
+## 由需求生成候选关节
+
+`design_joint_from_requirements(requirements, *, rating_for_stage=None)` 根据速比、空间和部件参数搜索指定范围。结果包含 `candidates`、`selected` 和 `selected_result`。后者有入选时为 `JointResult`，可直接交给既有导出接口，未入选时为 `None`。字段、单位、校核预算和状态见[独立选型](requirements_design.md)。
+
 ## 可选销、行星轴承与母线校核
 
 `planet_support={pins,bearing_ratings}`只在显式配置时计算；参数及公式见[销与行星轴承](planet_support.md)。销的静强度利用率取各项`实际应力×要求安全系数/许用值`最大值，`planet_pin_static`要求不大于1并参与总体初筛。默认销刚度仍由显式输入给定；选择`load_sharing.pin_stiffness_source="pin_geometry"`后，先由销几何和材料计算刚度，再协调分载/LTCA，最后使用最终反力校核。行星轴承缺省静安全要求1；基本L10只在指定寿命下限时参与判定。

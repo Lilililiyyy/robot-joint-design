@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README.en.md)
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.7.1-blue)](https://github.com/Lilililiyyy/robot-joint-design/tree/v0.7.1)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.8.0-blue)](#版本更新记录)
 
 自主开发的机器人关节模组设计项目，面向单级NGW行星传动关节，提供从任务载荷到齿轮接触、支承结构、机电匹配、精度和热性能的参数化计算。项目包含完整Python源码、双语图文案例与工程数据导出，可独立运行和接入设计流程。
 
@@ -22,6 +22,7 @@
 |模块|功能|
 |---|---|
 |需求与载荷|运动轨迹、负载惯量、重力及加速转矩、分段任务载荷谱|
+|独立选型|由速比、负载谱及安装空间生成齿轮候选，完成初筛和承载校核，输出入选方案、危险工况和回代输入|
 |行星传动|齿数装配、速比、空间间隙、逐行星载荷分配、路径误差与柔度协调|
 |齿轮接触|内外两副LTCA、传动误差、切线刚度、局部Hertz压力、正反工作面和完整齿通过程压力图|
 |强度与支承|显式因子齿面/齿根评级、六自由度支承、轴承反力、销几何/材料刚度参与分载、销弯剪与行星轴承基本评级|
@@ -43,6 +44,7 @@
 ```bash
 python -m pip install -e ".[plots]"
 python -m robot_joint examples/dfki_pendulum_case.json --output output/pendulum
+robot-joint-design examples/mn8014_design_requirements.json --output output/mn8014_design
 ```
 
 也可直接调用源码接口：
@@ -60,6 +62,12 @@ export_joint(result, "output/pendulum")
 长度、角度、力、转矩、压力分别采用m、rad、N、N·m、Pa。仅使用计算模块时可安装`python -m pip install -e .`。
 
 ## 设计案例
+
+### MN8014 单级行星关节的独立选型
+
+从 7.2∶1 速比、18 N·m 峰值任务及安装空间出发，程序生成 288 个组合并推荐 25/65/155 齿、模数 0.5 mm、齿宽 16 mm 的三行星方案。名义包络为 φ96.75 × 63.5 mm。通过单路径间隙和结构柔度复算，确定结构扭转刚度初步目标 420 N·m/rad。[设计假设、参数输出与双语图](docs/requirements_design.md)
+
+### 公开摆台的 6∶1 关节再设计
 
 以[公开摆台需求](https://github.com/dfki-ric-underactuated-lab/torque_limited_simple_pendulum/blob/11a946d4e6db58d001fdeff89be269eb61461757/hardware/testbench_description.md)为基础，开展6:1机器人关节再设计，齿数组合参考[公开钢齿轮组](https://mjbots.com/products/m05-6x-planetary-gearset)。支承、修形、材料限值、热参数及电气参数作为本项目的明确设计输入。
 
@@ -145,6 +153,7 @@ python -m examples.design_envelope --output output/design_envelope
 
 ## 版本更新记录
 
+- **0.8.0** 加入从速比、任务和包络要求独立生成并筛选单级行星方案的入口。MN8014 案例给出工程参数、加密校核和可回代的结构刚度目标。
 - **0.7.1** 增加整次扭转记录的 CSV 映射、台架边界、加载／卸载四分支和独立试次复核，并用公开样机原始记录复算。
 - **0.7.0** 加入 7.2∶1 实物关节对标、固定版本数据复算和中英图。用样机残差及整工况留出结果确定结构柔度与效率模型的开发顺序。
 - **0.6.0** 增加双向扭转标定、独立试次留验及同载荷模型对照。提供可编辑 CSV 和蓝红色双语复算图。
@@ -165,7 +174,7 @@ python -m examples.design_envelope --output output/design_envelope
 |方向|计划内容|
 |---|---|
 |接触与修形|增加参数化修形搜索，结合压力、TE与刚度开展多目标方案筛选|
-|结构与装配|接入轮缘、行星架及箱体凝聚柔度，完善配合、预紧与公差链分析|
+|结构与装配|细化电机联接、行星架、轴承座、轮缘和箱体。将同端口的结构柔度以及配合和公差链回填至选型|
 |工程标定|采集可独立留验的重复扭转试次，记录同步反力扭矩及夹具柔度，再评估结构凝聚和加载历史模型|
 |效率与温升|先支持有测量口径与有效域的转矩—转速效率表，再用分离损耗标定温升|
 |采购与公差|接入实际轴承和材料数据；由尺寸链/结构模型映射装配误差，逐步扩展公差域校核|
@@ -175,6 +184,7 @@ python -m examples.design_envelope --output output/design_envelope
 ## 文档与项目结构
 
 - [模型与公式](docs/model.md) · [API与单位](docs/api.md) · [图文案例](docs/examples.md)
+- [需求驱动的独立选型](docs/requirements_design.md)
 - [真实设计使用流程](docs/practical_workflow.md) · [设计裕量与有限情景](docs/design_envelope.md)
 - [双向静态扭转标定](docs/torsion_calibration.md)
 - [接触分析](docs/contact_patterns.md) · [行星支承](docs/planet_support.md) · [再生母线](docs/dc_bus.md)

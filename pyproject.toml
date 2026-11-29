@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "robot-joint-design"
-version = "0.7.1"
+version = "0.8.0"
 description = "单级NGW机器人关节模组参数化设计与准静态校核计算内核"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,6 +19,7 @@ plots = ["matplotlib>=3.6"]
 robot-joint = "robot_joint.__main__:main"
 robot-joint-torsion = "robot_joint.torsion_cli:main"
 robot-joint-torsion-trials = "robot_joint.torsion_trial_cli:main"
+robot-joint-design = "robot_joint.requirements_design_cli:main"
 
 [tool.setuptools]
 packages = ["robot_joint", "gear_contact"]

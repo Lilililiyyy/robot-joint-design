@@ -1,0 +1,41 @@
+{
+  "scope": "名义接口和空间预留，原点位于电机轴向输入端。轴向区间为非重叠占位预算。",
+  "coordinate": "同轴z，尺寸m",
+  "diameter_limits_m": 0.112,
+  "axial_limit_m": 0.073,
+  "package_metrics": {
+    "outer_diameter_m": 0.09675,
+    "motor_section_od_m": 0.0958,
+    "ring_section_od_m": 0.09675,
+    "output_support_section_od_m": 0.08299999999999999,
+    "ring_blank_od_m": 0.08875,
+    "axial_stack_m": 0.0635,
+    "gear_blank_mass_kg": 0.07986415472286562,
+    "sun_root_to_bore_wall_m": 0.0036250000000000006,
+    "planet_root_to_bore_wall_m": 0.009625,
+    "adjacent_planet_tip_gap_m": 0.00547114317029973,
+    "minimum_transverse_contact_ratio": 1.704276026712238,
+    "carrier_pitch_circle_diameter_m": 0.045,
+    "pin_support_span_m": 0.021
+  },
+  "interface_bores_m": {
+    "sun": 0.004,
+    "planet": 0.012
+  },
+  "motor_z_interval_m": [
+    0,
+    0.0315
+  ],
+  "gears_z_interval_m": [
+    0.0315,
+    0.0475
+  ],
+  "non_gear_reserve_axial_m": 0.016,
+  "open_interfaces": [
+    "电机联接与强度",
+    "输出支承与配合",
+    "轮缘及壳体、行星架强度与柔度",
+    "齿轮制造齿廓及根部",
+    "公差、润滑及试验"
+  ]
+}

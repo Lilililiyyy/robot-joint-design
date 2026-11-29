@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README.en.md)
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.7.1-blue)](https://github.com/Lilililiyyy/robot-joint-design/tree/v0.7.1)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.8.0-blue)](#version-history)
 
 An independently developed robot joint design project for single-stage NGW planetary actuators. It connects task loads, gear contact, structural support, motor sizing, precision and thermal performance through parameterized calculations. Complete Python source, bilingual worked examples and engineering data exports support standalone use and integration into a design workflow.
 
@@ -22,6 +22,7 @@ An independently developed robot joint design project for single-stage NGW plane
 |Module|Capabilities|
 |---|---|
 |Requirements and loads|Motion profiles, load inertia, gravity and acceleration torque, segmented duty histories|
+|Independent sizing|Generate candidates from ratio, duty and packaging limits. Screen assembly and load capacity, then export the selection, governing cases and repeatable inputs|
 |Planetary transmission|Assembly conditions, ratio, clearances, individual planet loads, path errors and compliance coupling|
 |Gear contact|Internal/external LTCA, transmission error, tangent stiffness, local Hertz pressure, loaded flanks and full tooth-passage pressure maps|
 |Strength and support|Explicit-factor flank/root rating, six-degree-of-freedom support, bearing reactions, pin geometry/material stiffness in sharing, pin bending/shear and basic planet-bearing rating|
@@ -42,6 +43,7 @@ Python 3.10 or newer is required. From the repository root:
 ```bash
 python -m pip install -e ".[plots]"
 python -m robot_joint examples/dfki_pendulum_case.json --output output/pendulum
+robot-joint-design examples/mn8014_design_requirements.json --output output/mn8014_design
 ```
 
 The source API can also be used directly:
@@ -59,6 +61,12 @@ export_joint(result, "output/pendulum")
 Length, angle, force, torque and pressure use m, rad, N, N·m and Pa. For calculation modules only, install with `python -m pip install -e .`.
 
 ## Design example
+
+### Independent MN8014 single-stage sizing
+
+Starting from a 7.2:1 ratio, an 18 N·m peak duty and an installation envelope, the solver generates 288 combinations and selects three planets, 25/65/155 teeth, 0.5 mm module and 16 mm face width. The nominal envelope is Ø96.75 × 63.5 mm. Reanalysis with a single-path gap and structural compliance establishes a provisional torsional stiffness target of 420 N·m/rad. [Assumptions, engineering exports and figures](docs/requirements_design.en.md)
+
+### 6:1 joint redesign for the public pendulum testbed
 
 A 6:1 robot joint is designed around [published pendulum requirements](https://github.com/dfki-ric-underactuated-lab/torque_limited_simple_pendulum/blob/11a946d4e6db58d001fdeff89be269eb61461757/hardware/testbench_description.md), using tooth counts from a [published steel gearset](https://mjbots.com/products/m05-6x-planetary-gearset). Support, modifications, allowable stresses, thermal and electrical parameters are explicit project design inputs.
 
@@ -144,6 +152,7 @@ Outputs support design calculation and candidate selection. Manufacturing requir
 
 ## Version history
 
+- **0.8.0** adds requirements-driven generation and screening of single-stage planetary designs. The MN8014 case provides engineering parameters, refined checks and a structural stiffness target verified by reanalysis.
 - **0.7.1** adds raw trial mapping, bench boundary metadata, four loading/unloading branches and independent trial verification, with a replay of the public hardware trace.
 - **0.7.0** adds the 7.2:1 hardware benchmark, pinned data replay and bilingual figures. Bench residuals and complete held-out conditions guide structural compliance and efficiency development.
 - **0.6.0** adds bidirectional torsion calibration, held-out runs and same-load model comparison with editable CSV inputs and bilingual blue–red plots.
@@ -164,7 +173,7 @@ The following are planned directions rather than fully implemented capabilities.
 |Direction|Planned work|
 |---|---|
 |Contact and modification|Parameterized modification search and multi-objective selection using pressure, TE and stiffness|
-|Structure and assembly|Condensed rim, carrier and housing compliance; fits, preload and tolerance-chain analysis|
+|Structure and assembly|Detail the motor attachment, carrier, bearing seats, rim and housing. Feed back compliance at the same port, fits and the resulting tolerance stack|
 |Engineering calibration|Collect repeated complete sweeps with synchronized reaction torque and fixture calibration, then evaluate condensed flexibility and loading history|
 |Efficiency and temperature|Add a bounded torque–speed efficiency table, then identify thermal parameters from separated losses|
 |Drive and service|Finite-source, absorption and protection boundaries; actual oscillating-bearing duty assessment|
@@ -175,6 +184,7 @@ The following are planned directions rather than fully implemented capabilities.
 - [Bidirectional static torsion calibration](docs/torsion_calibration.en.md)
 
 - [Model and equations](docs/model.en.md) · [API and units](docs/api.en.md) · [Worked example](docs/examples.en.md)
+- [Requirements-driven independent sizing](docs/requirements_design.en.md)
 - [Contact analysis](docs/contact_patterns.en.md) · [Planet support](docs/planet_support.en.md) · [Regenerative bus](docs/dc_bus.en.md)
 - [Design criteria](docs/design_review.en.md) · [Result benchmarks](docs/validation.en.md) · [Figures](docs/figures.en.md)
 - `robot_joint/`: joint system and performance modules; `gear_contact/`: gear geometry and contact modules.

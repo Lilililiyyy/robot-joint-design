@@ -1,0 +1,14 @@
+{
+  "status": "selected",
+  "files": {
+    "assembly_envelope.json": "4e3f0211cfd8d10d25817ffd57f620a7e5dd5378205036aa8e0081bd0b233158",
+    "bom.csv": "3540b686983c46c82871c81b25e6027547cb0a8fb3c0f10e6814b2ef90316eab",
+    "cad_parameters.json": "06c1ecaa1af98cc79ff16e5adf12e70bc73aa91333c04a824bc29f3ec289d540",
+    "candidates.csv": "ad3b892ae5e09d6b065a2d21e6330379faa8184c3f3f36f0773de63cabbdc086",
+    "layout.svg": "673575c8ca0292d96ecec084c7f9302401e89e93c8063b201623d1251c3e3685",
+    "requirements.json": "2527a0bb08eb27c7a3e505e3eba482366250b7aa08ccdf14e957add155471ea0",
+    "selected_input.json": "0efe9ff3ed95b6b5761a4af8fdaff7305fbdcefc52239dd1e9e6c21aa9cccd20",
+    "selected_margins.json": "db9363fd4c49f07b914a43e208b054af37757ab195d84a4cd5105571b311ac3e",
+    "selection.json": "7011d2702fe4a78b383981e95e5b71b298b5312afb1a8e34b803c1d9047f7651"
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "motor_speed": {
+    "status": "passed",
+    "actual": 22.619467105846507,
+    "threshold": 430.0,
+    "relation": "<=",
+    "scope": "电机代表工况最大转速，rad/s",
+    "margin": 407.3805328941535,
+    "relative_margin": 0.9473965881259383,
+    "governing_location": {
+      "case_index": 0,
+      "label": "forward"
+    }
+  },
+  "motor_peak_torque": {
+    "status": "passed",
+    "actual": 0.7969147936507937,
+    "threshold": 1.0,
+    "relation": "<=",
+    "scope": "逐工况恒转矩—恒功率峰值包络利用率",
+    "margin": 0.20308520634920635,
+    "relative_margin": 0.20308520634920635,
+    "governing_location": {
+      "case_index": 0,
+      "label": "forward"
+    }
+  },
+  "motor_continuous_screen": {
+    "status": "passed",
+    "actual": 0.7514900571356433,
+    "threshold": 1.0,
+    "relation": "<=",
+    "scope": "按转速包络归一化的连续转矩RMS初筛，不替代温升校核",
+    "margin": 0.24850994286435668,
+    "relative_margin": 0.24850994286435668,
+    "governing_location": null
+  },
+  "brake_static_screen": {
+    "status": "passed",
+    "actual": 4.0,
+    "threshold": 3.25,
+    "relation": ">=",
+    "scope": "输入侧静态保持力矩，N·m；不含动态制动认证",
+    "margin": 0.75,
+    "relative_margin": 0.23076923076923078,
+    "governing_location": null
+  },
+  "contact_pressure_pa": {
+    "status": "passed",
+    "actual": 57882878.58576315,
+    "threshold": 60000000.0,
+    "relation": "<=",
+    "scope": "当前离散局部Hertz峰压，Pa；须另查网格/相位收敛",
+    "margin": 2117121.414236851,
+    "relative_margin": 0.03528535690394752,
+    "governing_location": {
+      "mesh": "sun_planet",
+      "planet_index": 0,
+      "case_index": 0,
+      "label": "forward"
+    }
+  },
+  "angle_budget_rad": {
+    "status": "passed",
+    "actual": 0.04818387491445259,
+    "threshold": 0.053,
+    "relation": "<=",
+    "scope": "指定受载状态的未补偿确定性角度预算，rad",
+    "margin": 0.004816125085547407,
+    "relative_margin": 0.09087028463296995,
+    "governing_location": {
+      "case_index": 0,
+      "label": "forward"
+    }
+  },
+  "motor_temperature_k": {
+    "status": "passed",
+    "actual": 310.5927549497361,
+    "threshold": 338.15,
+    "relation": "<=",
+    "scope": "给定热参数的电机节点最高温度，K",
+    "margin": 27.557245050263873,
+    "relative_margin": 0.08149414475902374,
+    "governing_location": null
+  },
+  "gear_temperature_k": {
+    "status": "passed",
+    "actual": 305.7793045025239,
+    "threshold": 318.15,
+    "relation": "<=",
+    "scope": "给定热参数的传动节点最高温度，K",
+    "margin": 12.37069549747605,
+    "relative_margin": 0.038883217028056104,
+    "governing_location": null
+  },
+  "maximum_load_share_factor": {
+    "status": "passed",
+    "actual": 1.0000000000000002,
+    "threshold": 1.5,
+    "relation": "<=",
+    "scope": "有载工况最大均载系数；全零载时未定义",
+    "margin": 0.4999999999999998,
+    "relative_margin": 0.3333333333333332,
+    "governing_location": {
+      "case_index": 1,
+      "label": "reverse"
+    }
+  },
+  "fatigue_damage_per_input_history": {
+    "status": "not_evaluated",
+    "actual": null,
+    "threshold": null,
+    "relation": "<=",
+    "scope": "给定热点标量应力谱的Miner损伤；不代表整关节服役寿命",
+    "margin": null,
+    "relative_margin": null,
+    "governing_location": null
+  },
+  "maximum_pin_stiffness_relative_difference": {
+    "status": "not_configured",
+    "actual": 0.0,
+    "threshold": null,
+    "relation": "<=",
+    "scope": "简支圆销平均弯剪刚度与系统最终采用kpin之最大相对差",
+    "margin": null,
+    "relative_margin": null,
+    "governing_location": {
+      "planet_index": 0
+    }
+  },
+  "minimum_contact_safety_factor": {
+    "status": "not_evaluated",
+    "actual": null,
+    "threshold": null,
+    "relation": ">=",
+    "scope": "给定评级因子与材料限值的最小接触安全系数",
+    "margin": null,
+    "relative_margin": null,
+    "governing_location": null
+  },
+  "minimum_bending_safety_factor": {
+    "status": "not_evaluated",
+    "actual": null,
+    "threshold": null,
+    "relation": ">=",
+    "scope": "给定评级因子与材料限值的最小齿根安全系数",
+    "margin": null,
+    "relative_margin": null,
+    "governing_location": null
+  },
+  "minimum_bearing_static_safety_factor": {
+    "status": "passed",
+    "actual": 31.81655873139431,
+    "threshold": 2.0,
+    "relation": ">=",
+    "scope": "输出双支承基本静安全；不含行星轴承",
+    "margin": 29.81655873139431,
+    "relative_margin": 14.908279365697155,
+    "governing_location": {
+      "case_index": 1,
+      "label": "reverse",
+      "bearing_index": 1
+    }
+  },
+  "minimum_bearing_life_hours": {
+    "status": "not_configured",
+    "actual": 239858837.57928833,
+    "threshold": null,
+    "relation": ">=",
+    "scope": "输出双支承基本L10小时数；无摆动/润滑/微动修正",
+    "margin": null,
+    "relative_margin": null,
+    "governing_location": null
+  },
+  "minimum_output_torsional_stiffness_n_m_per_rad": {
+    "status": "passed",
+    "actual": 428.40059291507293,
+    "threshold": 350.0,
+    "relation": ">=",
+    "scope": "最终承载分支局部输出扭转刚度，N·m/rad",
+    "margin": 78.40059291507293,
+    "relative_margin": 0.22400169404306552,
+    "governing_location": {
+      "case_index": 3,
+      "label": "backdrive"
+    }
+  },
+  "minimum_planet_bearing_static_safety_factor": {
+    "status": "passed",
+    "actual": 6.4875,
+    "threshold": 3.0,
+    "relation": ">=",
+    "scope": "显式容量/系数下的行星轴承基本静安全",
+    "margin": 3.4875,
+    "relative_margin": 1.1624999999999999,
+    "governing_location": {
+      "case_index": 0,
+      "label": "forward",
+      "planet_index": 2
+    }
+  },
+  "minimum_planet_bearing_basic_l10_hours": {
+    "status": "not_configured",
+    "actual": 583198.2374951945,
+    "threshold": null,
+    "relation": ">=",
+    "scope": "行星相对行星架转速的基本L10小时数；无摆动/润滑修正",
+    "margin": null,
+    "relative_margin": null,
+    "governing_location": null
+  },
+  "planet_pin_static": {
+    "status": "passed",
+    "actual": 0.4008346714906994,
+    "threshold": 1.0,
+    "relation": "<=",
+    "scope": "销弯曲/横剪/平均面压各自实际值×要求安全系数/许用值的最大值；不含局部/疲劳",
+    "margin": 0.5991653285093006,
+    "relative_margin": 0.5991653285093006,
+    "governing_location": {
+      "case_index": 0,
+      "label": "forward",
+      "planet_index": 2,
+      "stress_kind": "bending"
+    }
+  },
+  "dc_bus_maximum_voltage": {
+    "status": "not_evaluated",
+    "actual": null,
+    "threshold": null,
+    "relation": "<=",
+    "scope": "未配置电容、逆变效率、源电压与回馈吸收模型",
+    "margin": null,
+    "relative_margin": null,
+    "governing_location": null
+  },
+  "dc_bus_minimum_voltage": {
+    "status": "not_evaluated",
+    "actual": null,
+    "threshold": null,
+    "relation": ">=",
+    "scope": "理想无限供能电源维持源电压下限；未评价真实电源欠压能力，不计为已通过的物理校核",
+    "margin": null,
+    "relative_margin": null,
+    "governing_location": null
+  }
+}

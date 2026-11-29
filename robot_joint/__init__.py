@@ -16,5 +16,6 @@ from .contact_display import contact_pass_data, member_contact_pass_data, instan
 
 from .torsion_calibration import calibrate_torsion, compare_torsion_model
 from .torsion_trials import normalize_torsion_trial, describe_torsion_trial, verify_torsion_trials
+from .requirements_design import design_joint_from_requirements
 
-__version__ = '0.7.1'
+__version__ = '0.8.0'

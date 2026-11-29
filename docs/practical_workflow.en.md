@@ -6,6 +6,8 @@ The current project supports parameter calculation, duty screening and candidate
 
 ## Minimum input package
 
+If tooth counts, module and face width are still open, begin with [requirements-driven sizing](requirements_design.en.md). Use the selected input as the basis for structural and manufacturing refinement.
+
 |Input|Actual evidence needed|Interface|
 |---|---|---|
 |Duty and installation|Mass/inertia, gravity, trajectory, stops/holding, six-component load reference|Duty, support and bearing inputs|

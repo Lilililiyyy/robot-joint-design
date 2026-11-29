@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "case_id": "mn8014_ngw_design_g0146",
+  "units": {
+    "length": "m",
+    "angle": "rad",
+    "force": "N",
+    "torque": "N m",
+    "pressure": "Pa",
+    "stiffness": "N/m"
+  },
+  "stage": {
+    "sun_teeth": 25,
+    "planet_teeth": 65,
+    "ring_teeth": 155,
+    "planet_count": 3,
+    "module_m": 0.0005,
+    "face_width_m": 0.016,
+    "pressure_angle_rad": 0.3490658503988659
+  },
+  "geometry": {
+    "ratio": 7.2,
+    "sun_radius_m": 0.00625,
+    "planet_radius_m": 0.01625,
+    "ring_radius_m": 0.03875,
+    "carrier_radius_m": 0.0225,
+    "planet_angles_rad": [
+      0.0,
+      2.0943951023931953,
+      4.1887902047863905
+    ],
+    "planet_centres_xy_m": [
+      [
+        0.0225,
+        0.0
+      ],
+      [
+        -0.011249999999999994,
+        0.01948557158514987
+      ],
+      [
+        -0.01125000000000001,
+        -0.019485571585149866
+      ]
+    ],
+    "assembly_index": 60,
+    "adjacent_tip_clearance_m": 0.00547114317029973,
+    "undercut_screen": {
+      "method": "零变位标准全齿高齿条：z·sin²α>=2；ha*=1",
+      "minimum_teeth_continuous": 17.09726434082606,
+      "sun_no_undercut_screen": true,
+      "planet_no_undercut_screen": true,
+      "automatic_design_rejection": false,
+      "unassessed": [
+        "实际刀具与齿根过渡",
+        "内齿轮渐开线/摆线/修切干涉",
+        "齿顶厚度与尖顶"
+      ]
+    },
+    "geometry_scope": "零变位直齿参考几何、均布装配、邻接齿顶圆及外齿标准齿条根切风险初筛；实际刀具及完整齿廓干涉未评估"
+  },
+  "gear_radii_m": {
+    "sun": {
+      "reference_radius_m": 0.00625,
+      "base_radius_m": 0.005873078879911928,
+      "tip_radius_m": 0.00675,
+      "root_radius_m": 0.005625
+    },
+    "planet": {
+      "reference_radius_m": 0.01625,
+      "base_radius_m": 0.015270005087771012,
+      "tip_radius_m": 0.01675,
+      "root_radius_m": 0.015625
+    },
+    "ring": {
+      "reference_radius_m": 0.03875,
+      "base_radius_m": 0.03641308905545395,
+      "tip_radius_m": 0.03825,
+      "root_radius_m": 0.039375
+    }
+  },
+  "face_width_m": 0.016,
+  "planet_support": {
+    "pins": {
+      "diameter_m": 0.006,
+      "loaded_width_m": 0.008,
+      "young_modulus_pa": 205000000000.0,
+      "poisson_ratio": 0.29,
+      "shear_coefficient": 0.85,
+      "allowable_bending_stress_pa": 200000000.0,
+      "allowable_shear_stress_pa": 100000000.0,
+      "allowable_projected_pressure_pa": 60000000.0,
+      "required_safety_factor": 1.5,
+      "support_span_m": 0.021
+    },
+    "bearing_ratings": {
+      "dynamic_capacity_n": 2010,
+      "static_capacity_n": 1730,
+      "exponent": 3.3333333333333335,
+      "radial_factor": 1.0,
+      "axial_factor": 0,
+      "static_radial_factor": 1.0,
+      "static_axial_factor": 0
+    }
+  },
+  "pin_stiffness": {
+    "source": "pin_geometry",
+    "adopted_pin_stiffness_n_per_m": [
+      66554514.24865654,
+      66554514.24865654,
+      66554514.24865654
+    ],
+    "specified_input_n_per_m": null,
+    "specified_input_used": false,
+    "load_independent": true,
+    "planets": [
+      {
+        "planet_index": 0,
+        "adopted_pin_stiffness_n_per_m": 66554514.24865654,
+        "source_parameters": {
+          "diameter_m": 0.006,
+          "support_span_m": 0.021,
+          "loaded_width_m": 0.008,
+          "young_modulus_pa": 205000000000.0,
+          "poisson_ratio": 0.29,
+          "shear_coefficient": 0.85,
+          "support_model": "simply_supported_centered_uniform"
+        },
+        "load_weighted_bending_compliance_m_per_n": 1.2974250896354069e-08,
+        "load_weighted_shear_compliance_m_per_n": 2.0510259205402235e-09,
+        "span_to_diameter_ratio": 3.5,
+        "short_pin_review_required": true
+      },
+      {
+        "planet_index": 1,
+        "adopted_pin_stiffness_n_per_m": 66554514.24865654,
+        "source_parameters": {
+          "diameter_m": 0.006,
+          "support_span_m": 0.021,
+          "loaded_width_m": 0.008,
+          "young_modulus_pa": 205000000000.0,
+          "poisson_ratio": 0.29,
+          "shear_coefficient": 0.85,
+          "support_model": "simply_supported_centered_uniform"
+        },
+        "load_weighted_bending_compliance_m_per_n": 1.2974250896354069e-08,
+        "load_weighted_shear_compliance_m_per_n": 2.0510259205402235e-09,
+        "span_to_diameter_ratio": 3.5,
+        "short_pin_review_required": true
+      },
+      {
+        "planet_index": 2,
+        "adopted_pin_stiffness_n_per_m": 66554514.24865654,
+        "source_parameters": {
+          "diameter_m": 0.006,
+          "support_span_m": 0.021,
+          "loaded_width_m": 0.008,
+          "young_modulus_pa": 205000000000.0,
+          "poisson_ratio": 0.29,
+          "shear_coefficient": 0.85,
+          "support_model": "simply_supported_centered_uniform"
+        },
+        "load_weighted_bending_compliance_m_per_n": 1.2974250896354069e-08,
+        "load_weighted_shear_compliance_m_per_n": 2.0510259205402235e-09,
+        "span_to_diameter_ratio": 3.5,
+        "short_pin_review_required": true
+      }
+    ],
+    "path_compliance_contribution_m_per_n": [
+      6.010110726757717e-08,
+      6.010110726757717e-08,
+      6.010110726757717e-08
+    ],
+    "physical_validation": false,
+    "scope": "简支圆实销中央均布横载的功共轭平均弯剪刚度；销力=2Ft，路径柔度=4/kpin；未计销孔/配合/架板局部柔度",
+    "coupling": {
+      "all_converged": true,
+      "cases": [
+        {
+          "index": 0,
+          "label": "forward",
+          "converged": true,
+          "iterations": 10,
+          "path_residual_m": 1.5970847432359662e-09,
+          "force_relative_change": 0.0,
+          "output_torque_balance_n_m": -3.552713678800501e-15
+        },
+        {
+          "index": 1,
+          "label": "reverse",
+          "converged": true,
+          "iterations": 10,
+          "path_residual_m": 1.4699492744573621e-09,
+          "force_relative_change": 1.1990408665951691e-16,
+          "output_torque_balance_n_m": 1.7763568394002505e-15
+        },
+        {
+          "index": 2,
+          "label": "hold",
+          "converged": true,
+          "iterations": 10,
+          "path_residual_m": 1.0538534742809318e-09,
+          "force_relative_change": 0.0,
+          "output_torque_balance_n_m": 0.0
+        },
+        {
+          "index": 3,
+          "label": "backdrive",
+          "converged": true,
+          "iterations": 10,
+          "path_residual_m": 8.172784797012833e-10,
+          "force_relative_change": 0.0,
+          "output_torque_balance_n_m": 8.881784197001252e-16
+        }
+      ]
+    }
+  },
+  "dc_bus": null,
+  "bearings": {
+    "spacing_m": 0.018,
+    "centre_z_m": [
+      -0.009,
+      0.009
+    ],
+    "load_offset_m": 0.014,
+    "geometry_status": "仅定义双支承轴向中心位置，未提供轴承直径、宽度或安装配合"
+  },
+  "coordinate_system": "x/y为齿轮平面，z为旋转轴；支承中点、输出载荷端口和结构刚度参考点分别登记，不默认重合",
+  "coordinate_references": {
+    "bearing_origin": "双支承轴向中点，两支承z坐标为±spacing_m/2",
+    "output_load_port_z_from_bearing_origin_m": 0.014,
+    "stiffness_reference_to_load_port_z_m": 0.0,
+    "stiffness_reference_z_from_bearing_origin_m": 0.014,
+    "wrench_reference": "output_wrench的力和自由力矩给定于输出载荷端口；结构及双支承分别作虚功一致的参考点变换",
+    "gear_axial_plane": "当前仅定义xy参数布局，未给定其相对双支承中点的实际z位置"
+  },
+  "solid_constructed": false,
+  "manufacturing_tooth_profile_constructed": false,
+  "scope": "参数级布局与CAD接入参数；未构造实体、真实齿面、根部过渡、孔位公差或装配工艺"
+}
