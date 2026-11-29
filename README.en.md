@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README.en.md)
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.8.0-blue)](#version-history)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.8.1-blue)](#version-history)
 
 An independently developed robot joint design project for single-stage NGW planetary actuators. It connects task loads, gear contact, structural support, motor sizing, precision and thermal performance through parameterized calculations. Complete Python source, bilingual worked examples and engineering data exports support standalone use and integration into a design workflow.
 
@@ -68,6 +68,8 @@ Length, angle, force, torque and pressure use m, rad, N, N·m and Pa. For calcul
 Starting from a 7.2:1 ratio, an 18 N·m peak duty and an installation envelope, the solver generates 288 combinations and selects three planets, 25/65/155 teeth, 0.5 mm module and 16 mm face width. The nominal envelope is Ø96.75 × 63.5 mm. Reanalysis with a single-path gap and structural compliance establishes a provisional torsional stiffness target of 420 N·m/rad. [Assumptions, engineering exports and figures](docs/requirements_design.en.md)
 
 With the detailed carrier and output bearing layouts, coupling the pin-seat misalignment gives peaks of 61.64 MPa for 16 mm and 56.29 MPa for 20 mm. The 20 mm layout passes the configured numerical limits and has a 1.25 mm axial margin. [Structural layouts and per-planet results](docs/mn8014_structure.en.md)
+
+For the 20 mm design, a 0.50 mm shift in the cover datum gives a 72.549 mm upper bound for overall length and at least 0.362 mm motor clearance across the specified tolerance and temperature ranges. Including the shared bearing seat gives a maximum pressure of 56.70 MPa in the reevaluated cases. [Assembly stack-up and bearing seats](docs/mn8014_assembly.en.md)
 
 ### 6:1 joint redesign for the public pendulum testbed
 
@@ -155,6 +157,7 @@ Outputs support design calculation and candidate selection. Manufacturing requir
 
 ## Version history
 
+- **0.8.1** refines the 20 mm design with an axial tolerance and thermal stack, shared housing seat compliance and coupled checks at governing dimensional corners.
 - **0.8.0** adds requirements-driven generation and screening of single-stage planetary designs. The MN8014 case includes structural layouts for two face widths, per-planet misalignment feedback and refined contact checks.
 - **0.7.1** adds raw trial mapping, bench boundary metadata, four loading/unloading branches and independent trial verification, with a replay of the public hardware trace.
 - **0.7.0** adds the 7.2:1 hardware benchmark, pinned data replay and bilingual figures. Bench residuals and complete held-out conditions guide structural compliance and efficiency development.
@@ -176,7 +179,7 @@ The following are planned directions rather than fully implemented capabilities.
 |Direction|Planned work|
 |---|---|
 |Contact and modification|Parameterized modification search and multi-objective selection using pressure, TE and stiffness|
-|Structure and assembly|Resolve local three-dimensional compliance at bearing seats, pin bores and tie joints. Verify output stiffness and misalignment with fits, preload and the tolerance stack|
+|Structure and assembly|Resolve three-dimensional cover-joint flexibility, bore ovalization, pin bores and tie joints. Verify output stiffness and misalignment with measured clearance and fits|
 |Engineering calibration|Collect repeated complete sweeps with synchronized reaction torque and fixture calibration, then evaluate condensed flexibility and loading history|
 |Efficiency and temperature|Add a bounded torque–speed efficiency table, then identify thermal parameters from separated losses|
 |Drive and service|Finite-source, absorption and protection boundaries; actual oscillating-bearing duty assessment|
@@ -189,6 +192,7 @@ The following are planned directions rather than fully implemented capabilities.
 - [Model and equations](docs/model.en.md) · [API and units](docs/api.en.md) · [Worked example](docs/examples.en.md)
 - [Requirements-driven independent sizing](docs/requirements_design.en.md)
 - [Structural design and misalignment feedback](docs/mn8014_structure.en.md)
+- [20 mm assembly stack-up and bearing seats](docs/mn8014_assembly.en.md)
 - [Contact analysis](docs/contact_patterns.en.md) · [Planet support](docs/planet_support.en.md) · [Regenerative bus](docs/dc_bus.en.md)
 - [Design criteria](docs/design_review.en.md) · [Result benchmarks](docs/validation.en.md) · [Figures](docs/figures.en.md)
 - `robot_joint/`: joint system and performance modules; `gear_contact/`: gear geometry and contact modules.

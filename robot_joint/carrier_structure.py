@@ -52,6 +52,56 @@ def _beam(start, end, section, young, poisson):
     return transform.T @ local @ transform
 
 
+def _rigid_motion(x, y, z):
+    """参考节点六自由度到偏置截面的刚体位移，转角输入rad。"""
+    motion = np.eye(6)
+    motion[:3,3:] = [[0,z,-y],[-z,0,x],[y,-x,0]]
+    return motion
+
+
+def _seat_compliance(seat, bearing_bore, bearing_spacing, material):
+    """固定端盖外周，凝聚共用座筒到两个外圈的承载平移自由度。"""
+    keys = ('root_radius_m','sleeve_od_m','web_depth_m','web_width_m','near_centre_from_web_m')
+    if not isinstance(seat, dict) or set(seat) != set(keys) | {'web_count'}:
+        raise ValueError('bearing_seat包含未知字段或缺少必要参数')
+    root, sleeve, depth, width, near = (_scalar(seat[name],name,positive=True) for name in keys)
+    count = seat['web_count']
+    if (type(count) is not int or count < 3 or not bearing_bore < sleeve < 2*root
+            or width >= sleeve*sin(pi/count)):
+        raise ValueError('端盖辐条/座筒截面无效或相邻辐条在座筒处重叠')
+    young = _scalar(material['youngs_modulus_pa'],'端盖杨氏模量Pa',positive=True)
+    poisson = _scalar(material['poisson_ratio'],'端盖泊松比')
+    if not -1 < poisson < .5:
+        raise ValueError('各向同性端盖泊松比须在(-1, 0.5)')
+    stiffness = np.zeros((18,18))
+    for angle in 2*pi*np.arange(count)/count:
+        radial = np.array([cos(angle),sin(angle),0.])
+        inner, outer = sleeve/2*radial, root*radial
+        web = _beam(outer,inner,_rectangle(width,depth),young,poisson)[6:,6:]
+        motion = _rigid_motion(*inner)
+        stiffness[:6,:6] += motion.T @ web @ motion
+    stations = [np.array([0.,0.,z]) for z in (0.,near,near+bearing_spacing)]
+    for j in (0,1):
+        span = slice(6*j,6*j+12)
+        stiffness[span,span] += _beam(stations[j],stations[j+1],
+                                     _tube(sleeve,bearing_bore),young,poisson)
+    loaded = [6,7,12,13,14]
+    scale = np.sqrt(np.diag(stiffness))
+    normalized = stiffness/np.outer(scale,scale)
+    response = cho_solve(cho_factor(normalized), np.eye(18)[:,loaded])[loaded]
+    compliance = response/np.outer(scale[loaded],scale[loaded])
+    return (compliance+compliance.T)/2
+
+
+def _positive_pair(value, name):
+    if isinstance(value, (list, tuple)):
+        if len(value) != 2:
+            raise ValueError(name+'须为共用标量或从电机到输出端的两个尺寸')
+        return tuple(_scalar(v,name,positive=True) for v in value)
+    dimension = _scalar(value,name,positive=True)
+    return dimension, dimension
+
+
 @dataclass
 class StructuralLoad:
     """一段任务的附加路径柔度、等效间隙和随行星力变化的有符号齿宽错位。"""
@@ -77,8 +127,11 @@ class StructuralLoad:
         planet_axes = (state[model.upper_pins[:, None]+np.arange(2)]
                        - state[model.lower_pins[:, None]+np.arange(2)])/spacing
         ring_axis = state[model.ring+np.array([4, 3])]*[1, -1]
-        reactions = -model.bearing_springs*(state[model.shaft_bearings[:, None]+np.arange(3)]
-                    - state[model.housing_bearings[:, None]+np.arange(3)])
+        reactions = np.zeros(6)
+        active_reactions = -model.bearing_connection_stiffness @ (model.bearing_motion_map @ state)
+        reactions[[0,1,3,4,5]] = active_reactions
+        reactions = reactions.reshape(2,3)
+        seat_deflection = model.bearing_seat_compliance @ -active_reactions
         return {
             'planet_axis_slope_xy_rad':planet_axes,
             'ring_axis_slope_xy_rad':ring_axis,
@@ -94,7 +147,10 @@ class StructuralLoad:
                 'reaction_vectors_n':reactions.tolist(),
                 'radial_loads_n':np.linalg.norm(reactions[:, :2], axis=1).tolist(),
                 'axial_loads_n':np.abs(reactions[:, 2]).tolist(),
-                'model':'梁系轴承座相对位移与线性支承弹簧',
+                'model':'梁系相对位移与轴承及共用端盖凝聚支承' if model.has_bearing_seat else
+                    '梁系轴承座相对位移与线性支承弹簧',
+                **({'seat_displacement_from_rigid_cover_m':seat_deflection.tolist()}
+                   if model.has_bearing_seat else {}),
                 'physical_validation':False},
         }
 
@@ -109,28 +165,33 @@ class CarrierStructure:
         radius = geo['carrier_radius_m']
         self.lever = 2*radius
         size_names = (
-            'plate_thickness_m','gear_end_clearance_m','rim_width_m','spoke_width_m',
+            'gear_end_clearance_m','rim_width_m','spoke_width_m',
             'tie_radius_m','tie_diameter_m','shaft_od_m','shaft_bore_m','motor_length_m',
-            'motor_end_clearance_m','bearing_width_m','bearing_od_m','bearing_spacer_m',
+            'motor_end_clearance_m','bearing_od_m','bearing_spacer_m',
             'bearing_shoulder_m','output_flange_m','ring_rim_m','housing_wall_m','motor_od_m')
         materials = ('plate_material','shaft_material','housing_material','tie_material')
         stiffnesses = ('radial_bearing_stiffness_n_per_m','locating_bearing_stiffness_n_per_m')
-        if not isinstance(dimensions, dict) or set(dimensions) != set(size_names+materials+stiffnesses):
+        required = set(size_names+materials+stiffnesses) | {'bearing_width_m','plate_thickness_m'}
+        if (not isinstance(dimensions,dict) or required-set(dimensions)
+                or set(dimensions)-required-{'bearing_seat'}):
             raise ValueError('carrier_structure包含未知字段或缺少必要参数')
         sizes = {name:_scalar(dimensions[name], name, positive=True) for name in size_names}
-        t, gap = sizes['plate_thickness_m'], sizes['gear_end_clearance_m']
-        pin_span = b+2*gap+t
+        t_front,t_back = _positive_pair(dimensions['plate_thickness_m'],'plate_thickness_m')
+        gap = sizes['gear_end_clearance_m']
+        z_front_plate = -b/2-gap-t_front/2
+        z_back_plate = b/2+gap+t_back/2
+        pin_span = z_back_plate-z_front_plate
         if not all(abs(item['support_span_m']-pin_span) <= 1e-10
                    for item in ([pins]*n if isinstance(pins, dict) else pins)):
             raise ValueError('销支承跨距须与结构两板中心距一致')
-        z_back = pin_span/2+t/2
-        z_motor_end = -z_back-sizes['motor_end_clearance_m']
+        z_back = z_back_plate+t_back/2
+        z_motor_end = z_front_plate-t_front/2-sizes['motor_end_clearance_m']
         z_ground = z_motor_end-sizes['motor_length_m']
-        bearing_w = sizes['bearing_width_m']
-        bearing_spacing = bearing_w+sizes['bearing_spacer_m']
-        z_b1 = z_back+sizes['bearing_shoulder_m']+bearing_w/2
+        w_near,w_far = _positive_pair(dimensions['bearing_width_m'],'bearing_width_m')
+        bearing_spacing = (w_near+w_far)/2+sizes['bearing_spacer_m']
+        z_b1 = z_back+sizes['bearing_shoulder_m']+w_near/2
         z_b2 = z_b1+bearing_spacing
-        z_port = z_b2+bearing_w/2+sizes['output_flange_m']
+        z_port = z_b2+w_far/2+sizes['output_flange_m']
         ring_root = geo['ring_radius_m']+1.25*stage.module_m
         shell_inner = ring_root+sizes['ring_rim_m']
         shell_outer = shell_inner+sizes['housing_wall_m']
@@ -155,13 +216,24 @@ class CarrierStructure:
             'outer_diameter_m':2*shell_outer, 'axial_length_m':z_port-z_ground,
             'bearing_spacing_m':bearing_spacing, 'bearing_load_offset_m':z_port-(z_b1+z_b2)/2,
             'housing_root_z_m':z_ground, 'motor_end_z_m':z_motor_end,
-            'plates_centre_z_m':[-pin_span/2, pin_span/2], 'output_z_m':z_port,
+            'plates_centre_z_m':[z_front_plate,z_back_plate], 'output_z_m':z_port,
             'bearing_centres_z_m':[z_b1,z_b2], 'ring_tip_to_carrier_radius_clearance_m':ring_tip-rotating_od/2,
             'tie_to_planet_tip_clearance_m':tie_to_gear, 'motor_to_housing_radial_clearance_m':motor_clearance,
             'planet_centres_xy_m':centres.tolist(),
             'tie_centres_xy_m':ties.tolist()}
-        points = [[0.,0.,z] for z in (z_ground, 0., z_b1, z_b2, pin_span/2, z_b1, z_b2, z_port)]
-        for z in (-pin_span/2, pin_span/2):
+        self.has_bearing_seat = 'bearing_seat' in dimensions
+        z_housing_support = z_b1
+        self.bearing_seat_compliance = np.zeros((5,5))
+        if self.has_bearing_seat:
+            seat = dimensions['bearing_seat']
+            self.bearing_seat_compliance = _seat_compliance(seat,sizes['bearing_od_m'],
+                                                           bearing_spacing,dimensions['housing_material'])
+            z_housing_support -= seat['near_centre_from_web_m']
+            if not shell_inner <= seat['root_radius_m'] <= shell_outer or z_housing_support <= z_back:
+                raise ValueError('端盖外周连接须位于壳体壁内且截面位于旋转架板之后')
+            self.layout['bearing_cover_web_z_m'] = z_housing_support
+        points = [[0.,0.,z] for z in (z_ground,0.,z_housing_support,z_b2,z_back_plate,z_b1,z_b2,z_port)]
+        for z in (z_front_plate,z_back_plate):
             for planet, tie in zip(centres, ties):
                 points.extend([[*planet,z], [*tie,z]])
         points = np.array(points)
@@ -189,21 +261,30 @@ class CarrierStructure:
             beam(first,second,_tube(2*shell_outer,2*shell_inner),dimensions['housing_material'],'housing')
         for first, second in ((4,5),(5,6),(6,7)):
             beam(first,second,_tube(sizes['shaft_od_m'],sizes['shaft_bore_m']),shaft,'output_shaft')
-        for ring in (lower,upper):
+        for ring, t in ((lower,t_front),(upper,t_back)):
             for i, j in zip(ring,np.roll(ring,-1)):
                 beam(i,j,_rectangle(sizes['rim_width_m'],t),plate,'plate_rim')
         for i in upper:
-            beam(4,i,_rectangle(sizes['spoke_width_m'],t),plate,'output_plate_spoke')
+            beam(4,i,_rectangle(sizes['spoke_width_m'],t_back),plate,'output_plate_spoke')
         for i, j in zip(lower[1::2],upper[1::2]):
             beam(i,j,_tube(sizes['tie_diameter_m'],0),dimensions['tie_material'],'carrier_tie')
         self.nodes_m = points
         radial_k = _scalar(dimensions['radial_bearing_stiffness_n_per_m'], '输出轴承径向等效刚度', positive=True)
         axial_k = _scalar(dimensions['locating_bearing_stiffness_n_per_m'], '定位轴承轴向等效刚度', positive=True)
-        self.bearing_springs = np.array([[radial_k,radial_k,0.],[radial_k,radial_k,axial_k]])
-        for shaft_id, shell_id, rates in zip(self.shaft_bearings,self.housing_bearings,self.bearing_springs):
-            ids = np.r_[shaft_id:shaft_id+3,shell_id:shell_id+3]
-            spring = np.diag(rates)
-            self.stiffness[np.ix_(ids,ids)] += np.block([[spring,-spring],[-spring,spring]])
+        active_bearing_dofs = [0,1,3,4,5]
+        mapping = np.zeros((6,len(points)*6))
+        for i,(shaft_id,shell_id,z) in enumerate(zip(self.shaft_bearings,self.housing_bearings,(z_b1,z_b2))):
+            rows = slice(3*i,3*i+3)
+            mapping[rows,shaft_id:shaft_id+3] = np.eye(3)
+            if self.has_bearing_seat:
+                cap = self.housing_bearings[0]
+                mapping[rows,cap:cap+6] = -_rigid_motion(0,0,z-z_housing_support)[:3]
+            else:
+                mapping[rows,shell_id:shell_id+3] = -np.eye(3)
+        self.bearing_motion_map = mapping[active_bearing_dofs]
+        self.bearing_internal_compliance = np.diag(1/np.array([radial_k]*4+[axial_k]))
+        self.bearing_connection_stiffness = np.linalg.inv(self.bearing_internal_compliance+self.bearing_seat_compliance)
+        self.stiffness += self.bearing_motion_map.T @ self.bearing_connection_stiffness @ self.bearing_motion_map
         self.active = np.delete(np.arange(6,self.stiffness.shape[0]),self.port+5-6)
         free = self.stiffness[np.ix_(self.active,self.active)]
         self.scale = np.sqrt(np.diag(free))

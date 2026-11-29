@@ -2,6 +2,8 @@
 
 [中文](mn8014_structure.md) · [English](mn8014_structure.en.md)
 
+20 mm 方案深化后的公差闭合和柔性轴承座回填见[装配与轴承座复算](mn8014_assembly.md)。
+
 对[独立选型](requirements_design.md)的 16 mm 和 20 mm 两案设计同一拓扑的双板行星架、输出空心轴、双轴承及固定齿圈壳体。保留 25/65/155 齿、0.5 mm 模数、三行星、原四段载荷谱和验收限值。两案使用同一截面、材料、支承假设和 80 相位 × 25 条带离散网格。
 
 ![结构布置、错位与齿面压力比较](../examples/results/mn8014_structure/comparison_zh.png)

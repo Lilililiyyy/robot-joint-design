@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README.en.md)
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.8.0-blue)](#版本更新记录)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.8.1-blue)](#版本更新记录)
 
 自主开发的机器人关节模组设计项目，面向单级NGW行星传动关节，提供从任务载荷到齿轮接触、支承结构、机电匹配、精度和热性能的参数化计算。项目包含完整Python源码、双语图文案例与工程数据导出，可独立运行和接入设计流程。
 
@@ -69,6 +69,8 @@ export_joint(result, "output/pendulum")
 从 7.2∶1 速比、18 N·m 峰值任务及安装空间出发，程序生成 288 个组合并推荐 25/65/155 齿、模数 0.5 mm、齿宽 16 mm 的三行星方案。名义包络为 φ96.75 × 63.5 mm。通过单路径间隙和结构柔度复算，确定结构扭转刚度初步目标 420 N·m/rad。[设计假设、参数输出与双语图](docs/requirements_design.md)
 
 加入双板行星架和输出轴承的具体布置后，回填销座错位，将 16 mm 和 20 mm 两案的峰压分别算得 61.64 和 56.29 MPa。20 mm 通过本例配置的数值判据，距轴向上限尚余 1.25 mm。[结构布局与逐行星结果](docs/mn8014_structure.md)
+
+对 20 mm 案进一步核对公差和温升，端盖基准外移 0.50 mm 后，最坏轴向总长为 72.549 mm，电机端最小间隙为 0.362 mm。共用轴承座柔度回填后，复算情景最高峰压为 56.70 MPa。[装配闭合与轴承座复算](docs/mn8014_assembly.md)
 
 ### 公开摆台的 6∶1 关节再设计
 
@@ -156,6 +158,7 @@ python -m examples.design_envelope --output output/design_envelope
 
 ## 版本更新记录
 
+- **0.8.1** 深化 20 mm 方案，增加含温升的装配闭合、共用端盖座筒柔度及公差角点回填。
 - **0.8.0** 加入从速比、任务和包络独立生成并筛选单级行星方案的入口。MN8014 案例同时给出双齿宽结构布局、逐行星错位回填和加密校核。
 - **0.7.1** 增加整次扭转记录的 CSV 映射、台架边界、加载／卸载四分支和独立试次复核，并用公开样机原始记录复算。
 - **0.7.0** 加入 7.2∶1 实物关节对标、固定版本数据复算和中英图。用样机残差及整工况留出结果确定结构柔度与效率模型的开发顺序。
@@ -177,7 +180,7 @@ python -m examples.design_envelope --output output/design_envelope
 |方向|计划内容|
 |---|---|
 |接触与修形|增加参数化修形搜索，结合压力、TE与刚度开展多目标方案筛选|
-|结构与装配|核对轴承座、销孔与连接柱的局部三维柔度，补全尺寸公差、紧固与预紧，回填并验证输出刚度及错位|
+|结构与装配|验证端盖紧固面、轴承座椭圆化、销孔与连接柱的局部三维柔度，按实测游隙和配合复核输出刚度及错位|
 |工程标定|采集可独立留验的重复扭转试次，记录同步反力扭矩及夹具柔度，再评估结构凝聚和加载历史模型|
 |效率与温升|先支持有测量口径与有效域的转矩—转速效率表，再用分离损耗标定温升|
 |采购与公差|接入实际轴承和材料数据；由尺寸链/结构模型映射装配误差，逐步扩展公差域校核|
@@ -189,6 +192,7 @@ python -m examples.design_envelope --output output/design_envelope
 - [模型与公式](docs/model.md) · [API与单位](docs/api.md) · [图文案例](docs/examples.md)
 - [需求驱动的独立选型](docs/requirements_design.md)
 - [双齿宽结构设计及错位回填](docs/mn8014_structure.md)
+- [20 mm 装配闭合与轴承座柔度](docs/mn8014_assembly.md)
 - [真实设计使用流程](docs/practical_workflow.md) · [设计裕量与有限情景](docs/design_envelope.md)
 - [双向静态扭转标定](docs/torsion_calibration.md)
 - [接触分析](docs/contact_patterns.md) · [行星支承](docs/planet_support.md) · [再生母线](docs/dc_bus.md)

@@ -10,6 +10,8 @@
 
 `analyze_joint` 可用 `carrier_structure` 由梁系尺寸生成结构路径柔度、逐工况错位和输出轴承反力。此模式要求 `pin_stiffness_source="pin_geometry"`，以及与布置匹配的双轴承坐标。显式 `support`、`extra_compliance_m_per_n` 和 `alignment_maps` 与梁系模式互斥。原有显式支承用法保持兼容。输入和结构假设见[双齿宽结构案例](mn8014_structure.md)。
 
+轴承和架板宽度可用共用标量或自电机至输出侧的二元数组，单位 m。可选 `carrier_structure.bearing_seat` 由端盖外周半径、座筒外径、辐板宽/厚、数量和端盖中面到近支点中心的轴向距离生成两站耦合柔度。启用后滚动体自身弹簧与端盖串联，返回原有反力以及五分量外圈相对端盖的局部位移。配置和可复算角点见[装配与轴承座](mn8014_assembly.md)。
+
 `planet_support={pins,bearing_ratings}`只在显式配置时计算；参数及公式见[销与行星轴承](planet_support.md)。销的静强度利用率取各项`实际应力×要求安全系数/许用值`最大值，`planet_pin_static`要求不大于1并参与总体初筛。默认销刚度仍由显式输入给定；选择`load_sharing.pin_stiffness_source="pin_geometry"`后，先由销几何和材料计算刚度，再协调分载/LTCA，最后使用最终反力校核。行星轴承缺省静安全要求1；基本L10只在指定寿命下限时参与判定。
 
 `dc_bus`直接传入`dc_bus_screen`，使用`motor.segments[*].electrical_power_w`，保留电机损耗和转子惯性影响，不以负机械功率替代回馈电功率。`dc_bus_maximum_voltage`用当前模型最高电压与输入上限比较并参与总体初筛；`dc_bus_minimum_voltage`因理想无限供能电源假设而保持`not_evaluated`，不冒称真实欠压校核。母线详细模型见[母线说明](dc_bus.md)。

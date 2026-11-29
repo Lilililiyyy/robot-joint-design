@@ -2,6 +2,8 @@
 
 [中文](mn8014_structure.md) · [English](mn8014_structure.en.md)
 
+See the [assembly and bearing seat study](mn8014_assembly.en.md) for the 20 mm tolerance stack and flexible-seat replay.
+
 The 16 mm and 20 mm [independently sized candidates](requirements_design.en.md) use the same type of two-plate carrier, hollow output shaft, paired bearings and fixed-ring housing. Both retain 25/65/155 teeth, a 0.5 mm module, three planets, the original four duty segments and the original limits. The comparison uses the same member sections, material inputs, support assumptions and 80-phase × 25-strip mesh grid.
 
 ![Structural layouts, misalignment and tooth contact pressures](../examples/results/mn8014_structure/comparison_en.png)

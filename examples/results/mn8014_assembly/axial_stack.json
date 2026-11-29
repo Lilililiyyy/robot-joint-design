@@ -1,0 +1,1197 @@
+{
+  "station_terms": {
+    "motor_end": {
+      "motor_projection": 1
+    },
+    "front_plate_start": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "locating_offset": 1.0,
+      "far_inner_width": -1.0,
+      "inner_spacer": -1.0,
+      "near_inner_width": -1.0,
+      "shaft_shoulder": -1.0,
+      "back_plate": -1.0,
+      "planet_chamber": -1.0,
+      "front_plate": -1.0
+    },
+    "chamber_start": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "locating_offset": 1.0,
+      "far_inner_width": -1.0,
+      "inner_spacer": -1.0,
+      "near_inner_width": -1.0,
+      "shaft_shoulder": -1.0,
+      "back_plate": -1.0,
+      "planet_chamber": -1.0
+    },
+    "chamber_centre": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "locating_offset": 1.0,
+      "far_inner_width": -1.0,
+      "inner_spacer": -1.0,
+      "near_inner_width": -1.0,
+      "shaft_shoulder": -1.0,
+      "back_plate": -1.0,
+      "planet_chamber": -0.5
+    },
+    "chamber_end": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "locating_offset": 1.0,
+      "far_inner_width": -1.0,
+      "inner_spacer": -1.0,
+      "near_inner_width": -1.0,
+      "shaft_shoulder": -1.0,
+      "back_plate": -1.0
+    },
+    "rear_plate_end": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "locating_offset": 1.0,
+      "far_inner_width": -1.0,
+      "inner_spacer": -1.0,
+      "near_inner_width": -1.0,
+      "shaft_shoulder": -1.0
+    },
+    "planet_centre": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "locating_offset": 1.0,
+      "far_inner_width": -1.0,
+      "inner_spacer": -1.0,
+      "near_inner_width": -1.0,
+      "shaft_shoulder": -1.0,
+      "back_plate": -1.0,
+      "planet_chamber": -0.5,
+      "planet_offset": 1.0
+    },
+    "sun_centre": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "locating_offset": 1.0,
+      "far_inner_width": -1.0,
+      "inner_spacer": -1.0,
+      "near_inner_width": -1.0,
+      "shaft_shoulder": -1.0,
+      "back_plate": -1.0,
+      "planet_chamber": -0.5,
+      "sun_offset": 1.0
+    },
+    "ring_centre": {
+      "case_joint": 1.0,
+      "ring_to_cover": -1.0
+    },
+    "cover_joint": {
+      "case_joint": 1
+    },
+    "end_cover_web_mid": {
+      "case_joint": 1.0,
+      "cap_web_depth": 0.5
+    },
+    "float_bore_end": {
+      "case_joint": 1.0,
+      "floating_seat": 1.0
+    },
+    "near_outer_front": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "locating_offset": 1.0,
+      "far_inner_width": -1.0,
+      "inner_spacer": -1.0,
+      "near_inner_width": -0.5,
+      "near_outer_offset": 1.0,
+      "near_outer_width": -0.5
+    },
+    "near_outer_back": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "locating_offset": 1.0,
+      "far_inner_width": -1.0,
+      "inner_spacer": -1.0,
+      "near_inner_width": -0.5,
+      "near_outer_offset": 1.0,
+      "near_outer_width": 0.5
+    },
+    "near_bearing_centre": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "locating_offset": 1.0,
+      "far_inner_width": -1.0,
+      "inner_spacer": -1.0,
+      "near_inner_width": -0.5
+    },
+    "far_bearing_centre": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "locating_offset": 1.0,
+      "far_inner_width": -0.5
+    },
+    "locating_outer_ring_outboard": {
+      "case_joint": 1.0,
+      "locating_face": 1.0
+    },
+    "locating_inner_ring_outboard": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "locating_offset": 1.0
+    },
+    "retainer_end": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "cap_retainer": 1.0
+    },
+    "output_face": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "locating_offset": 1.0,
+      "shaft_nose": 1.0
+    }
+  },
+  "nominal_stations_mm": {
+    "motor_end": 31.5,
+    "front_plate_start": 32.5,
+    "chamber_start": 35.5,
+    "chamber_centre": 46.5,
+    "chamber_end": 57.5,
+    "rear_plate_end": 60.5,
+    "planet_centre": 46.5,
+    "sun_centre": 46.5,
+    "ring_centre": 46.5,
+    "cover_joint": 61.25,
+    "end_cover_web_mid": 62.75,
+    "float_bore_end": 66.15,
+    "near_outer_front": 61.25,
+    "near_outer_back": 65.25,
+    "near_bearing_centre": 63.25,
+    "far_bearing_centre": 68.25,
+    "locating_outer_ring_outboard": 70.25,
+    "locating_inner_ring_outboard": 70.25,
+    "retainer_end": 71.5,
+    "output_face": 72.25
+  },
+  "clearances": {
+    "motor_to_carrier": {
+      "nominal_mm": 1.0,
+      "minimum_mm": 0.3624585999999965,
+      "required_mm": 0.25,
+      "margin_mm": 0.11245859999999652,
+      "passes": true,
+      "controlling": {
+        "nominal_mm": 1.0,
+        "min": {
+          "value_mm": 0.3624585999999965,
+          "temperature_rise_k": {
+            "housing": 0.0,
+            "rotor": 30.0,
+            "motor": 30.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.17,
+            "locating_face": 8.96,
+            "locating_offset": -0.08,
+            "motor_projection": 31.721873000000002,
+            "front_plate": 3.0420976000000004,
+            "back_plate": 3.0420976000000004,
+            "planet_chamber": 22.057938,
+            "planet_width": 20.0,
+            "planet_offset": 0.0,
+            "ring_to_cover": 14.75,
+            "ring_width": 21.8,
+            "sun_width": 21.1,
+            "sun_offset": 0.0,
+            "near_inner_width": 4.00144,
+            "far_inner_width": 4.00144,
+            "near_outer_width": 4.0,
+            "near_outer_offset": 0.0,
+            "inner_spacer": 1.0303708,
+            "shaft_shoulder": 0.7902844,
+            "shaft_nose": 2.00072,
+            "cap_retainer": 1.25,
+            "floating_seat": 4.9,
+            "cap_web_depth": 3.0
+          }
+        },
+        "max": {
+          "value_mm": 1.8885553000000108,
+          "temperature_rise_k": {
+            "housing": 30.0,
+            "rotor": 0.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.3723177,
+            "locating_face": 9.0462376,
+            "locating_offset": 0.08,
+            "motor_projection": 31.3,
+            "front_plate": 2.96,
+            "back_plate": 2.96,
+            "planet_chamber": 21.95,
+            "planet_width": 20.0,
+            "planet_offset": 0.0,
+            "ring_to_cover": 14.760177500000001,
+            "ring_width": 21.8,
+            "sun_width": 21.1,
+            "sun_offset": 0.0,
+            "near_inner_width": 3.88,
+            "far_inner_width": 3.88,
+            "near_outer_width": 4.00144,
+            "near_outer_offset": 0.0,
+            "inner_spacer": 0.97,
+            "shaft_shoulder": 0.71,
+            "shaft_nose": 2.0,
+            "cap_retainer": 1.2508625000000002,
+            "floating_seat": 4.903381,
+            "cap_web_depth": 3.0020700000000002
+          }
+        },
+        "terms": {
+          "case_joint": 1.0,
+          "locating_face": 1.0,
+          "locating_offset": 1.0,
+          "far_inner_width": -1.0,
+          "inner_spacer": -1.0,
+          "near_inner_width": -1.0,
+          "shaft_shoulder": -1.0,
+          "back_plate": -1.0,
+          "planet_chamber": -1.0,
+          "front_plate": -1.0,
+          "motor_projection": -1.0
+        }
+      }
+    },
+    "cover_to_carrier": {
+      "nominal_mm": 0.75,
+      "minimum_mm": 0.3137623999999999,
+      "required_mm": 0.25,
+      "margin_mm": 0.06376239999999989,
+      "passes": true,
+      "controlling": {
+        "nominal_mm": 0.75,
+        "min": {
+          "value_mm": 0.3137623999999999,
+          "temperature_rise_k": {
+            "housing": 30.0,
+            "rotor": 0.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.29226250000001,
+            "locating_face": 9.0462376,
+            "locating_offset": 0.08,
+            "motor_projection": 31.5,
+            "front_plate": 3.0,
+            "back_plate": 3.0,
+            "planet_chamber": 22.0,
+            "planet_width": 20.0,
+            "planet_offset": 0.0,
+            "ring_to_cover": 14.760177500000001,
+            "ring_width": 21.8,
+            "sun_width": 21.1,
+            "sun_offset": 0.0,
+            "near_inner_width": 3.88,
+            "far_inner_width": 3.88,
+            "near_outer_width": 4.00144,
+            "near_outer_offset": 0.0,
+            "inner_spacer": 0.97,
+            "shaft_shoulder": 0.71,
+            "shaft_nose": 2.0,
+            "cap_retainer": 1.2508625000000002,
+            "floating_seat": 4.903381,
+            "cap_web_depth": 3.0020700000000002
+          }
+        },
+        "max": {
+          "value_mm": 0.9435351999999986,
+          "temperature_rise_k": {
+            "housing": 0.0,
+            "rotor": 30.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.25,
+            "locating_face": 8.96,
+            "locating_offset": -0.08,
+            "motor_projection": 31.5,
+            "front_plate": 3.0020700000000002,
+            "back_plate": 3.0020700000000002,
+            "planet_chamber": 22.00792,
+            "planet_width": 20.0,
+            "planet_offset": 0.0,
+            "ring_to_cover": 14.75,
+            "ring_width": 21.8,
+            "sun_width": 21.1,
+            "sun_offset": 0.0,
+            "near_inner_width": 4.00144,
+            "far_inner_width": 4.00144,
+            "near_outer_width": 4.0,
+            "near_outer_offset": 0.0,
+            "inner_spacer": 1.0303708,
+            "shaft_shoulder": 0.7902844,
+            "shaft_nose": 2.00072,
+            "cap_retainer": 1.25,
+            "floating_seat": 4.9,
+            "cap_web_depth": 3.0
+          }
+        },
+        "terms": {
+          "locating_face": -1.0,
+          "locating_offset": -1.0,
+          "far_inner_width": 1.0,
+          "inner_spacer": 1.0,
+          "near_inner_width": 1.0,
+          "shaft_shoulder": 1.0
+        }
+      }
+    },
+    "near_bearing_to_carrier": {
+      "nominal_mm": 0.75,
+      "minimum_mm": 0.59928,
+      "required_mm": 0.25,
+      "margin_mm": 0.34928000000000003,
+      "passes": true,
+      "controlling": {
+        "nominal_mm": 0.75,
+        "min": {
+          "value_mm": 0.59928,
+          "temperature_rise_k": {
+            "housing": 30.0,
+            "rotor": 0.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.29226250000001,
+            "locating_face": 9.006210000000001,
+            "locating_offset": 0.0,
+            "motor_projection": 31.5,
+            "front_plate": 3.0,
+            "back_plate": 3.0,
+            "planet_chamber": 22.0,
+            "planet_width": 20.0,
+            "planet_offset": 0.0,
+            "ring_to_cover": 14.760177500000001,
+            "ring_width": 21.8,
+            "sun_width": 21.1,
+            "sun_offset": 0.0,
+            "near_inner_width": 3.88,
+            "far_inner_width": 4.0,
+            "near_outer_width": 4.00144,
+            "near_outer_offset": -0.05,
+            "inner_spacer": 1.0,
+            "shaft_shoulder": 0.71,
+            "shaft_nose": 2.0,
+            "cap_retainer": 1.2508625000000002,
+            "floating_seat": 4.903381,
+            "cap_web_depth": 3.0020700000000002
+          }
+        },
+        "max": {
+          "value_mm": 0.9010043999999997,
+          "temperature_rise_k": {
+            "housing": 0.0,
+            "rotor": 30.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.25,
+            "locating_face": 9.0,
+            "locating_offset": 0.0,
+            "motor_projection": 31.5,
+            "front_plate": 3.0020700000000002,
+            "back_plate": 3.0020700000000002,
+            "planet_chamber": 22.00792,
+            "planet_width": 20.0,
+            "planet_offset": 0.0,
+            "ring_to_cover": 14.75,
+            "ring_width": 21.8,
+            "sun_width": 21.1,
+            "sun_offset": 0.0,
+            "near_inner_width": 4.00144,
+            "far_inner_width": 4.00144,
+            "near_outer_width": 3.88,
+            "near_outer_offset": 0.05,
+            "inner_spacer": 1.00036,
+            "shaft_shoulder": 0.7902844,
+            "shaft_nose": 2.00072,
+            "cap_retainer": 1.25,
+            "floating_seat": 4.9,
+            "cap_web_depth": 3.0
+          }
+        },
+        "terms": {
+          "near_inner_width": 0.5,
+          "near_outer_offset": 1.0,
+          "near_outer_width": -0.5,
+          "shaft_shoulder": 1.0
+        }
+      }
+    },
+    "output_nose_from_retainer": {
+      "nominal_mm": 0.75,
+      "minimum_mm": 0.5691029999999997,
+      "required_mm": 0.4,
+      "margin_mm": 0.16910299999999967,
+      "passes": true,
+      "controlling": {
+        "nominal_mm": 0.75,
+        "min": {
+          "value_mm": 0.5691029999999997,
+          "temperature_rise_k": {
+            "housing": 30.0,
+            "rotor": 0.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.29226250000001,
+            "locating_face": 9.006210000000001,
+            "locating_offset": -0.08,
+            "motor_projection": 31.5,
+            "front_plate": 3.0,
+            "back_plate": 3.0,
+            "planet_chamber": 22.0,
+            "planet_width": 20.0,
+            "planet_offset": 0.0,
+            "ring_to_cover": 14.760177500000001,
+            "ring_width": 21.8,
+            "sun_width": 21.1,
+            "sun_offset": 0.0,
+            "near_inner_width": 4.0,
+            "far_inner_width": 4.0,
+            "near_outer_width": 4.00144,
+            "near_outer_offset": 0.0,
+            "inner_spacer": 1.0,
+            "shaft_shoulder": 0.75,
+            "shaft_nose": 1.95,
+            "cap_retainer": 1.3008970000000002,
+            "floating_seat": 4.903381,
+            "cap_web_depth": 3.0020700000000002
+          }
+        },
+        "max": {
+          "value_mm": 0.9307379999999996,
+          "temperature_rise_k": {
+            "housing": 0.0,
+            "rotor": 30.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.25,
+            "locating_face": 9.0,
+            "locating_offset": 0.08,
+            "motor_projection": 31.5,
+            "front_plate": 3.0020700000000002,
+            "back_plate": 3.0020700000000002,
+            "planet_chamber": 22.00792,
+            "planet_width": 20.0,
+            "planet_offset": 0.0,
+            "ring_to_cover": 14.75,
+            "ring_width": 21.8,
+            "sun_width": 21.1,
+            "sun_offset": 0.0,
+            "near_inner_width": 4.00144,
+            "far_inner_width": 4.00144,
+            "near_outer_width": 4.0,
+            "near_outer_offset": 0.0,
+            "inner_spacer": 1.00036,
+            "shaft_shoulder": 0.75027,
+            "shaft_nose": 2.0507379999999995,
+            "cap_retainer": 1.2,
+            "floating_seat": 4.9,
+            "cap_web_depth": 3.0
+          }
+        },
+        "terms": {
+          "locating_offset": 1.0,
+          "shaft_nose": 1.0,
+          "cap_retainer": -1.0
+        }
+      }
+    },
+    "floating_end_reserve": {
+      "nominal_mm": 0.9000000000000004,
+      "minimum_mm": 0.4864027000000015,
+      "required_mm": 0.2,
+      "margin_mm": 0.2864027000000015,
+      "passes": true,
+      "controlling": {
+        "nominal_mm": 0.9000000000000004,
+        "min": {
+          "value_mm": 0.4864027000000015,
+          "temperature_rise_k": {
+            "housing": 30.0,
+            "rotor": 0.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.29226250000001,
+            "locating_face": 9.0462376,
+            "locating_offset": 0.08,
+            "motor_projection": 31.5,
+            "front_plate": 3.0,
+            "back_plate": 3.0,
+            "planet_chamber": 22.0,
+            "planet_width": 20.0,
+            "planet_offset": 0.0,
+            "ring_to_cover": 14.760177500000001,
+            "ring_width": 21.8,
+            "sun_width": 21.1,
+            "sun_offset": 0.0,
+            "near_inner_width": 3.88,
+            "far_inner_width": 3.88,
+            "near_outer_width": 4.00144,
+            "near_outer_offset": 0.05,
+            "inner_spacer": 0.97,
+            "shaft_shoulder": 0.75,
+            "shaft_nose": 2.0,
+            "cap_retainer": 1.2508625000000002,
+            "floating_seat": 4.873360300000001,
+            "cap_web_depth": 3.0020700000000002
+          }
+        },
+        "max": {
+          "value_mm": 1.1925307999999983,
+          "temperature_rise_k": {
+            "housing": 0.0,
+            "rotor": 30.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.25,
+            "locating_face": 8.96,
+            "locating_offset": -0.08,
+            "motor_projection": 31.5,
+            "front_plate": 3.0020700000000002,
+            "back_plate": 3.0020700000000002,
+            "planet_chamber": 22.00792,
+            "planet_width": 20.0,
+            "planet_offset": 0.0,
+            "ring_to_cover": 14.75,
+            "ring_width": 21.8,
+            "sun_width": 21.1,
+            "sun_offset": 0.0,
+            "near_inner_width": 4.00144,
+            "far_inner_width": 4.00144,
+            "near_outer_width": 3.88,
+            "near_outer_offset": -0.05,
+            "inner_spacer": 1.0303708,
+            "shaft_shoulder": 0.75027,
+            "shaft_nose": 2.00072,
+            "cap_retainer": 1.25,
+            "floating_seat": 4.93,
+            "cap_web_depth": 3.0
+          }
+        },
+        "terms": {
+          "floating_seat": 1.0,
+          "locating_face": -1.0,
+          "locating_offset": -1.0,
+          "far_inner_width": 1.0,
+          "inner_spacer": 1.0,
+          "near_inner_width": 0.5,
+          "near_outer_offset": -1.0,
+          "near_outer_width": -0.5
+        }
+      }
+    },
+    "floating_engagement": {
+      "nominal_mm": 4.0,
+      "minimum_mm": 3.7374692000000014,
+      "required_mm": 3.6,
+      "margin_mm": 0.1374692000000013,
+      "passes": true,
+      "controlling": {
+        "nominal_mm": 4.0,
+        "min": {
+          "value_mm": 3.7374692000000014,
+          "temperature_rise_k": {
+            "housing": 0.0,
+            "rotor": 30.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.25,
+            "locating_face": 8.96,
+            "locating_offset": -0.08,
+            "motor_projection": 31.5,
+            "front_plate": 3.0020700000000002,
+            "back_plate": 3.0020700000000002,
+            "planet_chamber": 22.00792,
+            "planet_width": 20.0,
+            "planet_offset": 0.0,
+            "ring_to_cover": 14.75,
+            "ring_width": 21.8,
+            "sun_width": 21.1,
+            "sun_offset": 0.0,
+            "near_inner_width": 4.00144,
+            "far_inner_width": 4.00144,
+            "near_outer_width": 3.88,
+            "near_outer_offset": -0.05,
+            "inner_spacer": 1.0303708,
+            "shaft_shoulder": 0.75027,
+            "shaft_nose": 2.00072,
+            "cap_retainer": 1.25,
+            "floating_seat": 4.9,
+            "cap_web_depth": 3.0
+          }
+        },
+        "max": {
+          "value_mm": 4.3869576,
+          "temperature_rise_k": {
+            "housing": 30.0,
+            "rotor": 0.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.29226250000001,
+            "locating_face": 9.0462376,
+            "locating_offset": 0.08,
+            "motor_projection": 31.5,
+            "front_plate": 3.0,
+            "back_plate": 3.0,
+            "planet_chamber": 22.0,
+            "planet_width": 20.0,
+            "planet_offset": 0.0,
+            "ring_to_cover": 14.760177500000001,
+            "ring_width": 21.8,
+            "sun_width": 21.1,
+            "sun_offset": 0.0,
+            "near_inner_width": 3.88,
+            "far_inner_width": 3.88,
+            "near_outer_width": 4.00144,
+            "near_outer_offset": 0.05,
+            "inner_spacer": 0.97,
+            "shaft_shoulder": 0.75,
+            "shaft_nose": 2.0,
+            "cap_retainer": 1.2508625000000002,
+            "floating_seat": 4.903381,
+            "cap_web_depth": 3.0020700000000002
+          }
+        },
+        "terms": {
+          "locating_face": 1.0,
+          "locating_offset": 1.0,
+          "far_inner_width": -1.0,
+          "inner_spacer": -1.0,
+          "near_inner_width": -0.5,
+          "near_outer_offset": 1.0,
+          "near_outer_width": 0.5
+        }
+      }
+    },
+    "planet_to_plates": {
+      "nominal_mm": 1.0,
+      "minimum_mm": 0.7554220000000011,
+      "required_mm": 0.65,
+      "margin_mm": 0.10542200000000113,
+      "passes": true,
+      "controlling": {
+        "nominal_mm": 1.0,
+        "min": {
+          "value_mm": 0.7554220000000011,
+          "temperature_rise_k": {
+            "housing": 0.0,
+            "rotor": 0.0,
+            "motor": 0.0,
+            "gears": 30.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.25,
+            "locating_face": 9.0,
+            "locating_offset": 0.0,
+            "motor_projection": 31.5,
+            "front_plate": 3.0,
+            "back_plate": 3.0,
+            "planet_chamber": 21.95,
+            "planet_width": 20.119155999999997,
+            "planet_offset": -0.16,
+            "ring_to_cover": 14.75,
+            "ring_width": 21.842509999999997,
+            "sun_width": 21.141144999999998,
+            "sun_offset": 0.0,
+            "near_inner_width": 4.0,
+            "far_inner_width": 4.0,
+            "near_outer_width": 4.0,
+            "near_outer_offset": 0.0,
+            "inner_spacer": 1.0,
+            "shaft_shoulder": 0.75,
+            "shaft_nose": 2.0,
+            "cap_retainer": 1.25,
+            "floating_seat": 4.9,
+            "cap_web_depth": 3.0
+          }
+        },
+        "max": {
+          "value_mm": 1.2289689999999993,
+          "temperature_rise_k": {
+            "housing": 0.0,
+            "rotor": 30.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.25,
+            "locating_face": 9.0,
+            "locating_offset": 0.0,
+            "motor_projection": 31.5,
+            "front_plate": 3.0020700000000002,
+            "back_plate": 3.0020700000000002,
+            "planet_chamber": 22.057938,
+            "planet_width": 19.92,
+            "planet_offset": 0.16,
+            "ring_to_cover": 14.75,
+            "ring_width": 21.8,
+            "sun_width": 21.1,
+            "sun_offset": 0.0,
+            "near_inner_width": 4.00144,
+            "far_inner_width": 4.00144,
+            "near_outer_width": 4.0,
+            "near_outer_offset": 0.0,
+            "inner_spacer": 1.00036,
+            "shaft_shoulder": 0.75027,
+            "shaft_nose": 2.00072,
+            "cap_retainer": 1.25,
+            "floating_seat": 4.9,
+            "cap_web_depth": 3.0
+          }
+        },
+        "terms": {
+          "planet_chamber": 0.5,
+          "planet_offset": 1.0,
+          "planet_width": -0.5
+        }
+      }
+    },
+    "sun_to_plates": {
+      "nominal_mm": 0.4499999999999993,
+      "minimum_mm": 0.17937875000000147,
+      "required_mm": 0.1,
+      "margin_mm": 0.07937875000000147,
+      "passes": true,
+      "controlling": {
+        "nominal_mm": 0.4499999999999993,
+        "min": {
+          "value_mm": 0.17937875000000147,
+          "temperature_rise_k": {
+            "housing": 0.0,
+            "rotor": 0.0,
+            "motor": 0.0,
+            "gears": 30.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.25,
+            "locating_face": 9.0,
+            "locating_offset": 0.0,
+            "motor_projection": 31.5,
+            "front_plate": 3.0,
+            "back_plate": 3.0,
+            "planet_chamber": 21.95,
+            "planet_width": 20.038999999999998,
+            "planet_offset": 0.0,
+            "ring_to_cover": 14.75,
+            "ring_width": 21.842509999999997,
+            "sun_width": 21.191242499999998,
+            "sun_offset": -0.2,
+            "near_inner_width": 4.0,
+            "far_inner_width": 4.0,
+            "near_outer_width": 4.0,
+            "near_outer_offset": 0.0,
+            "inner_spacer": 1.0,
+            "shaft_shoulder": 0.75,
+            "shaft_nose": 2.0,
+            "cap_retainer": 1.25,
+            "floating_seat": 4.9,
+            "cap_web_depth": 3.0
+          }
+        },
+        "max": {
+          "value_mm": 0.703968999999999,
+          "temperature_rise_k": {
+            "housing": 0.0,
+            "rotor": 30.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.25,
+            "locating_face": 9.0,
+            "locating_offset": 0.0,
+            "motor_projection": 31.5,
+            "front_plate": 3.0020700000000002,
+            "back_plate": 3.0020700000000002,
+            "planet_chamber": 22.057938,
+            "planet_width": 20.0,
+            "planet_offset": 0.0,
+            "ring_to_cover": 14.75,
+            "ring_width": 21.8,
+            "sun_width": 21.05,
+            "sun_offset": 0.2,
+            "near_inner_width": 4.00144,
+            "far_inner_width": 4.00144,
+            "near_outer_width": 4.0,
+            "near_outer_offset": 0.0,
+            "inner_spacer": 1.00036,
+            "shaft_shoulder": 0.75027,
+            "shaft_nose": 2.00072,
+            "cap_retainer": 1.25,
+            "floating_seat": 4.9,
+            "cap_web_depth": 3.0
+          }
+        },
+        "terms": {
+          "planet_chamber": 0.5,
+          "sun_offset": 1.0,
+          "sun_width": -0.5
+        }
+      }
+    },
+    "ring_full_face": {
+      "nominal_mm": 0.9000000000000004,
+      "minimum_mm": 0.09854349999999812,
+      "required_mm": 0,
+      "margin_mm": 0.09854349999999812,
+      "passes": true,
+      "controlling": {
+        "nominal_mm": 0.9000000000000004,
+        "min": {
+          "value_mm": 0.09854349999999812,
+          "temperature_rise_k": {
+            "housing": 30.0,
+            "rotor": 0.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.29226250000001,
+            "locating_face": 9.0462376,
+            "locating_offset": 0.08,
+            "motor_projection": 31.5,
+            "front_plate": 3.0,
+            "back_plate": 2.96,
+            "planet_chamber": 21.95,
+            "planet_width": 20.08,
+            "planet_offset": 0.16,
+            "ring_to_cover": 14.820218900000002,
+            "ring_width": 21.74,
+            "sun_width": 21.1,
+            "sun_offset": 0.0,
+            "near_inner_width": 3.88,
+            "far_inner_width": 3.88,
+            "near_outer_width": 4.00144,
+            "near_outer_offset": 0.0,
+            "inner_spacer": 0.97,
+            "shaft_shoulder": 0.71,
+            "shaft_nose": 2.0,
+            "cap_retainer": 1.2508625000000002,
+            "floating_seat": 4.903381,
+            "cap_web_depth": 3.0020700000000002
+          }
+        },
+        "max": {
+          "value_mm": 1.4564932999999964,
+          "temperature_rise_k": {
+            "housing": 0.0,
+            "rotor": 30.0,
+            "motor": 0.0,
+            "gears": 30.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.25,
+            "locating_face": 8.96,
+            "locating_offset": -0.08,
+            "motor_projection": 31.5,
+            "front_plate": 3.0020700000000002,
+            "back_plate": 3.0420976000000004,
+            "planet_chamber": 22.057938,
+            "planet_width": 19.958844,
+            "planet_offset": -0.16,
+            "ring_to_cover": 14.69,
+            "ring_width": 21.902626999999995,
+            "sun_width": 21.141144999999998,
+            "sun_offset": 0.0,
+            "near_inner_width": 4.00144,
+            "far_inner_width": 4.00144,
+            "near_outer_width": 4.0,
+            "near_outer_offset": 0.0,
+            "inner_spacer": 1.0303708,
+            "shaft_shoulder": 0.7902844,
+            "shaft_nose": 2.00072,
+            "cap_retainer": 1.25,
+            "floating_seat": 4.9,
+            "cap_web_depth": 3.0
+          }
+        },
+        "terms": {
+          "ring_to_cover": -1.0,
+          "ring_width": 0.5,
+          "locating_face": -1.0,
+          "locating_offset": -1.0,
+          "far_inner_width": 1.0,
+          "inner_spacer": 1.0,
+          "near_inner_width": 1.0,
+          "shaft_shoulder": 1.0,
+          "back_plate": 1.0,
+          "planet_chamber": 0.5,
+          "planet_offset": -1.0,
+          "planet_width": -0.5
+        }
+      }
+    },
+    "sun_full_face": {
+      "nominal_mm": 0.5500000000000007,
+      "minimum_mm": 0.12500000000000178,
+      "required_mm": 0,
+      "margin_mm": 0.12500000000000178,
+      "passes": true,
+      "controlling": {
+        "nominal_mm": 0.5500000000000007,
+        "min": {
+          "value_mm": 0.12500000000000178,
+          "temperature_rise_k": {
+            "housing": 0.0,
+            "rotor": 0.0,
+            "motor": 0.0,
+            "gears": 0.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.25,
+            "locating_face": 9.0,
+            "locating_offset": 0.0,
+            "motor_projection": 31.5,
+            "front_plate": 3.0,
+            "back_plate": 3.0,
+            "planet_chamber": 22.0,
+            "planet_width": 20.08,
+            "planet_offset": -0.16,
+            "ring_to_cover": 14.75,
+            "ring_width": 21.8,
+            "sun_width": 21.05,
+            "sun_offset": 0.2,
+            "near_inner_width": 4.0,
+            "far_inner_width": 4.0,
+            "near_outer_width": 4.0,
+            "near_outer_offset": 0.0,
+            "inner_spacer": 1.0,
+            "shaft_shoulder": 0.75,
+            "shaft_nose": 2.0,
+            "cap_retainer": 1.25,
+            "floating_seat": 4.9,
+            "cap_web_depth": 3.0
+          }
+        },
+        "max": {
+          "value_mm": 0.9761992499999987,
+          "temperature_rise_k": {
+            "housing": 0.0,
+            "rotor": 0.0,
+            "motor": 0.0,
+            "gears": 30.0
+          },
+          "actual_dimensions_mm": {
+            "case_joint": 61.25,
+            "locating_face": 9.0,
+            "locating_offset": 0.0,
+            "motor_projection": 31.5,
+            "front_plate": 3.0,
+            "back_plate": 3.0,
+            "planet_chamber": 22.0,
+            "planet_width": 19.958844,
+            "planet_offset": 0.16,
+            "ring_to_cover": 14.75,
+            "ring_width": 21.842509999999997,
+            "sun_width": 21.191242499999998,
+            "sun_offset": -0.2,
+            "near_inner_width": 4.0,
+            "far_inner_width": 4.0,
+            "near_outer_width": 4.0,
+            "near_outer_offset": 0.0,
+            "inner_spacer": 1.0,
+            "shaft_shoulder": 0.75,
+            "shaft_nose": 2.0,
+            "cap_retainer": 1.25,
+            "floating_seat": 4.9,
+            "cap_web_depth": 3.0
+          }
+        },
+        "terms": {
+          "planet_offset": 1.0,
+          "planet_width": -0.5,
+          "sun_offset": -1.0,
+          "sun_width": 0.5
+        }
+      }
+    }
+  },
+  "maximum_extent": {
+    "nominal_mm": 72.25,
+    "min": {
+      "value_mm": 72.0,
+      "temperature_rise_k": {
+        "housing": 0.0,
+        "rotor": 0.0,
+        "motor": 0.0,
+        "gears": 0.0
+      },
+      "actual_dimensions_mm": {
+        "case_joint": 61.17,
+        "locating_face": 8.96,
+        "locating_offset": -0.08,
+        "motor_projection": 31.5,
+        "front_plate": 3.0,
+        "back_plate": 3.0,
+        "planet_chamber": 22.0,
+        "planet_width": 20.0,
+        "planet_offset": 0.0,
+        "ring_to_cover": 14.75,
+        "ring_width": 21.8,
+        "sun_width": 21.1,
+        "sun_offset": 0.0,
+        "near_inner_width": 4.0,
+        "far_inner_width": 4.0,
+        "near_outer_width": 4.0,
+        "near_outer_offset": 0.0,
+        "inner_spacer": 1.0,
+        "shaft_shoulder": 0.75,
+        "shaft_nose": 1.95,
+        "cap_retainer": 1.25,
+        "floating_seat": 4.9,
+        "cap_web_depth": 3.0
+      }
+    },
+    "max": {
+      "value_mm": 72.5492933,
+      "temperature_rise_k": {
+        "housing": 30.0,
+        "rotor": 30.0,
+        "motor": 0.0,
+        "gears": 0.0
+      },
+      "actual_dimensions_mm": {
+        "case_joint": 61.3723177,
+        "locating_face": 9.0462376,
+        "locating_offset": 0.08,
+        "motor_projection": 31.5,
+        "front_plate": 3.0020700000000002,
+        "back_plate": 3.0020700000000002,
+        "planet_chamber": 22.00792,
+        "planet_width": 20.0,
+        "planet_offset": 0.0,
+        "ring_to_cover": 14.760177500000001,
+        "ring_width": 21.8,
+        "sun_width": 21.1,
+        "sun_offset": 0.0,
+        "near_inner_width": 4.00144,
+        "far_inner_width": 4.00144,
+        "near_outer_width": 4.00144,
+        "near_outer_offset": 0.0,
+        "inner_spacer": 1.00036,
+        "shaft_shoulder": 0.75027,
+        "shaft_nose": 2.0507379999999995,
+        "cap_retainer": 1.2508625000000002,
+        "floating_seat": 4.903381,
+        "cap_web_depth": 3.0020700000000002
+      }
+    },
+    "terms": {
+      "case_joint": 1.0,
+      "locating_face": 1.0,
+      "locating_offset": 1.0,
+      "shaft_nose": 1.0
+    }
+  },
+  "required_envelope_mm": 73,
+  "worst_envelope_mm": 72.5492933,
+  "worst_envelope_margin_mm": 0.4507066999999978,
+  "effective_face_width": {
+    "nominal_mm": 20.0,
+    "min": {
+      "value_mm": 19.92,
+      "temperature_rise_k": {
+        "housing": 0.0,
+        "rotor": 0.0,
+        "motor": 0.0,
+        "gears": 0.0
+      },
+      "actual_dimensions_mm": {
+        "case_joint": 61.25,
+        "locating_face": 9.0,
+        "locating_offset": 0.0,
+        "motor_projection": 31.5,
+        "front_plate": 3.0,
+        "back_plate": 3.0,
+        "planet_chamber": 22.0,
+        "planet_width": 19.92,
+        "planet_offset": 0.0,
+        "ring_to_cover": 14.75,
+        "ring_width": 21.8,
+        "sun_width": 21.1,
+        "sun_offset": 0.0,
+        "near_inner_width": 4.0,
+        "far_inner_width": 4.0,
+        "near_outer_width": 4.0,
+        "near_outer_offset": 0.0,
+        "inner_spacer": 1.0,
+        "shaft_shoulder": 0.75,
+        "shaft_nose": 2.0,
+        "cap_retainer": 1.25,
+        "floating_seat": 4.9,
+        "cap_web_depth": 3.0
+      }
+    },
+    "max": {
+      "value_mm": 20.119155999999997,
+      "temperature_rise_k": {
+        "housing": 0.0,
+        "rotor": 0.0,
+        "motor": 0.0,
+        "gears": 30.0
+      },
+      "actual_dimensions_mm": {
+        "case_joint": 61.25,
+        "locating_face": 9.0,
+        "locating_offset": 0.0,
+        "motor_projection": 31.5,
+        "front_plate": 3.0,
+        "back_plate": 3.0,
+        "planet_chamber": 22.0,
+        "planet_width": 20.119155999999997,
+        "planet_offset": 0.0,
+        "ring_to_cover": 14.75,
+        "ring_width": 21.842509999999997,
+        "sun_width": 21.141144999999998,
+        "sun_offset": 0.0,
+        "near_inner_width": 4.0,
+        "far_inner_width": 4.0,
+        "near_outer_width": 4.0,
+        "near_outer_offset": 0.0,
+        "inner_spacer": 1.0,
+        "shaft_shoulder": 0.75,
+        "shaft_nose": 2.0,
+        "cap_retainer": 1.25,
+        "floating_seat": 4.9,
+        "cap_web_depth": 3.0
+      }
+    },
+    "terms": {
+      "planet_width": 1.0
+    }
+  },
+  "previous_layout": {
+    "nominal_envelope_mm": 71.75,
+    "motor_to_carrier_minimum_mm": -0.13754140000000703
+  },
+  "all_passed": true
+}
