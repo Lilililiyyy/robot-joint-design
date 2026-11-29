@@ -1,0 +1,27 @@
+{
+  "inputs": {
+    "study_file_sha256": "eaeab68b6d09b4fe42f56599c3e8a00a0cdabdb5408d29ab160a5ccb1314435f",
+    "trials": [
+      {
+        "trial_id": "compact_sspg_published_sweep",
+        "role": "audit",
+        "file": "transmission_stiffness_sspg.csv",
+        "sha256": "938bd9d50c416506808994a36be90e43fb67e0ace82f656e087a01dd36b4325a"
+      }
+    ]
+  },
+  "reproduction": {
+    "generated_locally_but_not_packaged": [
+      "normalized.csv"
+    ]
+  },
+  "files": {
+    "summary.json": "d3edfd0d4dfa270351b22d45e54f5a9eb5c951a52daf0c4084cae6192a7f1235",
+    "trial_en.pdf": "56b60db22b911b7bc91a0625a548e8f8964daa701627cf90e45319a30af4caad",
+    "trial_en.png": "a1a91bf4b1d2439666deeb0fc7a0fc5d4bf8511c19b771e934f960f26f5d30dc",
+    "trial_en.svg": "c23de775a592f45dd7ab506d5b176e03a95bbef3b83d467f9168af56f0b37b8b",
+    "trial_zh.pdf": "de1c9f617a907d5323baf7dd079bebf8adfda7385f86522915c81a5dbc6fa668",
+    "trial_zh.png": "85887c125aa991fa93e02f6c71001bbf321215aee3ec421413432ea9feb75036",
+    "trial_zh.svg": "71bb657cc21fc707fa26e38536d0a53603accc0388c7a8e37b400ef193e1cd9c"
+  }
+}

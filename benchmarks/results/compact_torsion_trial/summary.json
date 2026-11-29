@@ -1,0 +1,99 @@
+{
+  "version": "0.7.1",
+  "trials": [
+    {
+      "role": "audit",
+      "metadata": {
+        "trial_id": "compact_sspg_published_sweep",
+        "source_ref": "https://raw.githubusercontent.com/singhaman1750/COMPAct/a328689a2799f959efeab0588ea17ef347c4774c/plots/hardware_results/transmission_stiffness/transmission_stiffness_sspg.csv",
+        "specimen_id": "compact_mn8014_sspg_7_2",
+        "setup_id": "output_locked_command_ramp",
+        "angle_reference_id": "published_motor_encoder",
+        "locked_port": "output",
+        "gear_ratio": 7.2,
+        "torque_source": "command",
+        "torque_polarity": 1,
+        "encoder_polarity": {
+          "input": 1
+        },
+        "fixture_compliance_rad_per_n_m": null,
+        "fixture_calibration_ref": null,
+        "data_kind": "bench"
+      },
+      "trial_id": "compact_sspg_published_sweep",
+      "sample_count": 3203,
+      "phase_counts": {
+        "transition": 11,
+        "loading": 1596,
+        "hold": 2,
+        "unloading": 1594
+      },
+      "angle_field": "relative_angle_rad",
+      "phase_fits": {
+        "positive": {
+          "loading": {
+            "sample_count": 641,
+            "distinct_torques": 641,
+            "stiffness_n_m_per_rad": 166.1661915884197,
+            "rmse_rad": 0.006259728815160939
+          },
+          "unloading": {
+            "sample_count": 641,
+            "distinct_torques": 641,
+            "stiffness_n_m_per_rad": 489.54573169047,
+            "rmse_rad": 0.0022092660847521407
+          }
+        },
+        "negative": {
+          "loading": {
+            "sample_count": 641,
+            "distinct_torques": 641,
+            "stiffness_n_m_per_rad": 187.362160769687,
+            "rmse_rad": 0.004870965294510845
+          },
+          "unloading": {
+            "sample_count": 641,
+            "distinct_torques": 641,
+            "stiffness_n_m_per_rad": 460.8477732783081,
+            "rmse_rad": 0.0019967564273764386
+          }
+        }
+      },
+      "same_torque_separation": {
+        "positive": {
+          "matched_torques": 641,
+          "largest_absolute_gap": {
+            "signed_torque_n_m": 2.075,
+            "unloading_minus_loading_rad": 0.07915882236111112
+          }
+        },
+        "negative": {
+          "matched_torques": 641,
+          "largest_absolute_gap": {
+            "signed_torque_n_m": -2.0,
+            "unloading_minus_loading_rad": -0.06118222499999999
+          }
+        }
+      },
+      "phase_method": "command_magnitude_difference",
+      "signal_sha256": "5e6f82bdd9e2946ea4fe7e8dc07a89e53c36a5e15f823f97792e40465636e814",
+      "absolute_torque_window_n_m": [
+        2.0,
+        18.0
+      ],
+      "evidence": "one_trial_description"
+    }
+  ],
+  "verification": null,
+  "inputs": {
+    "study_file_sha256": "eaeab68b6d09b4fe42f56599c3e8a00a0cdabdb5408d29ab160a5ccb1314435f",
+    "trials": [
+      {
+        "trial_id": "compact_sspg_published_sweep",
+        "role": "audit",
+        "file": "transmission_stiffness_sspg.csv",
+        "sha256": "938bd9d50c416506808994a36be90e43fb67e0ace82f656e087a01dd36b4325a"
+      }
+    ]
+  }
+}

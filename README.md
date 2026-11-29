@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README.en.md)
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.7.0-blue)](https://github.com/Lilililiyyy/robot-joint-design/tree/v0.7.0)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.7.1-blue)](https://github.com/Lilililiyyy/robot-joint-design/tree/v0.7.1)
 
 自主开发的机器人关节模组设计项目，面向单级NGW行星传动关节，提供从任务载荷到齿轮接触、支承结构、机电匹配、精度和热性能的参数化计算。项目包含完整Python源码、双语图文案例与工程数据导出，可独立运行和接入设计流程。
 
@@ -27,7 +27,7 @@
 |强度与支承|显式因子齿面/齿根评级、六自由度支承、轴承反力、销几何/材料刚度参与分载、销弯剪与行星轴承基本评级|
 |机电与能量|驱动/回驱效率、转子惯量、电机转矩—转速包络、RMS电流、制动与再生母线初筛|
 |精度与热|承载角、侧隙和编码器误差预算、分段温升与周期热稳态|
-|台架数据|双向扭矩—角度标定、夹具柔度修正、独立试次留验及同扭矩点模型对照|
+|台架数据|双向扭矩—角度标定、夹具柔度修正、加载／卸载四分支、独立试次留验及同扭矩点模型对照|
 |寿命与选型|雨流循环、给定S-N曲线的累积损伤、约束筛选与有限候选Pareto比较|
 |设计裕量|约束余量与危险工况定位、有限装配/销参数/支承变化情景、必需校核缺失拦截|
 |工程输出|计算报告、JSON/CSV/NPZ、参数级CAD尺寸与BOM、论文风格的中英PNG/SVG/PDF图表|
@@ -118,6 +118,8 @@ python -m examples.design_envelope --output output/design_envelope
 
 导入两批台架试次，分别拟合正反向承载刚度，再用独立试次核对角误差。合成示例恢复了 18000/20000 N·m/rad 的预设刚度，留验最大误差约 4 µrad。用相同扭矩点复算名义设计，可查看各侧模型偏差。[CSV 接入、双语图及复算方法](docs/torsion_calibration.md)
 
+整次扭转记录可进一步按正反向和加载／卸载分为四条分支。COMPAct 公开扫描在 2–18 N·m 窗口内，正向加载与卸载刚度分别约 166 和 490 N·m/rad。新入口记录锁止端、编码器极性、扭矩来源和夹具标定，实测重复性用另一次完整试验核对。[四分支结果与试次模板](docs/torsion_trials.md)
+
 ## 结果对标
 
 **7.2∶1 单级行星样机关节。** 复算公开 CAD 几何、双编码器空载回差、正反向扭转和 90 个效率工况。在同扭矩点上，样机约为 251/277 N·m/rad，名义齿面与路径模型约为 11,183 N·m/rad。该差异为补充装夹和总成结构柔度、验证换向行为提供了具体目标。[实物对标及复算方法](docs/compact_sspg.md)
@@ -143,6 +145,7 @@ python -m examples.design_envelope --output output/design_envelope
 
 ## 版本更新记录
 
+- **0.7.1** 增加整次扭转记录的 CSV 映射、台架边界、加载／卸载四分支和独立试次复核，并用公开样机原始记录复算。
 - **0.7.0** 加入 7.2∶1 实物关节对标、固定版本数据复算和中英图。用样机残差及整工况留出结果确定结构柔度与效率模型的开发顺序。
 - **0.6.0** 增加双向扭转标定、独立试次留验及同载荷模型对照。提供可编辑 CSV 和蓝红色双语复算图。
 - **0.5.0**：增加约束裕量、危险工况/构件定位及有限装配/支承情景复算；必需校核缺失时阻止情景通过，补充真实模组输入与实施流程。
@@ -163,7 +166,7 @@ python -m examples.design_envelope --output output/design_envelope
 |---|---|
 |接触与修形|增加参数化修形搜索，结合压力、TE与刚度开展多目标方案筛选|
 |结构与装配|接入轮缘、行星架及箱体凝聚柔度，完善配合、预紧与公差链分析|
-|工程标定|优先接入独立扭转试次、实测反力扭矩和夹具柔度，再核查加载卸载与支承柔度|
+|工程标定|采集可独立留验的重复扭转试次，记录同步反力扭矩及夹具柔度，再评估结构凝聚和加载历史模型|
 |效率与温升|先支持有测量口径与有效域的转矩—转速效率表，再用分离损耗标定温升|
 |采购与公差|接入实际轴承和材料数据；由尺寸链/结构模型映射装配误差，逐步扩展公差域校核|
 |驱动与服役|完善有限电源、吸收支路及保护边界，补充实际摆动轴承的服役评价|

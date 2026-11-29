@@ -15,5 +15,6 @@ from .contact_pattern import ContactPattern, build_contact_pattern, export_conta
 from .contact_display import contact_pass_data, member_contact_pass_data, instantaneous_contact_data, draw_contact_pass
 
 from .torsion_calibration import calibrate_torsion, compare_torsion_model
+from .torsion_trials import normalize_torsion_trial, describe_torsion_trial, verify_torsion_trials
 
-__version__ = '0.7.0'
+__version__ = '0.7.1'

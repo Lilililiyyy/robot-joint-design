@@ -30,6 +30,8 @@ Fit a constant to 45 even-torque conditions (65.8%) and evaluate on the 40 odd-t
 
 ## Development priorities
 
+The trial workflow now imports full time sequences and separates loading and unloading on both flanks. [Replay and acquisition template](torsion_trials.en.md)
+
 1. **Define the torsion test contract and independent verification.** Record which end is locked, command and measured reaction torque, encoder polarity, loading and unloading segments, fixture compliance and trial ID. Compare complete repeated runs at matched conditions.
 2. **Connect structural compliance with traceable boundary conditions.** Start with fixture, housing, carrier and pin support. Verify the condensed flexibility against a new run under the same torque window. Individual planet and contact verification requires dedicated observables.
 3. **Add a bounded torque–speed efficiency table.** Retain the electrical measurement definition, power-flow direction and valid domain. Use complete held-out conditions and reject extrapolation. Separate motor, electronics and gearbox losses before fitting a thermal model.

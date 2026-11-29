@@ -1,0 +1,36 @@
+{
+  "zero_torque_band_n_m": 0.05,
+  "absolute_torque_window_n_m": [
+    2,
+    18
+  ],
+  "trials": [
+    {
+      "role": "audit",
+      "csv": "plots/hardware_results/transmission_stiffness/transmission_stiffness_sspg.csv",
+      "sha256": "938bd9d50c416506808994a36be90e43fb67e0ace82f656e087a01dd36b4325a",
+      "columns": {
+        "time_s": "time_s",
+        "torque_n_m": "output_torque_Nm",
+        "input_encoder_rad": "encoder_pos_rad"
+      },
+      "metadata": {
+        "trial_id": "compact_sspg_published_sweep",
+        "source_ref": "https://raw.githubusercontent.com/singhaman1750/COMPAct/a328689a2799f959efeab0588ea17ef347c4774c/plots/hardware_results/transmission_stiffness/transmission_stiffness_sspg.csv",
+        "specimen_id": "compact_mn8014_sspg_7_2",
+        "setup_id": "output_locked_command_ramp",
+        "angle_reference_id": "published_motor_encoder",
+        "locked_port": "output",
+        "gear_ratio": 7.2,
+        "torque_source": "command",
+        "torque_polarity": 1,
+        "encoder_polarity": {
+          "input": 1
+        },
+        "fixture_compliance_rad_per_n_m": null,
+        "fixture_calibration_ref": null,
+        "data_kind": "bench"
+      }
+    }
+  ]
+}

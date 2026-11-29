@@ -1,0 +1,13 @@
+time_s,torque_n_m,input_encoder_rad,output_encoder_rad,phase
+0,3,0.022053600000,0,loading
+1,5,0.036741600000,0,loading
+2,7,0.051429600000,0,loading
+3,7,0.033429600000,0,unloading
+4,5,0.025941600000,0,unloading
+5,3,0.018453600000,0,unloading
+6,-3,-0.022053600000,0,loading
+7,-5,-0.036741600000,0,loading
+8,-7,-0.051429600000,0,loading
+9,-7,-0.033429600000,0,unloading
+10,-5,-0.025941600000,0,unloading
+11,-3,-0.018453600000,0,unloading

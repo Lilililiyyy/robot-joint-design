@@ -1,5 +1,7 @@
 # Bidirectional static torsion calibration
 
+For raw time sequences, use the [whole-trial workflow](torsion_trials.en.md) to retain locked-end, encoder polarity, fixture and loading-stage metadata.
+
 [中文](torsion_calibration.md) · [English](torsion_calibration.en.md)
 
 Fit both loaded torque–angle branches, verify them on separate runs, and optionally compare them with the joint model at the exact measured torques.

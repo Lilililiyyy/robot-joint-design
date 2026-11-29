@@ -1,0 +1,68 @@
+{
+  "zero_torque_band_n_m": 0.05,
+  "absolute_torque_window_n_m": [
+    2,
+    8
+  ],
+  "verification_limit_rad": 1e-05,
+  "trials": [
+    {
+      "role": "fit",
+      "csv": "fit.csv",
+      "columns": {
+        "time_s": "time_s",
+        "torque_n_m": "torque_n_m",
+        "input_encoder_rad": "input_encoder_rad",
+        "output_encoder_rad": "output_encoder_rad",
+        "phase": "phase"
+      },
+      "metadata": {
+        "trial_id": "fit_01",
+        "source_ref": "合成试次 fit",
+        "specimen_id": "synthetic_joint",
+        "setup_id": "demo_dual",
+        "angle_reference_id": "shared_encoder_zero",
+        "locked_port": "output",
+        "gear_ratio": 7.2,
+        "torque_source": "measured_reaction",
+        "torque_polarity": 1,
+        "encoder_polarity": {
+          "input": 1,
+          "output": 1
+        },
+        "fixture_compliance_rad_per_n_m": 2e-05,
+        "fixture_calibration_ref": "合成夹具参数",
+        "data_kind": "synthetic"
+      }
+    },
+    {
+      "role": "verification",
+      "csv": "verification.csv",
+      "columns": {
+        "time_s": "time_s",
+        "torque_n_m": "torque_n_m",
+        "input_encoder_rad": "input_encoder_rad",
+        "output_encoder_rad": "output_encoder_rad",
+        "phase": "phase"
+      },
+      "metadata": {
+        "trial_id": "verification_01",
+        "source_ref": "合成试次 verification",
+        "specimen_id": "synthetic_joint",
+        "setup_id": "demo_dual",
+        "angle_reference_id": "shared_encoder_zero",
+        "locked_port": "output",
+        "gear_ratio": 7.2,
+        "torque_source": "measured_reaction",
+        "torque_polarity": 1,
+        "encoder_polarity": {
+          "input": 1,
+          "output": 1
+        },
+        "fixture_compliance_rad_per_n_m": 2e-05,
+        "fixture_calibration_ref": "合成夹具参数",
+        "data_kind": "synthetic"
+      }
+    }
+  ]
+}
