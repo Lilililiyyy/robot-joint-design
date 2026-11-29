@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README.en.md)
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.6.0-blue)](https://github.com/Lilililiyyy/robot-joint-design/tree/v0.6.0)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.7.0-blue)](https://github.com/Lilililiyyy/robot-joint-design/tree/v0.7.0)
 
 An independently developed robot joint design project for single-stage NGW planetary actuators. It connects task loads, gear contact, structural support, motor sizing, precision and thermal performance through parameterized calculations. Complete Python source, bilingual worked examples and engineering data exports support standalone use and integration into a design workflow.
 
@@ -119,6 +119,8 @@ Fit both loaded branches, then verify angle errors on separate runs. The synthet
 
 ## Result benchmarks
 
+**7.2:1 single-stage hardware case.** Recalculate the public CAD geometry, dual-encoder backlash, torsion and 90 power conditions. On matched torque points, the bench fits give about 251/277 N·m/rad and the nominal mesh-and-path model gives about 11,183 N·m/rad. This gap defines the next work in fixture and assembly compliance and reversal tests. [Hardware comparison and reproduction](docs/compact_sspg.en.md)
+
 An 18/77 helical mesh is compared with saved MASTA results for geometry, explicit-factor strength, transmission error, stiffness and contact pressure.
 
 |Metric|MASTA|This project|
@@ -140,6 +142,7 @@ Outputs support design calculation and candidate selection. Manufacturing requir
 
 ## Version history
 
+- **0.7.0** adds the 7.2:1 hardware benchmark, pinned data replay and bilingual figures. Bench residuals and complete held-out conditions guide structural compliance and efficiency development.
 - **0.6.0** adds bidirectional torsion calibration, held-out runs and same-load model comparison with editable CSV inputs and bilingual blue–red plots.
 - **0.5.0**: Added signed margins, governing states/components and finite assembly/support scenario studies; missing required checks block acceptance; documented real-module inputs and workflow.
 - **0.4.0**: Added an explicit pin geometry/material stiffness source, sharing and final mesh/pin/bearing checks, reproducible diameter comparisons and per-pin provenance; preserved direct stiffness inputs.
@@ -159,7 +162,8 @@ The following are planned directions rather than fully implemented capabilities.
 |---|---|
 |Contact and modification|Parameterized modification search and multi-objective selection using pressure, TE and stiffness|
 |Structure and assembly|Condensed rim, carrier and housing compliance; fits, preload and tolerance-chain analysis|
-|Engineering calibration|Verify loaded stiffness and angular references with hardware data, then add efficiency and temperature identification|
+|Engineering calibration|Use independent torsion runs, measured reaction torque and characterized fixtures to assess loaded branches and support compliance|
+|Efficiency and temperature|Add a bounded torque–speed efficiency table, then identify thermal parameters from separated losses|
 |Drive and service|Finite-source, absorption and protection boundaries; actual oscillating-bearing duty assessment|
 |Model extensions|Helical gears, multi-stage transmissions and broader system coupling after appropriate verification|
 

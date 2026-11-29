@@ -1,0 +1,18 @@
+{
+  "upstream_revision": "a328689a2799f959efeab0588ea17ef347c4774c",
+  "input_sha256": {
+    "source.json": "c63e973eb2e3a710502f754657ab4c9c1fc78fa7e897b3a8b23adfab43d82d0f",
+    "model_input.json": "58a4f5d5dd189efd46fae24d14c1f8c878e23d4b08fbfebaec9a462a6d236683"
+  },
+  "files": {
+    "benchmark_en.pdf": "8a40b81257337b6ba7d53a3c3e1fe54e48dc7d824d658ac76cfb33b961c5ebf2",
+    "benchmark_en.png": "aef5e9823e3917cd8723fe147cc4152a194da4de5362fa4bf0a159e5c1ba65d6",
+    "benchmark_en.svg": "5cd8d5619096442bfbb36eb5ddf4991df772c323f3db5c3d246b80b6b818b421",
+    "benchmark_zh.pdf": "df68a7824b2e6e02c0345847eae003511debae7d228ce8ab33492568667209e6",
+    "benchmark_zh.png": "346caf12fd0cc2eefd3809a8d07de2b7576c876a9b08a98ef061c33c2670f029",
+    "benchmark_zh.svg": "c46ef0da7b0f3c9a6e7b0109840c547e4ba709a3075f06a36bf02cfac5da892a",
+    "efficiency_conditions.csv": "986a102d80856b6392ec452466fe7ffd906e72974f62ec942d83d25db13b396e",
+    "summary.json": "15b0b1c390bf97fe6b697b090ea1f241b8f8859cd8dcca2b44973711ef309626",
+    "torsion_points.csv": "ad14b94605721ed0ed4046fd396c26ca6c69d60186b9703a78ec1dff8b895b38"
+  }
+}

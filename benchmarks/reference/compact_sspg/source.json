@@ -1,0 +1,577 @@
+{
+  "repository": "https://github.com/singhaman1750/COMPAct",
+  "revision": "a328689a2799f959efeab0588ea17ef347c4774c",
+  "paper": "https://arxiv.org/html/2510.07197v2",
+  "files": [
+    {
+      "path": "CADs/Actuator_STL_files/sspg_7.2/sspg_planet.STL",
+      "git_blob": "d7d9e5ac79c232c71af4fe3099a8c1aeed607f5f",
+      "bytes": 90884,
+      "sha256": "e4417eb33802dd837d6188d15efde0ed0d1742ab6f803f19956f40c9fc2903a0"
+    },
+    {
+      "path": "CADs/SSPG/Equation_Files/MN8014/sspg_equations_7.2_7.3.txt",
+      "git_blob": "54477dc668b3a3420f1b7ffa6b6c675bc5be2dfe",
+      "bytes": 3231,
+      "sha256": "b00aefcf3773d0173f65ac4427cfa7eeb186618ce056553a816de8f7ce46b0f4"
+    },
+    {
+      "path": "LICENSE",
+      "git_blob": "025d9ab465017f8cba7e83bb01c4cbbe9dbb8f69",
+      "bytes": 1067,
+      "sha256": "a8fb39c05c832382aed542e79e46c6ee4e31c0f075fee7014d72b09d40083b3f"
+    },
+    {
+      "path": "plots/hardware_results/no_load_backlash/sspg_backlash_sine_vel_2.500tps_2.00s.csv",
+      "git_blob": "ab14566336d48b78f33534b52d11b84416e6aa61",
+      "bytes": 771343,
+      "sha256": "83a076de76b4a4d73231e1be1c5a4569382f683bc5b67af30d105183f620b01a"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/1.00_10.csv",
+      "git_blob": "0adfc0df478d2a790872d5c15193c830a8e48050",
+      "bytes": 200621,
+      "sha256": "441ee3ce5a9b74bbde4e41cda56a63a8172d6f2f8a698d2ff8607b55b68da271"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/1.00_20.csv",
+      "git_blob": "8e12ae88a975749e96e241de835693273ab81c3c",
+      "bytes": 204163,
+      "sha256": "d3c228ac44d7f10d2656376f912d7b19b3ed254c16631c8e37c419eded284805"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/1.00_30.csv",
+      "git_blob": "0fd3e6da00b301d42152a0be04b7fa4aa0da2ae7",
+      "bytes": 204828,
+      "sha256": "4623d8b84b1b5d473f2bfb4c68034b15a3dae9d1850255c5fa7f70542d6f22d3"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/1.00_40.csv",
+      "git_blob": "36e4584335891c6528b73a147e2373a0ccd6fc0a",
+      "bytes": 205226,
+      "sha256": "2f24f4c58e0fcdd1b6cb3081da55767dbb71dfa60ca207a768d2276baab77c66"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/1.00_50.csv",
+      "git_blob": "2b67b6e4f24e87b8c60c9333c4ada8b4526431c0",
+      "bytes": 205910,
+      "sha256": "9ffa781355508f27632abe314443dceaf2d07cddebc3c03de6aa27288c77db59"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/10.00_10.csv",
+      "git_blob": "048012fa5d85508ed72d6fe1468d952ac5c7c2cb",
+      "bytes": 197812,
+      "sha256": "f6b87de1878d1d4f726fc4e113b5c6529b41081827ce52832d32c1b29e5855cd"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/10.00_20.csv",
+      "git_blob": "482aa1203f9ea6a060f6ad0f0b5797e9de6cee45",
+      "bytes": 200972,
+      "sha256": "e79ff109d0bd323e35d0871aff114bb5151e7bcef88089f5df6fdd72df767782"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/10.00_30.csv",
+      "git_blob": "746e673b74d4ad45cb32aa11afca3b6612fab162",
+      "bytes": 203718,
+      "sha256": "a15fd72eb9d55023dc3096d5ef902e7ebd5c30499bd934dcfe04385cdd1bba6f"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/10.00_40.csv",
+      "git_blob": "9a7805b6f6a2f328bc6208f8dc7b9e5af727fa2b",
+      "bytes": 204620,
+      "sha256": "dee452e14852c630dd601015aea053045317f7b236bd4ff76917434f69f30bc8"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/10.00_50.csv",
+      "git_blob": "9bf117a2d1fb46f5abd1448d94b3c8a21adb730c",
+      "bytes": 205243,
+      "sha256": "6a373247286a3922ece98552af37c027244457fbbe3b685d25bd78f3ce210a85"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/11.00_10.csv",
+      "git_blob": "8d1ea5cfc3819ff48926d8454df7e4beff31aa62",
+      "bytes": 197980,
+      "sha256": "014b30d660295ce98b7015f96d3a5027fcfd23bfd9852f022fab07c88b5067a6"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/11.00_20.csv",
+      "git_blob": "32e71bc7f8297df4c15399ce9e931707dab29b91",
+      "bytes": 201258,
+      "sha256": "216dd39d1bab6858e23125061f7bc598df6f29dd3c791c125fcf39ad75203b77"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/11.00_30.csv",
+      "git_blob": "50c72b0471888b8fe35cd39a315d4f4cc81caddb",
+      "bytes": 203807,
+      "sha256": "05b9ec6a302e7c11d3b1b1b8a0aaff6a86dd5c6ddf2d8ae996e6c56bcb3d72e6"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/11.00_40.csv",
+      "git_blob": "85d0a702b1a06b65e2e45c6bec8287cbf6c5b0af",
+      "bytes": 204914,
+      "sha256": "3ae058f76ef6161887de8a826d67fe77ad73d9bdd096a4432d7c91f86cc168cb"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/11.00_50.csv",
+      "git_blob": "73c3c66bf41d10f384d8ce0a4d07764e86cd1e41",
+      "bytes": 205438,
+      "sha256": "a72e2e49006bd4857be2976be2a5e24fdaa2140ea2c325e681406dd72d1493cd"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/12.00_10.csv",
+      "git_blob": "052ea2a7f9e8a1a57dfc26766d16f44dada64c48",
+      "bytes": 199046,
+      "sha256": "a9f33bbcff072de97c3582ce41329f3f33e0cfee0740a3d9ecde9ecd853ca051"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/12.00_20.csv",
+      "git_blob": "f977e84b2da0cb2184cd363a64d1e5c6376c350c",
+      "bytes": 202458,
+      "sha256": "dae98883a1dbf31598aad6747ff264c1ea7850d0f9f0874159f81e3d6f48c910"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/12.00_30.csv",
+      "git_blob": "7a05b9450cb7e940980505e98ce1641ac0669b12",
+      "bytes": 204698,
+      "sha256": "1f149c73dfa1a02f7dc554715b452dd403511454310538472491a04ac4e3a628"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/12.00_40.csv",
+      "git_blob": "0201973b44ff1f28c1bafbdc2fb9b7de24d052c4",
+      "bytes": 205898,
+      "sha256": "3cf1fe21cbdcd5fbbe89f43a450f785afb3c0503ffd7f176b9290439bf308ee2"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/12.00_50.csv",
+      "git_blob": "6b908b044c5a29764b11290491e8aa7d2cccb73b",
+      "bytes": 206369,
+      "sha256": "e9b08d267d10967fb1f648e45bde5f0364bda5e8d6eec7bc0fe34e7c31b0debe"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/13.00_10.csv",
+      "git_blob": "3def416f593d3741f3d011ad6c3cc8e632d05857",
+      "bytes": 199606,
+      "sha256": "2390f2242d89734ae23317f7f3a73e605f928940934acd37845fd12ef8a8d8b9"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/13.00_20.csv",
+      "git_blob": "6d2868524b5154b193db5aa8b5fdffa72cda5e5d",
+      "bytes": 202843,
+      "sha256": "64029ab1bd116977558af0f83d4ef7e9a3d63ecf33177acc2a63cb1abc296aec"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/13.00_30.csv",
+      "git_blob": "2330dce5bd5ffdda55f36422ec92e31cd25bc83e",
+      "bytes": 205130,
+      "sha256": "4f1b5dff6080197bb1f1cceaf73f98b2669991e4b3a595faa7cb42b1d829f5f7"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/13.00_40.csv",
+      "git_blob": "4323147c71a61329eb24011ad3d39abc63e07caf",
+      "bytes": 206271,
+      "sha256": "c5a8752d409d5e411587174a4b770a666cd9b461b5cbb6781e978c20ab7dafc6"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/13.00_50.csv",
+      "git_blob": "8f6453cfa392ab3c0b7a4fa02cff796a0f537cac",
+      "bytes": 206955,
+      "sha256": "54b16536cd1c6488394d4f332993102c543aaace6e8f5b9e840af7072df0a6ca"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/14.00_10.csv",
+      "git_blob": "beb0481efa7609880bb685fbf9ef6d3480c7b3a1",
+      "bytes": 200238,
+      "sha256": "5c57936595e1943e0e4aa491d821407510caa10f1902656ed8b754cb859fc083"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/14.00_20.csv",
+      "git_blob": "c462a1f4b03e775abf35c463fa597388522a16fb",
+      "bytes": 203136,
+      "sha256": "7106afe1503fce9bdb86188b51e2b41ef5740a66c1b866e9b4c7f31531cde913"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/14.00_30.csv",
+      "git_blob": "d0192f32024111e7dddab255db4bc220946b719b",
+      "bytes": 205301,
+      "sha256": "e71b73ecc5fae967ec7805c0a521119476126ca63457936a715e1efaa9b5243b"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/14.00_40.csv",
+      "git_blob": "b91acab22e51ed4b300325481d617bdcfef52f2a",
+      "bytes": 206622,
+      "sha256": "ecf4b515cc9cdc821ee23e6e8db9a6fd86fd71fefb4cdf20c88836fe89997904"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/14.00_50.csv",
+      "git_blob": "5863278d64de533bf9bac82da1ef266c3f25f7ed",
+      "bytes": 207199,
+      "sha256": "926e63ca5e36ce03a3c60f6b07219e7153440b06aa529cbc33fdeedd0a2c6ea6"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/15.00_10.csv",
+      "git_blob": "b677109dd230047fe5a418ae1eabf8a02b81779a",
+      "bytes": 200272,
+      "sha256": "9352b9f18fd0bb7874166cecb4b4690345ca6272260526861b22e00cd0881603"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/15.00_20.csv",
+      "git_blob": "a83dbd33af255a06b832a2f0b5d22e8bada80202",
+      "bytes": 203351,
+      "sha256": "2c468c48c4cccb6438e7a37b060931e6aa962ba8facea4d1e42841dcfe5418bf"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/15.00_30.csv",
+      "git_blob": "7505f9e32b31930eb8c36fd1cd4e9eacbe4e78bb",
+      "bytes": 205154,
+      "sha256": "9ba7cd433c530c3d63167f1ba88e7b4cf01bdcfe2b5c793cc4635af257cdb77c"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/15.00_40.csv",
+      "git_blob": "00d310f4053aae345fe9b7bc4649b9a2c5d68421",
+      "bytes": 206721,
+      "sha256": "99af6b9569e2ce6c121cbb09f29327d6da0c346b22fafece3df64022443124c3"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/15.00_50.csv",
+      "git_blob": "f056e9fde151edc80be675db2c20bfe1b034e295",
+      "bytes": 207468,
+      "sha256": "cd4210e5192e296d035a63a42e76827d04fc8f3b865ed04ef13dc2c514495860"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/16.00_10.csv",
+      "git_blob": "46de23f1cba5e203703a613c8a748932f0843adb",
+      "bytes": 200640,
+      "sha256": "4e9ab0c16cf526ffea3e8bf929cf6784b7c6cf00eca87b5cb53551f775a30b36"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/16.00_20.csv",
+      "git_blob": "940bcb33269819f6a084f9bebb3d1e13405bdd28",
+      "bytes": 203837,
+      "sha256": "c2b9b4260c8bfb0cc4fed2a0b28c389031bad31e6af7cc0ae6a41f900d7654e5"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/16.00_30.csv",
+      "git_blob": "15a0649cf72c8aa0f4d8852d6be08b9d8bca13a2",
+      "bytes": 205116,
+      "sha256": "4f8fef9ae6b9496fea6e0c1a4f0c205db6fea50386d05e09f505686a57f20c21"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/16.00_40.csv",
+      "git_blob": "5d6aba34e299062b30a6fe648d35b0b908ea3206",
+      "bytes": 207077,
+      "sha256": "13915172531463ae6bd18316ac6d0aa6aebdaeb5441a3ce8e6a6e2544506dde0"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/16.00_50.csv",
+      "git_blob": "a7f32dcff90c19d900fb335d5fd04a13c8119af0",
+      "bytes": 207649,
+      "sha256": "f2c5c775c473a89a1ceecf4737b06f6f2013db167558299fd43e1ae5cdc7c287"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/17.00_10.csv",
+      "git_blob": "a22a761bd373e6140c89d251a0ff2f149a3e5636",
+      "bytes": 200939,
+      "sha256": "3f7e3a4830adab94cd4051ec68a9ab31bc0f3182a012d2e9ced75fb190643f6f"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/17.00_20.csv",
+      "git_blob": "b7ff8db50666f59d72eefb960889e36f4e18bd66",
+      "bytes": 204163,
+      "sha256": "54d0f565194f9ff815252a3325f71a04db72010c15c7c75d19a8bc2848adf9e1"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/17.00_30.csv",
+      "git_blob": "e86f387dfd020a78a24cd4716005c729d3c43a98",
+      "bytes": 204917,
+      "sha256": "fe5b9c6271aa1fa26fc2b5849df156db67f67c116956960945fe30cbf7297d2a"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/17.00_40.csv",
+      "git_blob": "d6643e41f14ab71007b8e4d9e051e3a9d9000a77",
+      "bytes": 207272,
+      "sha256": "3fbd27053f8c8be95c52e8b85851438cca9384a728b12c3b6cd4a0a13f10fe11"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/17.00_50.csv",
+      "git_blob": "3ba0836ae5f8dc2857d9851dde0b1f9bc9c8016b",
+      "bytes": 208229,
+      "sha256": "68b4334999ae7c9a9003f52d082cca70ab4a12a3feada191a2f551f5ee673049"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/18.00_10.csv",
+      "git_blob": "5912207613eb8e70fd74418b0d29b5a87164754e",
+      "bytes": 201647,
+      "sha256": "ae6780c7d21a3c629ba2af217a5521d8d1328165505644a01788ff630daff90a"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/18.00_20.csv",
+      "git_blob": "cb6acad2b691df30e49f35d6ca9edc8b2f16219d",
+      "bytes": 204392,
+      "sha256": "7c53e2cb1e71411a3c1f6a10c8836b858133e7137d566c272ef24621a5107875"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/18.00_30.csv",
+      "git_blob": "da7942ce6c4649c852d14d30beec22baf83f0244",
+      "bytes": 205441,
+      "sha256": "19e7b11200efd0aace7231928e4798db2131659b7f31dadbedbd45102dba3b9b"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/18.00_40.csv",
+      "git_blob": "a76c4330ab8f2383562258974d4894f48392a501",
+      "bytes": 208103,
+      "sha256": "2f95d614d5206aa133d9226c6e289ba87c1a64b3190489b650d383862f455bb6"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/18.00_50.csv",
+      "git_blob": "b0c69e172c6f1e6b4340f7d0a9d2b541b4a360e4",
+      "bytes": 208670,
+      "sha256": "b6547d1f68a348547a9838e47950e69164c2f40dbb0d8314d0b96a2a391d973c"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/2.00_10.csv",
+      "git_blob": "d40d56483b314c952d6a2e19362b19ee04b0795d",
+      "bytes": 198550,
+      "sha256": "8dcef2cc679dda90ae33cbf2f96442fb3a157a8e5601ca874f4587150bce98f8"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/2.00_20.csv",
+      "git_blob": "370583faf5544a3a9e7171892f268b93578c7cc8",
+      "bytes": 203579,
+      "sha256": "2f93c0b6e7789dc2f9f2c8eea248b55b1746b050c12be6d44ba0c732424a3dda"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/2.00_30.csv",
+      "git_blob": "ecb1e6e32461ab3b4eb7d16dbf97022ac8c37e09",
+      "bytes": 204436,
+      "sha256": "68b06c8b9ba0e631e1b867e2cc55ec3a0d90fdb0900aee9ae1c3b57bf08c0a6c"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/2.00_40.csv",
+      "git_blob": "e09d915d0cb7fd18ad2df620af550190e32eeb71",
+      "bytes": 204786,
+      "sha256": "3103638532ed064943b3b3ef1c2f344068cfc0fd3a810f4f61190e5fc18d43eb"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/2.00_50.csv",
+      "git_blob": "579be3ee863ca5686922a3367ca0c9a3e6303887",
+      "bytes": 205219,
+      "sha256": "00d7ebb502caf6746056d339755d366b7e274ce08de5daf7e79fb6b068e39903"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/3.00_10.csv",
+      "git_blob": "0670c59cc7c50eb34971727e2db2ccdb04ddeabf",
+      "bytes": 197487,
+      "sha256": "f7158e3ac39c54a11610a5dc661f0c21841f29e00ae9fdf6eaaab601dcc1fdd6"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/3.00_20.csv",
+      "git_blob": "d22eda3e2857ce995fb614072d1ce3f24f77fcf4",
+      "bytes": 203228,
+      "sha256": "43f690158c6318c2714d049ad7a7651b78f09298a999fdfade31cbc455de1980"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/3.00_30.csv",
+      "git_blob": "6a093dffc5ab2185a85f44168ecbbc56b50e110e",
+      "bytes": 204180,
+      "sha256": "3e9b7775a0c552b71d34ca5edc0bef5dd06c0f3ecc1586baa3508dcf4cdac116"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/3.00_40.csv",
+      "git_blob": "e2e1b3628ba176e4957318f555d97063a756bb99",
+      "bytes": 204857,
+      "sha256": "2581bead590584027e7ff3e510fc27774642177d97427d171b36174958083445"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/3.00_50.csv",
+      "git_blob": "4a7e2bc3abb9b9d5622f658f575a550e17c8d974",
+      "bytes": 204842,
+      "sha256": "f92a649b78949c53a8fb06fb2811445901a4ca128ce5a54421bd522b9d9a8e35"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/4.00_10.csv",
+      "git_blob": "1164f0a23e53f1b5cc7ed50d38d5a6178b572a7a",
+      "bytes": 197402,
+      "sha256": "f115b5ec01368af707b4d0b8018d868e8a1df0f3cc4cb3defd0baebb22299ad6"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/4.00_20.csv",
+      "git_blob": "67a690849ff32ba58b2dce07ed3b02f3b4ac63f7",
+      "bytes": 202242,
+      "sha256": "ff871f5a2d0a755286dc0e5ac7f717cf3f1a37e663bdbc3f0f50e7f5e6e57b13"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/4.00_30.csv",
+      "git_blob": "4c2f2c9ff90ebb88cc5d7aeaf27a9c92d5b0270e",
+      "bytes": 204209,
+      "sha256": "61fabfc3cdbf1454ef0fdff2ab160a4354a115101d35eb1ffae8ddd2d9ba8c3f"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/4.00_40.csv",
+      "git_blob": "ba6cf91f61779382c2b4e56c3e0d2e7979b29442",
+      "bytes": 204631,
+      "sha256": "8b68608f1f41089de23926ab33fcc58499c76c895be9847b796df4acdd8825fe"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/4.00_50.csv",
+      "git_blob": "fb9f92c438d81ea246b05dcebd1f981285345f8c",
+      "bytes": 204911,
+      "sha256": "378ef18dc9256b9b876299931cb012fc44b7e51b9476b2ebe637715cf91a503d"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/5.00_10.csv",
+      "git_blob": "29caf6fda46de3c608ff47dc2eae629daa95ad57",
+      "bytes": 197168,
+      "sha256": "a1fdf44b4a51e7f1a99d7e0416f864d355d23f635401868cf1555c9c840c9362"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/5.00_20.csv",
+      "git_blob": "499e0ce1c5640fb57ce1ff5e007ae6dfb61e0865",
+      "bytes": 201709,
+      "sha256": "a6557c8604e2eed0151cc956dd8a6039888db19632f1354044f2387f526aece5"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/5.00_30.csv",
+      "git_blob": "17b80ffb1b5cdd948bd2d7075ab87afd537c635e",
+      "bytes": 203765,
+      "sha256": "f6b9001eed476807ae6e6e87c83cd7478d79baf87c398ba9edcfbe8ffbb05b71"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/5.00_40.csv",
+      "git_blob": "132eafdfd5535f6539d0e00051a6c9a73ddf6976",
+      "bytes": 204463,
+      "sha256": "0fc1edfb2190302b192e86d463418784806dc4f18d2cb5faa2ea6d0d10e07aae"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/5.00_50.csv",
+      "git_blob": "4d16015d7b2d72a3e1423ab336a96fb81c34c5b0",
+      "bytes": 204827,
+      "sha256": "822cd983a7cbd7dd691028c195b27b8c541de737e7d08d77402b026cf98c9a0e"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/6.00_10.csv",
+      "git_blob": "5badc201ebe9024c5b4ba092b488de5f3d480972",
+      "bytes": 196980,
+      "sha256": "7577c65428252c67862531cb7224928c79af2b1819a1dab9c58f6d364151a3c7"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/6.00_20.csv",
+      "git_blob": "4b1d91e173bb9be5571baaa3d03f7024648b78f7",
+      "bytes": 201438,
+      "sha256": "3aae199de45cdb83348b9c6b513d2c907664a0433f23d8a057c0ac2821e5ae36"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/6.00_30.csv",
+      "git_blob": "631ce3dc02f622a9617684277fc2f3eb1112f065",
+      "bytes": 203478,
+      "sha256": "e0dfeaa23d1377d665d61a71d133e4f561297019c8fde3b827a70b660c92d40a"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/6.00_40.csv",
+      "git_blob": "c62123a3de1fd77e3304e9bfaf095d44e8c088f5",
+      "bytes": 204361,
+      "sha256": "aafb4c515fbb6921bc4cac8de35bb35a4aa69306a9de5b1632bc3ae4b069582b"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/6.00_50.csv",
+      "git_blob": "9ba69371839c5f60a9926a8ce90fc114edab691f",
+      "bytes": 204675,
+      "sha256": "69d6d6c36e8e0cf24dc3513c3eb9e70e3d34071f0bdf3cc6d016e1f0f77ce7a3"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/7.00_10.csv",
+      "git_blob": "2e05a14bfcf10fa8c351048209b22dc83c5cf26e",
+      "bytes": 196945,
+      "sha256": "719916d9fdb06df1a0e14ea67f2cdd9a5851fc155b3082b47f784bb85c630856"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/7.00_20.csv",
+      "git_blob": "26f8302ac2c175ef79a24ac1143e6adab3f45697",
+      "bytes": 200904,
+      "sha256": "70ff43876a43f8d8557150c33c849e2dc678a5a68f476db69be382a4fb00ca8a"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/7.00_30.csv",
+      "git_blob": "71341409a7cdfd58ec545c37ae732d7df2746ffb",
+      "bytes": 203095,
+      "sha256": "4a10a97d3bf1aa7700fade9029b3beeaa875f5cc655aa6412348a3a6dce4f574"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/7.00_40.csv",
+      "git_blob": "335069f9aab65580c7f9b6514adc8c36bc1685c4",
+      "bytes": 204034,
+      "sha256": "90e07be196c54e95b9b9fd2af65f1df07b5f7b5244402c7474f24aa9410042ef"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/7.00_50.csv",
+      "git_blob": "513f81f817dd62a825de74390e9d1453bb823a92",
+      "bytes": 204568,
+      "sha256": "a77db879cbba0e147a65c86fa14f43194aaca507e7624cdb1c3c85bccc2fdc34"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/8.00_10.csv",
+      "git_blob": "bc213f106eb6c1b24f326d10822313e39cc07e45",
+      "bytes": 197006,
+      "sha256": "21fda2326f0ca6b73604e0d1be5a8207adcc879fac878af6b6aad7d81c16a7e0"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/8.00_20.csv",
+      "git_blob": "1f32906c32265447c6ce4dd798e45ddb7c4896fa",
+      "bytes": 200184,
+      "sha256": "58349ebabf64991dc04042c94938e7d2328b6b34738ef35b6f93d8fa2b045bce"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/8.00_30.csv",
+      "git_blob": "33acced069f96f940a75a8a83e64595b7a1d486b",
+      "bytes": 203066,
+      "sha256": "331225c334a13ef10411208e773a08891e3ea92fa672f9d3291f0c42b8d51b48"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/8.00_40.csv",
+      "git_blob": "1b8b17c237ab962d3e188686b19df44c63539d8e",
+      "bytes": 204064,
+      "sha256": "6e412a76f850e01e82f8a4467aa8db81a3c8c814aed3c0a767e454e0111f3568"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/8.00_50.csv",
+      "git_blob": "5c39cd3fb1e4022ef00a5d1c0fe14e53d8ed90d1",
+      "bytes": 204660,
+      "sha256": "af48125a91739b9e06e11a2a61a9582b3ba7d821825697b4468bd4dc7ca1b9eb"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/9.00_10.csv",
+      "git_blob": "419443901424b9c8ead47b6f8253bd5c578af718",
+      "bytes": 196874,
+      "sha256": "28afe00b3cdfae13bb5784ebd7321d4f35ae08659982dd8896173e9cd42758b2"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/9.00_20.csv",
+      "git_blob": "7cc800ea8905858b803135b8b47ba43e094c026c",
+      "bytes": 199957,
+      "sha256": "57ef63f874eb8134146f2ea8e83aa6fb1ad2e1f5c60d9a1a9810fd1a0a611d37"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/9.00_30.csv",
+      "git_blob": "1b2eeaef1d137585daaf7a3b8a567da7c7edf815",
+      "bytes": 202764,
+      "sha256": "cbeb7aa50ab430bdd9dfd1bff65fe5215129e5b2c9135c378ed8ba6b36c6639c"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/9.00_40.csv",
+      "git_blob": "659ed72a7d51866e23f98de3813eb3304c1c0362",
+      "bytes": 203822,
+      "sha256": "acd5ab44201634f0f428c29df404c55bc7f85d7f4c2f9802166db340f58f4009"
+    },
+    {
+      "path": "plots/hardware_results/power_efficiency/SSPG_MN8014_7_2_power_eff_data/9.00_50.csv",
+      "git_blob": "d30b43b41a83efc1fb5058d4dcdf8545b7379d4f",
+      "bytes": 204294,
+      "sha256": "4803b6381de42287af1e72961bb61ef865ed3d305137b8f1f39dceb55b1c112b"
+    },
+    {
+      "path": "plots/hardware_results/transmission_stiffness/transmission_stiffness_sspg.csv",
+      "git_blob": "64536c89aca1b3ff926770825bcd7b951f14c99f",
+      "bytes": 106428,
+      "sha256": "938bd9d50c416506808994a36be90e43fb67e0ace82f656e087a01dd36b4325a"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "upstream_revision": "a328689a2799f959efeab0588ea17ef347c4774c",
+  "geometry": {
+    "ratio": 7.2,
+    "carrier_pcd_mm": 45.0,
+    "adjacent_tip_clearance_mm": 5.47114317029973,
+    "planet_face_width_mm": 22.134798098229258,
+    "planet_stl_axial_width_mm": 22.134798049926758,
+    "cad_matches_input": true,
+    "mesh_contact_ratio": {
+      "sun_planet": 1.704276026712238,
+      "planet_ring": 1.9432537465204647
+    }
+  },
+  "backlash": {
+    "sample_count": 6492,
+    "peak_to_peak_rad": 0.010308361111111053,
+    "peak_to_peak_deg": 0.5906255853634512,
+    "max_difference_from_published_column_rad": 0.0
+  },
+  "torsion": {
+    "sample_count": 3203,
+    "source_trace_count": 1,
+    "full_trace_branch_fits": {
+      "positive": {
+        "stiffness_n_m_per_rad": 235.3267885298134,
+        "zero_intercept_rad": 0.021690050503558052,
+        "sample_count": 1600,
+        "rmse_rad": 0.02153672105427969
+      },
+      "negative": {
+        "stiffness_n_m_per_rad": 248.27923088149439,
+        "zero_intercept_rad": -0.02332109511794192,
+        "sample_count": 1600,
+        "rmse_rad": 0.019064189228055285
+      }
+    },
+    "paper_stiffness_n_m_per_rad": {
+      "positive": 238.4,
+      "negative": 247.0
+    },
+    "matched_torque_point_fits": {
+      "positive": {
+        "bench_stiffness_n_m_per_rad": 251.1852385028879,
+        "model_stiffness_n_m_per_rad": 11182.558179942156
+      },
+      "negative": {
+        "bench_stiffness_n_m_per_rad": 276.5861234581952,
+        "model_stiffness_n_m_per_rad": 11182.558179942156
+      }
+    },
+    "model_point_count": 10,
+    "zero_aligned_rmse_rad": 0.06304239416838983,
+    "fitted_series_compliance_rad_per_n_m": 0.005037567783973873,
+    "same_trace_series_fit_rmse_rad": 0.012144069104728138,
+    "independent_torsion_verification": false,
+    "maximum_absolute_torque_residual_n_m": 1.7763568394002505e-15,
+    "maximum_path_residual_m": 1.6320259365462599e-09
+  },
+  "efficiency": {
+    "condition_count": 90,
+    "fit_count": 45,
+    "verification_count": 40,
+    "outside_fit_range_count": 5,
+    "command_referenced_range": [
+      0.5117339533799999,
+      0.798228652962857
+    ],
+    "overall_range": [
+      0.09752870452893865,
+      0.48446380354674856
+    ],
+    "constant_fit_ratio": 0.6584500360203129,
+    "constant_verification_rmse": 0.07488025628095152,
+    "adjacent_torque_verification_rmse": 0.050173385036965557
+  },
+  "mechanical_scope": "同拓扑名义CAD和假设等效各向同性PLA的齿面及路径柔度计算。使用独立空载试验回差作为输入。销、太阳支承及材料输入未作实测标定，串联柔度仅为同试次等效拟合。",
+  "physical_validation": {
+    "public_data_replay": true,
+    "independent_torsion_run": false,
+    "planet_load_or_contact_pressure": false,
+    "thermal_or_durability": false
+  }
+}

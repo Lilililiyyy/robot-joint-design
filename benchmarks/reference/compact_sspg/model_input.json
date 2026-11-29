@@ -1,0 +1,42 @@
+{
+  "stage": {
+    "sun_teeth": 25,
+    "planet_teeth": 65,
+    "ring_teeth": 155,
+    "planet_count": 3,
+    "module_m": 0.0005,
+    "pressure_angle_rad": 0.3490658503988659,
+    "face_width_m": 0.02213479809822926
+  },
+  "load_sharing": {
+    "initial_mesh_stiffness_n_per_m": 20000000.0,
+    "pin_stiffness_n_per_m": 100000000.0,
+    "sun_radial_stiffness_n_per_m": 100000000.0
+  },
+  "mesh": {
+    "phases": 32,
+    "strips": 12,
+    "elastic_mode": "iso",
+    "material": {
+      "youngs_modulus_pa": 3000000000.0,
+      "poisson_ratio": 0.35
+    },
+    "modifications": {
+      "positive": {
+        "sun_planet": {},
+        "planet_ring": {}
+      },
+      "negative": {
+        "sun_planet": {},
+        "planet_ring": {}
+      }
+    }
+  },
+  "output_torque_magnitudes_n_m": [
+    2,
+    5,
+    10,
+    15,
+    20
+  ]
+}

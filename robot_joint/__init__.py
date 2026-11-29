@@ -16,4 +16,4 @@ from .contact_display import contact_pass_data, member_contact_pass_data, instan
 
 from .torsion_calibration import calibrate_torsion, compare_torsion_model
 
-__version__ = '0.6.0'
+__version__ = '0.7.0'

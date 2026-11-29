@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README.en.md)
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.6.0-blue)](https://github.com/Lilililiyyy/robot-joint-design/tree/v0.6.0)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.7.0-blue)](https://github.com/Lilililiyyy/robot-joint-design/tree/v0.7.0)
 
 自主开发的机器人关节模组设计项目，面向单级NGW行星传动关节，提供从任务载荷到齿轮接触、支承结构、机电匹配、精度和热性能的参数化计算。项目包含完整Python源码、双语图文案例与工程数据导出，可独立运行和接入设计流程。
 
@@ -120,6 +120,8 @@ python -m examples.design_envelope --output output/design_envelope
 
 ## 结果对标
 
+**7.2∶1 单级行星样机关节。** 复算公开 CAD 几何、双编码器空载回差、正反向扭转和 90 个效率工况。在同扭矩点上，样机约为 251/277 N·m/rad，名义齿面与路径模型约为 11,183 N·m/rad。该差异为补充装夹和总成结构柔度、验证换向行为提供了具体目标。[实物对标及复算方法](docs/compact_sspg.md)
+
 采用18/77斜齿轮副与已保存的MASTA参考结果进行单副对标，比较几何、显式因子强度、传动误差、刚度及接触压力。
 
 |指标|MASTA|本项目|
@@ -141,6 +143,7 @@ python -m examples.design_envelope --output output/design_envelope
 
 ## 版本更新记录
 
+- **0.7.0** 加入 7.2∶1 实物关节对标、固定版本数据复算和中英图。用样机残差及整工况留出结果确定结构柔度与效率模型的开发顺序。
 - **0.6.0** 增加双向扭转标定、独立试次留验及同载荷模型对照。提供可编辑 CSV 和蓝红色双语复算图。
 - **0.5.0**：增加约束裕量、危险工况/构件定位及有限装配/支承情景复算；必需校核缺失时阻止情景通过，补充真实模组输入与实施流程。
 - **0.4.0**：增加销几何/材料刚度的显式来源选项，接入分载与最终齿面、销、轴承校核；新增可复算尺寸比较及逐销来源记录，兼容原显式刚度路径。
@@ -160,7 +163,8 @@ python -m examples.design_envelope --output output/design_envelope
 |---|---|
 |接触与修形|增加参数化修形搜索，结合压力、TE与刚度开展多目标方案筛选|
 |结构与装配|接入轮缘、行星架及箱体凝聚柔度，完善配合、预紧与公差链分析|
-|工程标定|用样机双向扭转数据验证承载刚度及角度基准，增加效率与温升数据接入和参数识别|
+|工程标定|优先接入独立扭转试次、实测反力扭矩和夹具柔度，再核查加载卸载与支承柔度|
+|效率与温升|先支持有测量口径与有效域的转矩—转速效率表，再用分离损耗标定温升|
 |采购与公差|接入实际轴承和材料数据；由尺寸链/结构模型映射装配误差，逐步扩展公差域校核|
 |驱动与服役|完善有限电源、吸收支路及保护边界，补充实际摆动轴承的服役评价|
 |模型扩展|在相应校核完成后扩展斜齿、多级传动与更完整的系统耦合|
