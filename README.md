@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README.en.md)
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.8.1-blue)](#版本更新记录)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.8.2-blue)](#版本更新记录)
 
 自主开发的机器人关节模组设计项目，面向单级NGW行星传动关节，提供从任务载荷到齿轮接触、支承结构、机电匹配、精度和热性能的参数化计算。项目包含完整Python源码、双语图文案例与工程数据导出，可独立运行和接入设计流程。
 
@@ -71,6 +71,8 @@ export_joint(result, "output/pendulum")
 加入双板行星架和输出轴承的具体布置后，回填销座错位，将 16 mm 和 20 mm 两案的峰压分别算得 61.64 和 56.29 MPa。20 mm 通过本例配置的数值判据，距轴向上限尚余 1.25 mm。[结构布局与逐行星结果](docs/mn8014_structure.md)
 
 对 20 mm 案进一步核对公差和温升，端盖基准外移 0.50 mm 后，最坏轴向总长为 72.549 mm，电机端最小间隙为 0.362 mm。共用轴承座柔度回填后，复算情景最高峰压为 56.70 MPa。[装配闭合与轴承座复算](docs/mn8014_assembly.md)
+
+试制时可录入一台 20 mm 样件的尺寸读数及不确定度，逐项判断加工尺寸、轴向包络和局部净距，再用通过验收的尺寸复算原四段工况。[实测模板与三组标注的合成验收](docs/mn8014_as_built.md)
 
 ### 公开摆台的 6∶1 关节再设计
 
@@ -158,6 +160,7 @@ python -m examples.design_envelope --output output/design_envelope
 
 ## 版本更新记录
 
+- **0.8.2** 增加 20 mm 样件实装尺寸验收与原四工况回填，提供实测模板及通过、局部超限、待复测三组标注的合成案例。
 - **0.8.1** 深化 20 mm 方案，增加含温升的装配闭合、共用端盖座筒柔度及公差角点回填。
 - **0.8.0** 加入从速比、任务和包络独立生成并筛选单级行星方案的入口。MN8014 案例同时给出双齿宽结构布局、逐行星错位回填和加密校核。
 - **0.7.1** 增加整次扭转记录的 CSV 映射、台架边界、加载／卸载四分支和独立试次复核，并用公开样机原始记录复算。
@@ -193,6 +196,7 @@ python -m examples.design_envelope --output output/design_envelope
 - [需求驱动的独立选型](docs/requirements_design.md)
 - [双齿宽结构设计及错位回填](docs/mn8014_structure.md)
 - [20 mm 装配闭合与轴承座柔度](docs/mn8014_assembly.md)
+- [20 mm 实装尺寸验收与四工况复算](docs/mn8014_as_built.md)
 - [真实设计使用流程](docs/practical_workflow.md) · [设计裕量与有限情景](docs/design_envelope.md)
 - [双向静态扭转标定](docs/torsion_calibration.md)
 - [接触分析](docs/contact_patterns.md) · [行星支承](docs/planet_support.md) · [再生母线](docs/dc_bus.md)

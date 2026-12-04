@@ -1,0 +1,682 @@
+{
+  "status": "fail",
+  "measurement": {
+    "schema_version": 1,
+    "specimen_id": "SYN-MN8014-INTERFERENCE",
+    "data_kind": "synthetic",
+    "source_ref": "合成超限样本。仅增大电机突出量以构造局部干涉，总长尺寸链保持合格。",
+    "drawing_revision": "mn8014_assembly_v0.8.1",
+    "datum_convention": "MN8014_A_B_C_Z+",
+    "measurement_temperature_c": 20,
+    "reference_temperature_c": 20,
+    "temperature_correction_ref": null,
+    "dimensions": {
+      "case_joint": {
+        "value_mm": 61.248,
+        "uncertainty_mm": 0.006
+      },
+      "locating_face": {
+        "value_mm": 9.006,
+        "uncertainty_mm": 0.004
+      },
+      "locating_offset": {
+        "value_mm": 0.017,
+        "uncertainty_mm": 0.004
+      },
+      "motor_projection": {
+        "value_mm": 32.8,
+        "uncertainty_mm": 0.008
+      },
+      "front_plate": {
+        "value_mm": 3.011,
+        "uncertainty_mm": 0.004
+      },
+      "back_plate": {
+        "value_mm": 2.994,
+        "uncertainty_mm": 0.004
+      },
+      "planet_chamber": {
+        "value_mm": 22.012,
+        "uncertainty_mm": 0.006
+      },
+      "planet_width": {
+        "value_mm": 19.974,
+        "uncertainty_mm": 0.008
+      },
+      "planet_offset": {
+        "value_mm": -0.012,
+        "uncertainty_mm": 0.107
+      },
+      "ring_to_cover": {
+        "value_mm": 14.741,
+        "uncertainty_mm": 0.006
+      },
+      "ring_width": {
+        "value_mm": 21.796,
+        "uncertainty_mm": 0.008
+      },
+      "sun_width": {
+        "value_mm": 21.092,
+        "uncertainty_mm": 0.007
+      },
+      "sun_offset": {
+        "value_mm": 0.019,
+        "uncertainty_mm": 0.028
+      },
+      "near_inner_width": {
+        "value_mm": 3.982,
+        "uncertainty_mm": 0.004
+      },
+      "far_inner_width": {
+        "value_mm": 3.967,
+        "uncertainty_mm": 0.004
+      },
+      "near_outer_width": {
+        "value_mm": 3.986,
+        "uncertainty_mm": 0.004
+      },
+      "near_outer_offset": {
+        "value_mm": 0.008,
+        "uncertainty_mm": 0.012
+      },
+      "inner_spacer": {
+        "value_mm": 1.008,
+        "uncertainty_mm": 0.004
+      },
+      "shaft_shoulder": {
+        "value_mm": 0.743,
+        "uncertainty_mm": 0.004
+      },
+      "shaft_nose": {
+        "value_mm": 2.013,
+        "uncertainty_mm": 0.005
+      },
+      "cap_retainer": {
+        "value_mm": 1.242,
+        "uncertainty_mm": 0.008
+      },
+      "floating_seat": {
+        "value_mm": 4.905,
+        "uncertainty_mm": 0.006
+      },
+      "cap_web_depth": {
+        "value_mm": 3.008,
+        "uncertainty_mm": 0.006
+      }
+    }
+  },
+  "physical_validation": false,
+  "missing_dimensions": [],
+  "dimension_checks": {
+    "case_joint": {
+      "value_mm": 61.248,
+      "minimum_mm": 61.242,
+      "maximum_mm": 61.254,
+      "lower_limit_mm": 61.17,
+      "upper_limit_mm": 61.33,
+      "status": "pass"
+    },
+    "locating_face": {
+      "value_mm": 9.006,
+      "minimum_mm": 9.002,
+      "maximum_mm": 9.01,
+      "lower_limit_mm": 8.96,
+      "upper_limit_mm": 9.04,
+      "status": "pass"
+    },
+    "locating_offset": {
+      "value_mm": 0.017,
+      "minimum_mm": 0.013000000000000001,
+      "maximum_mm": 0.021,
+      "lower_limit_mm": -0.08,
+      "upper_limit_mm": 0.08,
+      "status": "pass"
+    },
+    "motor_projection": {
+      "value_mm": 32.8,
+      "minimum_mm": 32.791999999999994,
+      "maximum_mm": 32.808,
+      "lower_limit_mm": 31.3,
+      "upper_limit_mm": 31.7,
+      "status": "fail"
+    },
+    "front_plate": {
+      "value_mm": 3.011,
+      "minimum_mm": 3.007,
+      "maximum_mm": 3.015,
+      "lower_limit_mm": 2.96,
+      "upper_limit_mm": 3.04,
+      "status": "pass"
+    },
+    "back_plate": {
+      "value_mm": 2.994,
+      "minimum_mm": 2.99,
+      "maximum_mm": 2.998,
+      "lower_limit_mm": 2.96,
+      "upper_limit_mm": 3.04,
+      "status": "pass"
+    },
+    "planet_chamber": {
+      "value_mm": 22.012,
+      "minimum_mm": 22.006,
+      "maximum_mm": 22.018,
+      "lower_limit_mm": 21.95,
+      "upper_limit_mm": 22.05,
+      "status": "pass"
+    },
+    "planet_width": {
+      "value_mm": 19.974,
+      "minimum_mm": 19.966,
+      "maximum_mm": 19.982,
+      "lower_limit_mm": 19.92,
+      "upper_limit_mm": 20.08,
+      "status": "pass"
+    },
+    "planet_offset": {
+      "value_mm": -0.012,
+      "minimum_mm": -0.119,
+      "maximum_mm": 0.095,
+      "lower_limit_mm": -0.16,
+      "upper_limit_mm": 0.16,
+      "status": "pass"
+    },
+    "ring_to_cover": {
+      "value_mm": 14.741,
+      "minimum_mm": 14.735,
+      "maximum_mm": 14.747,
+      "lower_limit_mm": 14.69,
+      "upper_limit_mm": 14.81,
+      "status": "pass"
+    },
+    "ring_width": {
+      "value_mm": 21.796,
+      "minimum_mm": 21.788,
+      "maximum_mm": 21.804,
+      "lower_limit_mm": 21.74,
+      "upper_limit_mm": 21.86,
+      "status": "pass"
+    },
+    "sun_width": {
+      "value_mm": 21.092,
+      "minimum_mm": 21.084999999999997,
+      "maximum_mm": 21.099,
+      "lower_limit_mm": 21.05,
+      "upper_limit_mm": 21.15,
+      "status": "pass"
+    },
+    "sun_offset": {
+      "value_mm": 0.019,
+      "minimum_mm": -0.009000000000000001,
+      "maximum_mm": 0.047,
+      "lower_limit_mm": -0.2,
+      "upper_limit_mm": 0.2,
+      "status": "pass"
+    },
+    "near_inner_width": {
+      "value_mm": 3.982,
+      "minimum_mm": 3.978,
+      "maximum_mm": 3.986,
+      "lower_limit_mm": 3.88,
+      "upper_limit_mm": 4.0,
+      "status": "pass"
+    },
+    "far_inner_width": {
+      "value_mm": 3.967,
+      "minimum_mm": 3.963,
+      "maximum_mm": 3.971,
+      "lower_limit_mm": 3.88,
+      "upper_limit_mm": 4.0,
+      "status": "pass"
+    },
+    "near_outer_width": {
+      "value_mm": 3.986,
+      "minimum_mm": 3.982,
+      "maximum_mm": 3.99,
+      "lower_limit_mm": 3.88,
+      "upper_limit_mm": 4.0,
+      "status": "pass"
+    },
+    "near_outer_offset": {
+      "value_mm": 0.008,
+      "minimum_mm": -0.004,
+      "maximum_mm": 0.02,
+      "lower_limit_mm": -0.05,
+      "upper_limit_mm": 0.05,
+      "status": "pass"
+    },
+    "inner_spacer": {
+      "value_mm": 1.008,
+      "minimum_mm": 1.004,
+      "maximum_mm": 1.012,
+      "lower_limit_mm": 0.97,
+      "upper_limit_mm": 1.03,
+      "status": "pass"
+    },
+    "shaft_shoulder": {
+      "value_mm": 0.743,
+      "minimum_mm": 0.739,
+      "maximum_mm": 0.747,
+      "lower_limit_mm": 0.71,
+      "upper_limit_mm": 0.79,
+      "status": "pass"
+    },
+    "shaft_nose": {
+      "value_mm": 2.013,
+      "minimum_mm": 2.008,
+      "maximum_mm": 2.018,
+      "lower_limit_mm": 1.95,
+      "upper_limit_mm": 2.05,
+      "status": "pass"
+    },
+    "cap_retainer": {
+      "value_mm": 1.242,
+      "minimum_mm": 1.234,
+      "maximum_mm": 1.25,
+      "lower_limit_mm": 1.2,
+      "upper_limit_mm": 1.3,
+      "status": "pass"
+    },
+    "floating_seat": {
+      "value_mm": 4.905,
+      "minimum_mm": 4.899,
+      "maximum_mm": 4.9110000000000005,
+      "lower_limit_mm": 4.87,
+      "upper_limit_mm": 4.93,
+      "status": "pass"
+    },
+    "cap_web_depth": {
+      "value_mm": 3.008,
+      "minimum_mm": 3.0020000000000002,
+      "maximum_mm": 3.014,
+      "lower_limit_mm": 2.95,
+      "upper_limit_mm": 3.05,
+      "status": "pass"
+    }
+  },
+  "checks": {
+    "motor_to_carrier": {
+      "value_mm": -0.24600000000000932,
+      "minimum_mm": -0.2979999999999947,
+      "maximum_mm": -0.1939999999999955,
+      "relation": ">=",
+      "limit_mm": 0.25,
+      "status": "fail",
+      "components": [
+        {
+          "terms": {
+            "case_joint": 1.0,
+            "locating_face": 1.0,
+            "locating_offset": 1.0,
+            "far_inner_width": -1.0,
+            "inner_spacer": -1.0,
+            "near_inner_width": -1.0,
+            "shaft_shoulder": -1.0,
+            "back_plate": -1.0,
+            "planet_chamber": -1.0,
+            "front_plate": -1.0,
+            "motor_projection": -1.0
+          },
+          "value_mm": -0.24600000000000932,
+          "minimum_mm": -0.2979999999999947,
+          "maximum_mm": -0.1939999999999955,
+          "missing_dimensions": [],
+          "status": "fail"
+        }
+      ]
+    },
+    "cover_to_carrier": {
+      "value_mm": 0.677000000000001,
+      "minimum_mm": 0.6530000000000001,
+      "maximum_mm": 0.7010000000000002,
+      "relation": ">=",
+      "limit_mm": 0.25,
+      "status": "pass",
+      "components": [
+        {
+          "terms": {
+            "locating_face": -1.0,
+            "locating_offset": -1.0,
+            "far_inner_width": 1.0,
+            "inner_spacer": 1.0,
+            "near_inner_width": 1.0,
+            "shaft_shoulder": 1.0
+          },
+          "value_mm": 0.677000000000001,
+          "minimum_mm": 0.6530000000000001,
+          "maximum_mm": 0.7010000000000002,
+          "missing_dimensions": [],
+          "status": "pass"
+        }
+      ]
+    },
+    "near_bearing_to_carrier": {
+      "value_mm": 0.749,
+      "minimum_mm": 0.729,
+      "maximum_mm": 0.7689999999999998,
+      "relation": ">=",
+      "limit_mm": 0.25,
+      "status": "pass",
+      "components": [
+        {
+          "terms": {
+            "near_inner_width": 0.5,
+            "near_outer_offset": 1.0,
+            "near_outer_width": -0.5,
+            "shaft_shoulder": 1.0
+          },
+          "value_mm": 0.749,
+          "minimum_mm": 0.729,
+          "maximum_mm": 0.7689999999999998,
+          "missing_dimensions": [],
+          "status": "pass"
+        }
+      ]
+    },
+    "output_nose_from_retainer": {
+      "value_mm": 0.7879999999999998,
+      "minimum_mm": 0.7709999999999999,
+      "maximum_mm": 0.8049999999999997,
+      "relation": ">=",
+      "limit_mm": 0.4,
+      "status": "pass",
+      "components": [
+        {
+          "terms": {
+            "locating_offset": 1.0,
+            "shaft_nose": 1.0,
+            "cap_retainer": -1.0
+          },
+          "value_mm": 0.7879999999999998,
+          "minimum_mm": 0.7709999999999999,
+          "maximum_mm": 0.8049999999999997,
+          "missing_dimensions": [],
+          "status": "pass"
+        }
+      ]
+    },
+    "floating_end_reserve": {
+      "value_mm": 0.8469999999999998,
+      "minimum_mm": 0.8090000000000006,
+      "maximum_mm": 0.8849999999999998,
+      "relation": ">=",
+      "limit_mm": 0.2,
+      "status": "pass",
+      "components": [
+        {
+          "terms": {
+            "floating_seat": 1.0,
+            "locating_face": -1.0,
+            "locating_offset": -1.0,
+            "far_inner_width": 1.0,
+            "inner_spacer": 1.0,
+            "near_inner_width": 0.5,
+            "near_outer_offset": -1.0,
+            "near_outer_width": -0.5
+          },
+          "value_mm": 0.8469999999999998,
+          "minimum_mm": 0.8090000000000006,
+          "maximum_mm": 0.8849999999999998,
+          "missing_dimensions": [],
+          "status": "pass"
+        }
+      ]
+    },
+    "floating_engagement": {
+      "value_mm": 3.986,
+      "minimum_mm": 3.982,
+      "maximum_mm": 3.99,
+      "relation": ">=",
+      "limit_mm": 3.6,
+      "status": "pass",
+      "components": [
+        {
+          "terms": {
+            "near_outer_width": 1
+          },
+          "value_mm": 3.986,
+          "minimum_mm": 3.982,
+          "maximum_mm": 3.99,
+          "missing_dimensions": [],
+          "status": "pass"
+        },
+        {
+          "terms": {
+            "floating_seat": 1
+          },
+          "value_mm": 4.905,
+          "minimum_mm": 4.899,
+          "maximum_mm": 4.9110000000000005,
+          "missing_dimensions": [],
+          "status": "pass"
+        },
+        {
+          "terms": {
+            "locating_face": 1.0,
+            "locating_offset": 1.0,
+            "far_inner_width": -1.0,
+            "inner_spacer": -1.0,
+            "near_inner_width": -0.5,
+            "near_outer_offset": 1.0,
+            "near_outer_width": 0.5
+          },
+          "value_mm": 4.057999999999999,
+          "minimum_mm": 4.026,
+          "maximum_mm": 4.09,
+          "missing_dimensions": [],
+          "status": "pass"
+        },
+        {
+          "terms": {
+            "floating_seat": 1.0,
+            "locating_face": -1.0,
+            "locating_offset": -1.0,
+            "far_inner_width": 1.0,
+            "inner_spacer": 1.0,
+            "near_inner_width": 0.5,
+            "near_outer_offset": -1.0,
+            "near_outer_width": 0.5
+          },
+          "value_mm": 4.833,
+          "minimum_mm": 4.795000000000001,
+          "maximum_mm": 4.871,
+          "missing_dimensions": [],
+          "status": "pass"
+        }
+      ]
+    },
+    "planet_to_plates": {
+      "value_mm": 1.0069999999999997,
+      "minimum_mm": 0.8930000000000007,
+      "maximum_mm": 1.1210000000000004,
+      "relation": ">=",
+      "limit_mm": 0.65,
+      "status": "pass",
+      "components": [
+        {
+          "terms": {
+            "planet_chamber": 0.5,
+            "planet_offset": 1.0,
+            "planet_width": -0.5
+          },
+          "value_mm": 1.0069999999999997,
+          "minimum_mm": 0.8930000000000007,
+          "maximum_mm": 1.1210000000000004,
+          "missing_dimensions": [],
+          "status": "pass"
+        },
+        {
+          "terms": {
+            "planet_chamber": 0.5,
+            "planet_offset": -1.0,
+            "planet_width": -0.5
+          },
+          "value_mm": 1.0310000000000006,
+          "minimum_mm": 0.9169999999999998,
+          "maximum_mm": 1.1449999999999996,
+          "missing_dimensions": [],
+          "status": "pass"
+        }
+      ]
+    },
+    "sun_to_plates": {
+      "value_mm": 0.4410000000000007,
+      "minimum_mm": 0.4064999999999994,
+      "maximum_mm": 0.47550000000000203,
+      "relation": ">=",
+      "limit_mm": 0.1,
+      "status": "pass",
+      "components": [
+        {
+          "terms": {
+            "planet_chamber": 0.5,
+            "sun_offset": 1.0,
+            "sun_width": -0.5
+          },
+          "value_mm": 0.479000000000001,
+          "minimum_mm": 0.4444999999999997,
+          "maximum_mm": 0.5135000000000023,
+          "missing_dimensions": [],
+          "status": "pass"
+        },
+        {
+          "terms": {
+            "planet_chamber": 0.5,
+            "sun_offset": -1.0,
+            "sun_width": -0.5
+          },
+          "value_mm": 0.4410000000000007,
+          "minimum_mm": 0.4064999999999994,
+          "maximum_mm": 0.47550000000000203,
+          "missing_dimensions": [],
+          "status": "pass"
+        }
+      ]
+    },
+    "ring_full_face": {
+      "value_mm": 0.8590000000000018,
+      "minimum_mm": 0.7070000000000007,
+      "maximum_mm": 1.0109999999999992,
+      "relation": ">=",
+      "limit_mm": 0,
+      "status": "pass",
+      "components": [
+        {
+          "terms": {
+            "locating_face": 1.0,
+            "locating_offset": 1.0,
+            "far_inner_width": -1.0,
+            "inner_spacer": -1.0,
+            "near_inner_width": -1.0,
+            "shaft_shoulder": -1.0,
+            "back_plate": -1.0,
+            "planet_chamber": -0.5,
+            "planet_offset": 1.0,
+            "planet_width": -0.5,
+            "ring_to_cover": 1.0,
+            "ring_width": 0.5
+          },
+          "value_mm": 0.9629999999999974,
+          "minimum_mm": 0.8110000000000017,
+          "maximum_mm": 1.1150000000000002,
+          "missing_dimensions": [],
+          "status": "pass"
+        },
+        {
+          "terms": {
+            "ring_to_cover": -1.0,
+            "ring_width": 0.5,
+            "locating_face": -1.0,
+            "locating_offset": -1.0,
+            "far_inner_width": 1.0,
+            "inner_spacer": 1.0,
+            "near_inner_width": 1.0,
+            "shaft_shoulder": 1.0,
+            "back_plate": 1.0,
+            "planet_chamber": 0.5,
+            "planet_offset": -1.0,
+            "planet_width": -0.5
+          },
+          "value_mm": 0.8590000000000018,
+          "minimum_mm": 0.7070000000000007,
+          "maximum_mm": 1.0109999999999992,
+          "missing_dimensions": [],
+          "status": "pass"
+        }
+      ]
+    },
+    "sun_full_face": {
+      "value_mm": 0.5279999999999987,
+      "minimum_mm": 0.3854999999999986,
+      "maximum_mm": 0.6705000000000005,
+      "relation": ">=",
+      "limit_mm": 0,
+      "status": "pass",
+      "components": [
+        {
+          "terms": {
+            "planet_offset": 1.0,
+            "planet_width": -0.5,
+            "sun_offset": -1.0,
+            "sun_width": 0.5
+          },
+          "value_mm": 0.5279999999999987,
+          "minimum_mm": 0.3854999999999986,
+          "maximum_mm": 0.6705000000000005,
+          "missing_dimensions": [],
+          "status": "pass"
+        },
+        {
+          "terms": {
+            "sun_offset": 1.0,
+            "sun_width": 0.5,
+            "planet_offset": -1.0,
+            "planet_width": -0.5
+          },
+          "value_mm": 0.5899999999999999,
+          "minimum_mm": 0.447499999999998,
+          "maximum_mm": 0.7324999999999999,
+          "missing_dimensions": [],
+          "status": "pass"
+        }
+      ]
+    }
+  },
+  "overall_length": {
+    "value_mm": 72.28399999999999,
+    "minimum_mm": 72.265,
+    "maximum_mm": 72.303,
+    "relation": "<=",
+    "limit_mm": 73,
+    "status": "pass",
+    "components": [
+      {
+        "terms": {
+          "case_joint": 1.0,
+          "locating_face": 1.0,
+          "locating_offset": 1.0,
+          "shaft_nose": 1.0
+        },
+        "value_mm": 72.28399999999999,
+        "minimum_mm": 72.265,
+        "maximum_mm": 72.303,
+        "missing_dimensions": [],
+        "status": "pass"
+      },
+      {
+        "terms": {
+          "case_joint": 1.0,
+          "locating_face": 1.0,
+          "cap_retainer": 1.0
+        },
+        "value_mm": 71.496,
+        "minimum_mm": 71.478,
+        "maximum_mm": 71.514,
+        "missing_dimensions": [],
+        "status": "pass"
+      }
+    ]
+  },
+  "replay": {
+    "status": "skipped"
+  }
+}
