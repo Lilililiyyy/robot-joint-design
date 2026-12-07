@@ -24,6 +24,28 @@ Start with the [blank measurement template](../examples/mn8014_as_built/template
 |`measurement_temperature_c`, `reference_temperature_c`, `temperature_correction_ref`|Record the actual temperature and set the reference to 20. At 20 °C, set the correction reference to `null`. At other temperatures, normalize the dimensions and uncertainties to 20 °C before entry and cite the correction record|
 |`dimensions`|Enter all 23 drawing dimensions. Each takes `value_mm` and a nonnegative `uncertainty_mm`, with optional `source_ref` for instrument, calibration or measurement provenance|
 
+### Axial stops for each planet
+
+Use drawing revision `mn8014_assembly_v0.8.1`. For each assembled planet, measure the position of its working-face center at both axial stops. Set zero at the chamber midplane between the inner faces of the carrier plates, with positive toward the output. Move the planet to the motor-side and output-side stops to record `zL` and `zR`, respectively. The signs follow the measured positions relative to the midplane. If measuring from a working-face edge, use the measured working face width to convert to the center and include the conversion and datum uncertainty for each stop. Refer the readings and their absolute uncertainties to 20 °C. [20 mm drawing input](../examples/mn8014_assembly.json)
+
+|Planet|Motor-side stop `zL ± uL` (mm)|Output-side stop `zR ± uR` (mm)|Guide shims (side, ID, total thickness in mm)|Measurement record ID (instrument and calibration reference)|
+|---|---:|---:|---|---|
+|P1|—|—|—|—|
+|P2|—|—|—|—|
+|P3|—|—|—|—|
+
+Use the same two readings for both checks on each planet. For axial travel `T = zR − zL`, check `T ± (uL + uR)` against **0.16–0.24 mm**. For the midpoint offset `M = (zL + zR)/2`, check `M ± (uL + uR)/2` against **±0.04 mm**. Pass when the entire interval is within the limits. Fail when the interval is disjoint from the allowed range. Remeasure when it overlaps the allowed range and crosses a limit.
+
+After all three planets pass both checks, take the lowest motor-side lower bound `L = min(zL − uL)` and the highest output-side upper bound `H = max(zR + uR)`. Enter `(L + H)/2` and `(H − L)/2` as `dimensions.planet_offset.value_mm` and `uncertainty_mm`, respectively. Cite the stop record IDs in that entry's `source_ref`. The stack uses this envelope for clearance and face coverage checks. Its drawing range is **[−0.16, +0.16] mm**.
+
+**Synthetic example (mm).** Both stop readings have an uncertainty of ±0.005 mm throughout.
+
+- P1 has stops at −0.100 and +0.100. The travel interval [0.190, 0.210] and midpoint interval [−0.005, +0.005] both pass.
+- P2 has stops at −0.050 and +0.150. The travel interval [0.190, 0.210] passes. The midpoint interval [+0.045, +0.055] fails.
+- P3 has stops at −0.085 and +0.080. The travel interval [0.155, 0.175] crosses the lower limit and requires remeasurement. The midpoint interval [−0.0075, +0.0025] passes.
+
+The combined stop envelope is [−0.105, +0.155] mm. Encoded as `planet_offset`, `value_mm = 0.025` and `uncertainty_mm = 0.130` lie within the drawing range. The individual records retain the failure for P2's midpoint and the remeasurement decision for P3. The specimen fails because of P2.
+
 ## Decide and replay
 
 The center value plus or minus its absolute uncertainty defines a deterministic input interval. The calculation combines repeated terms for a dimension before propagating its interval. For example, A to B cancels when subtracting the carrier and cover positions in their clearance calculation. Checks that combine several closures use conservative intervals. Inspection applies the individual drawing tolerances, the 73 mm overall limit and the local functional closure limits.
