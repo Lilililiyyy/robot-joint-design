@@ -129,7 +129,9 @@ Shared chart data are in [metrics.json](../examples/results/dfki_pendulum/metric
 
 The model covers a fixed-ring, sun-input, carrier-output, zero-shift spur NGW stage with small deformation, quasi-static response and cycle-mean coupling. New system modules have analytical/equation and numerical checks, but no vendor whole-system benchmark or hardware validation. RV/harmonic drives, full FE, measured hysteresis, control, electromagnetic and lubrication prediction are outside this release. Existing single-mesh comparisons do not certify the whole joint.
 
-See the [model](../docs/model.en.md) and [API contract](../docs/api.en.md). The license is [AGPL-3.0-only](../LICENSE); see [source and license notices](../THIRD_PARTY_NOTICES.md). This page provides the complete physical-requirement-based walkthrough and nine paired figure sets. See the [validation record](validation.en.md) for single-mesh software comparisons and public references, and the [project roadmap](../README.en.md#roadmap) for calibration priorities.
+For the equations, input formats and reused source code, see the [model](model.en.md), [API contract](api.en.md) and [third-party notices](../THIRD_PARTY_NOTICES.md).
+
+For numerical mesh comparisons, public joint bench data and calibration priorities, see the [single-mesh software benchmark](validation.en.md), [COMPAct hardware benchmark](compact_sspg.en.md) and [roadmap](roadmap.md#roadmap).
 
 
 ## Contact results and integrated design

@@ -48,4 +48,14 @@ python -m examples.run_benchmarks --output output/benchmarks
 python -m examples.benchmark_contact --output output/contact_benchmark
 ```
 
-See [benchmarks](../benchmarks/README.md) for inputs and numerical results. Geometry, strength, TE, stiffness and pressure are reported separately; agreement in one metric is not extended to all engineering performance.
+Raw data use SI units.
+
+| Data | Contents |
+| --- | --- |
+| [Reference case directory](../benchmarks/reference/masta_18_77/) | Geometry, material, load, profile modifications, rating inputs and saved reference responses |
+| [Scalar results](../benchmarks/results/comparison.csv) | Geometry, strength and loaded tooth contact analysis (LTCA) |
+| [Cycle results](../benchmarks/results/cycle.csv) | Transmission error and tangent stiffness |
+| [Contact pressure differences](../benchmarks/results/contact_pressure.json) | Peak pressure comparison over a full tooth passage |
+| [Chinese figures](../benchmarks/results/zh/) · [English figures](../benchmarks/results/en/) | Benchmark plots |
+
+The [COMPAct hardware benchmark](compact_sspg.en.md) covers backlash, torsion and efficiency measurements for a complete joint.

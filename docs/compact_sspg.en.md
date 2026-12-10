@@ -22,6 +22,8 @@ The source-method replay fits by torque sign over the complete −20 to +20 N·m
 
 On the same five torque points per direction, the bench fits are **251.2 / 276.6 N·m/rad** and the nominal mesh-and-path fits are about **11,183 N·m/rad** on both sides. After alignment of one common angular zero, the angle RMSE is **0.0630 rad**. A further series-compliance fit of **0.00504 rad/(N·m)** reduces the error to **0.0121 rad** on the same trace. These are within-run results. An independent torsion run and fixture characterization are needed to verify repeatability and attribute compliance. Separate measurements are required to validate individual planet reactions and contact stress.
 
+A supplemental calculation retains the nominal no-load backlash and uses only ±2, ±10 and ±20 N·m from the same sweep to fit the common angular zero and an additional compliance of **0.00481 rad/(N·m)**. Across the four held-out points at ±5 and ±15 N·m, angle RMSE falls from **0.0623 rad** to **0.0131 rad**. The equivalent parameter describes the combined assembly and fixture response. Repeatability requires a separate trial. [Torque split and results](../benchmarks/results/case_coverage_supplement.json)
+
 ## Power ratios
 
 Use the source analysis window 10 ≤ t < 20 s. Compute output power from the load-cell torque magnitude and measured output speed magnitude, each averaged over the window. Divide by commanded torque times commanded speed for the command-referenced ratio, or by mean voltage times mean current for the overall ratio. The command-referenced metric includes command tracking. The complete table retains the low-load ratios below the paper's approximate 60%–80% summary.

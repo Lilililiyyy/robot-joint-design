@@ -1,0 +1,70 @@
+{
+  "scope": "根据公开齿数、模数与压力角进行零变位名义几何筛查。速比与作者报告值对照。均布装配、齿顶间隙与根切提示采用本项目模型计算。",
+  "reference_sha256": "a5679261c53491e3ee90db05467edcfda43ef55abc77e4cfa8367012b80cb493",
+  "cases": [
+    {
+      "case_id": "mit_mini_cheetah",
+      "name": "MIT Mini Cheetah",
+      "source_url": "https://dspace.mit.edu/handle/1721.1/118671",
+      "source_locator": "Katz 2018, §2.2.2",
+      "stage": {
+        "sun_teeth": 20,
+        "planet_teeth": 40,
+        "ring_teeth": 100,
+        "planet_count": 3,
+        "module_m": 0.0005,
+        "pressure_angle_rad": 0.3490658503988659
+      },
+      "published_ratio": 6.0,
+      "computed_ratio": 6.0,
+      "ratio_matches": true,
+      "carrier_pitch_circle_diameter_m": 0.03,
+      "assembly_index": 40,
+      "adjacent_planet_tip_clearance_m": 0.004980762113533155,
+      "undercut_screen": {
+        "method": "零变位标准全齿高齿条：z·sin²α>=2；ha*=1",
+        "minimum_teeth_continuous": 17.09726434082606,
+        "sun_no_undercut_screen": true,
+        "planet_no_undercut_screen": true,
+        "automatic_design_rejection": false,
+        "unassessed": [
+          "实际刀具与齿根过渡",
+          "内齿轮渐开线/摆线/修切干涉",
+          "齿顶厚度与尖顶"
+        ]
+      }
+    },
+    {
+      "case_id": "modified_opentorque",
+      "name": "Modified OpenTorque",
+      "source_url": "https://t2r2.star.titech.ac.jp/rrws/file/CTT100885960/ATD100000413/SII2023.pdf#page=3",
+      "source_locator": "Yoshida et al. 2023, §II, Fig. 2",
+      "stage": {
+        "sun_teeth": 9,
+        "planet_teeth": 27,
+        "ring_teeth": 63,
+        "planet_count": 3,
+        "module_m": 0.0015,
+        "pressure_angle_rad": 0.3490658503988659
+      },
+      "published_ratio": 8.0,
+      "computed_ratio": 8.0,
+      "ratio_matches": true,
+      "carrier_pitch_circle_diameter_m": 0.054,
+      "assembly_index": 24,
+      "adjacent_planet_tip_clearance_m": 0.003265371804359679,
+      "undercut_screen": {
+        "method": "零变位标准全齿高齿条：z·sin²α>=2；ha*=1",
+        "minimum_teeth_continuous": 17.09726434082606,
+        "sun_no_undercut_screen": false,
+        "planet_no_undercut_screen": true,
+        "automatic_design_rejection": false,
+        "unassessed": [
+          "实际刀具与齿根过渡",
+          "内齿轮渐开线/摆线/修切干涉",
+          "齿顶厚度与尖顶"
+        ]
+      }
+    }
+  ]
+}

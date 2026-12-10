@@ -48,4 +48,14 @@ python -m examples.run_benchmarks --output output/benchmarks
 python -m examples.benchmark_contact --output output/contact_benchmark
 ```
 
-对标输入、结果和数据说明见[benchmarks](../benchmarks/README.md)。几何、强度、TE、刚度和压力分别报告，不将一个指标的接近扩展为全部工程性能。
+原始数据采用 SI 单位。
+
+| 数据 | 内容 |
+| --- | --- |
+| [参考工况目录](../benchmarks/reference/masta_18_77/) | 几何、材料、载荷、修形、评级输入与保存的参考响应 |
+| [标量结果](../benchmarks/results/comparison.csv) | 几何、强度和承载接触分析（LTCA）结果 |
+| [周期结果](../benchmarks/results/cycle.csv) | 传动误差及切线刚度 |
+| [接触压力差异](../benchmarks/results/contact_pressure.json) | 整齿通过程峰压比较 |
+| [中文图](../benchmarks/results/zh/) · [英文图](../benchmarks/results/en/) | 对标图表 |
+
+关节总成的回差、扭转与效率工况另见 [COMPAct 公开样机复算](compact_sspg.md)。

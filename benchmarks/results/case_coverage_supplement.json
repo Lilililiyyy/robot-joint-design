@@ -1,0 +1,309 @@
+{
+  "inputs_sha256": {
+    "examples/dfki_pendulum_case.json": "a81f9b747349627001d0f2b7ca322ddfca035620309172b814108c0c7483b2bf",
+    "examples/results/mn8014_assembly/nominal_flexible.json": "d175c69378bcb1fed5c93ab616d8efb5d9f35cce06c8c7d39ce8cb3ef909360f",
+    "benchmarks/results/compact_sspg/torsion_points.csv": "ad14b94605721ed0ed4046fd396c26ca6c69d60186b9703a78ec1dff8b895b38"
+  },
+  "C01_support_reference": {
+    "scope": "同一凝聚刚度在不同参考点的数值一致性。",
+    "original_reference_offset_m": 0.0,
+    "shifted_reference_offset_m": 0.012,
+    "condition_count": 34,
+    "maximum_displacement_difference_m": 0.0,
+    "maximum_rotation_difference_rad": 5.186068910727463e-22,
+    "maximum_strain_energy_difference_j": 0.0,
+    "conditions": [
+      {
+        "label": "forward_01",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_02",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 2.5930344553637315e-22,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_03",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 2.5930344553637315e-22,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_04",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_05",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_06",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_07",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_08",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_09",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_10",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_11",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_12",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_13",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 5.186068910727463e-22,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_14",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 2.5930344553637315e-22,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_15",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "forward_16",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "hold_forward",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 2.5930344553637315e-22,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_01",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_02",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 2.5930344553637315e-22,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_03",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 2.5930344553637315e-22,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_04",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_05",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_06",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_07",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_08",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_09",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_10",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_11",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_12",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_13",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 5.186068910727463e-22,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_14",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 2.5930344553637315e-22,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_15",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "reverse_16",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 0.0,
+        "strain_energy_difference_j": 0.0
+      },
+      {
+        "label": "hold_reverse",
+        "displacement_difference_m": 0.0,
+        "rotation_difference_rad": 2.5930344553637315e-22,
+        "strain_energy_difference_j": 0.0
+      }
+    ]
+  },
+  "C02_regeneration_demand": {
+    "scope": "沿用名义柔性座四段工况和驱动输入，复算电机端回馈功率及能量。",
+    "maximum_regenerated_electrical_power_w": 5.523114381008949,
+    "total_regenerated_electrical_energy_j": 3.590024347655817,
+    "maximum_electromechanical_balance_residual_w": 2.1316282072803006e-14,
+    "missing_for_bus_voltage_check": [
+      "直流供电与电压限值",
+      "有效母线电容",
+      "逆变效率和回馈吸收能力"
+    ],
+    "conditions": [
+      {
+        "label": "forward",
+        "duration_s": 0.65,
+        "regenerated_electrical_power_w": 0.0,
+        "regenerated_electrical_energy_j": 0.0
+      },
+      {
+        "label": "reverse",
+        "duration_s": 0.6,
+        "regenerated_electrical_power_w": 0.0,
+        "regenerated_electrical_energy_j": 0.0
+      },
+      {
+        "label": "hold",
+        "duration_s": 1.1,
+        "regenerated_electrical_power_w": 0.0,
+        "regenerated_electrical_energy_j": 0.0
+      },
+      {
+        "label": "backdrive",
+        "duration_s": 0.65,
+        "regenerated_electrical_power_w": 5.523114381008949,
+        "regenerated_electrical_energy_j": 3.590024347655817
+      }
+    ]
+  },
+  "C04_equivalent_torsion_compliance": {
+    "scope": "同一公开扭转扫描的载荷点留出。附加等效柔度涵盖尚未分离的总成和装夹响应。",
+    "fit_torques_n_m": [
+      2.0,
+      10.0,
+      20.0,
+      -2.0,
+      -10.0,
+      -20.0
+    ],
+    "held_out_torques_n_m": [
+      5.0,
+      15.0,
+      -5.0,
+      -15.0
+    ],
+    "equivalent_compliance_rad_per_n_m": 0.004812548741396517,
+    "equivalent_stiffness_n_m_per_rad": 207.79010327692131,
+    "nominal_zero_offset_rad": -0.0006740909606481512,
+    "calibrated_zero_offset_rad": -0.000674090960648143,
+    "nominal_held_out_rmse_rad": 0.062325866677778556,
+    "calibrated_held_out_rmse_rad": 0.01314980952510576,
+    "independent_trial_verification": false,
+    "held_out_points": [
+      {
+        "torque_n_m": 5.0,
+        "measured_angle_rad": 0.04854425118055555,
+        "nominal_angle_rad": 0.005158952953089759,
+        "calibrated_angle_rad": 0.02922169666007235
+      },
+      {
+        "torque_n_m": 15.0,
+        "measured_angle_rad": 0.0858234870138889,
+        "nominal_angle_rad": 0.00605134253470138,
+        "calibrated_angle_rad": 0.07823957365564914
+      },
+      {
+        "torque_n_m": -5.0,
+        "measured_angle_rad": -0.046371954375,
+        "nominal_angle_rad": -0.0065071348743860604,
+        "calibrated_angle_rad": -0.030569878581368636
+      },
+      {
+        "torque_n_m": -15.0,
+        "measured_angle_rad": -0.08291754652777777,
+        "nominal_angle_rad": -0.007399524455997682,
+        "calibrated_angle_rad": -0.07958775557694543
+      }
+    ]
+  }
+}

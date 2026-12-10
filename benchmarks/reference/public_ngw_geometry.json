@@ -1,0 +1,35 @@
+{
+  "scope": "根据公开齿数、模数与压力角进行零变位名义几何筛查。速比与作者报告值对照。均布装配、齿顶间隙与根切提示采用本项目模型计算。",
+  "cases": [
+    {
+      "case_id": "mit_mini_cheetah",
+      "name": "MIT Mini Cheetah",
+      "source_url": "https://dspace.mit.edu/handle/1721.1/118671",
+      "source_locator": "Katz 2018, §2.2.2",
+      "stage": {
+        "sun_teeth": 20,
+        "planet_teeth": 40,
+        "ring_teeth": 100,
+        "planet_count": 3,
+        "module_m": 0.0005,
+        "pressure_angle_rad": 0.3490658503988659
+      },
+      "published_ratio": 6.0
+    },
+    {
+      "case_id": "modified_opentorque",
+      "name": "Modified OpenTorque",
+      "source_url": "https://t2r2.star.titech.ac.jp/rrws/file/CTT100885960/ATD100000413/SII2023.pdf#page=3",
+      "source_locator": "Yoshida et al. 2023, §II, Fig. 2",
+      "stage": {
+        "sun_teeth": 9,
+        "planet_teeth": 27,
+        "ring_teeth": 63,
+        "planet_count": 3,
+        "module_m": 0.0015,
+        "pressure_angle_rad": 0.3490658503988659
+      },
+      "published_ratio": 8.0
+    }
+  ]
+}
