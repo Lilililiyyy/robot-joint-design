@@ -63,6 +63,8 @@ Length, angle, force, torque and pressure use m, rad, N, N·m and Pa. For calcul
 
 ## Design example
 
+The [public robot joint casebook](examples/reference_cases/README.md) covers six hardware cases and links to their drawings, build notes, and test conditions. The examples below show how to design and run a case with this project.
+
 ### Independent MN8014 single-stage sizing
 
 Starting from a 7.2:1 ratio, an 18 N·m peak duty and an installation envelope, the solver generates 288 combinations and selects three planets, 25/65/155 teeth, 0.5 mm module and 16 mm face width. The nominal envelope is Ø96.75 × 63.5 mm. Reanalysis with a single-path gap and structural compliance establishes a provisional torsional stiffness target of 420 N·m/rad. [Assumptions, engineering exports and figures](docs/requirements_design.en.md)
